@@ -299,7 +299,7 @@ footer .credit{font-size:.62rem;opacity:.6}
   <div class="m-frame">
   <div id="world">
   <picture>
-    <img class="scene" id="fallbackScene" src="assets/scene-v3.jpg" alt="Bureau S.MART1 Builder : six écrans présentant le studio, un casque posé sur le bureau et une baie vitrée sur Lyon, la Saône et la basilique de Fourvière au crépuscule">
+    <img class="scene" id="fallbackScene" src="assets/scene-v4.jpg" alt="Bureau S.MART1 Builder : six écrans présentant le studio, un casque posé sur le bureau et une baie vitrée sur Lyon, la Saône et la basilique de Fourvière au crépuscule">
   </picture>
 
   <button class="hotspot spot-logo" id="btnLogo" aria-label="S.MART1 Builder" title="S.MART1 Builder"></button>
@@ -991,7 +991,7 @@ footer .credit{font-size:.62rem;opacity:.6}
         requestAnimationFrame(loop);
       }
     }
-    loader.load('assets/scene-v3.jpg', function(tex){
+    loader.load('assets/scene-v4.jpg', function(tex){
       tex.minFilter = THREE.LinearFilter;
       tex.magFilter = THREE.LinearFilter;
       uniforms.uTex.value = tex;
@@ -1062,7 +1062,7 @@ footer .credit{font-size:.62rem;opacity:.6}
       var baseY = (0.04 + Math.random() * 0.10) * r.height;
       for(var i = 0; i < n; i++){
         birds.push({
-          x: (dir === 1 ? 0.255 : 0.443) * r.width + (Math.random() - 0.5) * 12,
+          x: (dir === 1 ? 0.262 : 0.446) * r.width + (Math.random() - 0.5) * 12,
           y: baseY + i * (6 + Math.random() * 8),
           vx: dir * (0.018 + Math.random() * 0.008) * r.width / 60,
           size: 3.2 + Math.random() * 2.4,
@@ -1079,7 +1079,7 @@ footer .credit{font-size:.62rem;opacity:.6}
         spawnFlock();
         nextFlock = t + 9000 + Math.random() * 11000;
       }
-      var x0 = 0.267 * r.width, x1 = 0.431 * r.width;
+      var x0 = 0.274 * r.width, x1 = 0.434 * r.width;
       for(var i = birds.length - 1; i >= 0; i--){
         var b = birds[i];
         b.x += b.vx;
