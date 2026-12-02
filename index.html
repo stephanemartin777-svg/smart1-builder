@@ -288,9 +288,33 @@ footer .credit{font-size:.62rem;opacity:.6}
   .modal-veil{padding:0;align-items:flex-end}
   .modal{border-radius:18px 18px 0 0;max-height:90dvh;overflow-y:auto;padding:26px 20px calc(30px + env(safe-area-inset-bottom))}
 }
+
+/* ============ INTRO VIDÉO (showreel, puis fondu vers le site) ============ */
+#intro{position:fixed;inset:0;z-index:100;background:#0E0E0D;transition:opacity 1.4s ease}
+#intro.out{opacity:0;pointer-events:none}
+#intro video{width:100%;height:100%;object-fit:contain;display:block;background:#0E0E0D}
+#introBar{position:absolute;left:0;right:0;bottom:calc(18px + env(safe-area-inset-bottom));z-index:2;display:flex;justify-content:center;gap:10px;flex-wrap:wrap;padding:0 12px}
+#introTurn{position:absolute;left:0;right:0;top:calc(22px + env(safe-area-inset-top));text-align:center;font-family:var(--mono);font-size:10px;letter-spacing:.08em;padding:0 10px;color:rgba(236,232,225,.7);display:none}
+@media (orientation:portrait) and (max-width:900px){ #introTurn{display:block} }
+#intro .ib{position:relative;z-index:2;font-family:var(--mono);font-size:12px;letter-spacing:.16em;color:#ECE8E1;
+  background:rgba(14,14,13,.72);border:1px solid rgba(236,232,225,.35);border-radius:999px;padding:11px 18px;cursor:pointer;
+  -webkit-tap-highlight-color:transparent}
+#intro .ib:hover{border-color:#E0401C}
+#introPlay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:none;font-size:14px;padding:16px 26px}
+body.intro-on{overflow:hidden}
 </style>
 </head>
 <body>
+
+<div id="intro" aria-label="Showreel de présentation">
+  <video id="introVideo" src="assets/showreel.mp4" poster="assets/showreel-poster.jpg" muted playsinline preload="auto"></video>
+  <button class="ib" id="introPlay">▶ LANCER LA VIDÉO</button>
+  <div id="introTurn">↻ TOURNEZ LE TÉLÉPHONE POUR LA VIDÉO EN GRAND</div>
+  <div id="introBar">
+    <button class="ib" id="introSound">♪ ACTIVER LE SON</button>
+    <button class="ib" id="introSkip">PASSER AU SITE →</button>
+  </div>
+</div>
 
 <div class="stage" id="stage">
   <canvas id="gl"></canvas>
@@ -1247,6 +1271,43 @@ footer .credit{font-size:.62rem;opacity:.6}
     });
   }
 
+})();
+</script>
+
+<script>
+/* Intro : le showreel se joue à chaque arrivée (et à chaque rafraîchissement),
+   puis se fond dans le site, chargé dessous. ?nointro pour l'ignorer. */
+(function(){
+  var intro = document.getElementById('intro');
+  if(location.search.indexOf('nointro') > -1){ intro.parentNode.removeChild(intro); return; }
+  var v = document.getElementById('introVideo');
+  var HANDOFF = 27.9; /* fin de la recomposition du site par bandes, sur 30 s */
+  var done = false;
+  document.body.classList.add('intro-on');
+  function reveal(){
+    if(done) return; done = true;
+    intro.classList.add('out');
+    document.body.classList.remove('intro-on');
+    setTimeout(function(){
+      document.querySelectorAll('.hotspot').forEach(function(b){
+        b.classList.add('pulse'); setTimeout(function(){ b.classList.remove('pulse'); }, 1100);
+      });
+    }, 900);
+    setTimeout(function(){ if(v.muted || v.ended){ v.pause(); intro.style.display = 'none'; } }, 1500);
+  }
+  v.addEventListener('timeupdate', function(){ if(v.currentTime >= HANDOFF) reveal(); });
+  v.addEventListener('ended', function(){ reveal(); v.pause(); setTimeout(function(){ intro.style.display = 'none'; }, 1500); });
+  v.addEventListener('error', reveal);
+  var p = v.play();
+  if(p && p.catch){ p.catch(function(){ document.getElementById('introPlay').style.display = 'block'; }); }
+  document.getElementById('introPlay').addEventListener('click', function(){ this.style.display = 'none'; v.play(); });
+  var snd = document.getElementById('introSound');
+  snd.addEventListener('click', function(){
+    v.muted = !v.muted;
+    if(!v.muted){ v.volume = 0.8; if(v.paused) v.play(); }
+    snd.textContent = v.muted ? '♪ ACTIVER LE SON' : '♪ COUPER LE SON';
+  });
+  document.getElementById('introSkip').addEventListener('click', function(){ v.muted = true; reveal(); });
 })();
 </script>
 </body>
