@@ -307,11 +307,11 @@ body.intro-on{overflow:hidden}
 <body>
 
 <div id="intro" aria-label="Showreel de présentation">
-  <video id="introVideo" src="assets/showreel.mp4" poster="assets/showreel-poster.jpg" muted playsinline preload="auto"></video>
+  <video id="introVideo" src="assets/showreel.mp4" poster="assets/showreel-poster.jpg" playsinline preload="auto"></video>
   <button class="ib" id="introPlay">▶ LANCER LA VIDÉO</button>
   <div id="introTurn">↻ TOURNEZ LE TÉLÉPHONE POUR LA VIDÉO EN GRAND</div>
   <div id="introBar">
-    <button class="ib" id="introSound">♪ ACTIVER LE SON</button>
+    <button class="ib" id="introSound">♪ COUPER LE SON</button>
     <button class="ib" id="introSkip">PASSER AU SITE →</button>
   </div>
 </div>
@@ -991,14 +991,14 @@ body.intro-on{overflow:hidden}
         '  float m = texture2D(uMask, uv).r;',
         '  float top = 1.0 - uv.y;',
         '  vec2 suv = uv;',
-        /* reflets qui ondulent horizontalement, strictement sur la Saone */
-        '  suv.x += m * 0.0011 * sin(top*240.0 + uTime*1.3);',
+        /* rien ne se deforme : les montants de fenetre restent immobiles */
+        '  /* aucune deformation : seule la lumiere des reflets scintille */',
         '  vec3 col = texture2D(uTex, suv).rgb;',
         /* scintillement des reflets, etire a l horizontale et derivant lentement */
         '  float f1 = vnoise(vec2(uv.x*35.0 - uTime*0.12, top*300.0 + uTime*0.35));',
         '  float f2 = vnoise(vec2(uv.x*60.0 + 7.3 + uTime*0.08, top*480.0 - uTime*0.5));',
         '  float glint = f1*0.55 + f2*0.45 - 0.5;',
-        '  col += m * glint * 0.12 * vec3(1.06, 0.96, 0.82);',
+        '  col += m * glint * 0.07 * vec3(1.06, 0.96, 0.82);',
         '  gl_FragColor = vec4(col, 1.0);',
         '}'
       ].join('\n')
@@ -1281,7 +1281,7 @@ body.intro-on{overflow:hidden}
   var intro = document.getElementById('intro');
   if(location.search.indexOf('nointro') > -1){ intro.parentNode.removeChild(intro); return; }
   var v = document.getElementById('introVideo');
-  var HANDOFF = 27.9; /* fin de la recomposition du site par bandes, sur 30 s */
+  var HANDOFF = 34.1; /* fin de la recomposition du site par bandes, sur 36,2 s */
   var done = false;
   document.body.classList.add('intro-on');
   function reveal(){
@@ -1298,14 +1298,31 @@ body.intro-on{overflow:hidden}
   v.addEventListener('timeupdate', function(){ if(v.currentTime >= HANDOFF) reveal(); });
   v.addEventListener('ended', function(){ reveal(); v.pause(); setTimeout(function(){ intro.style.display = 'none'; }, 1500); });
   v.addEventListener('error', reveal);
-  var p = v.play();
-  if(p && p.catch){ p.catch(function(){ document.getElementById('introPlay').style.display = 'block'; }); }
-  document.getElementById('introPlay').addEventListener('click', function(){ this.style.display = 'none'; v.play(); });
   var snd = document.getElementById('introSound');
+  var userMuted = false;
+  function label(){ snd.textContent = v.muted ? '♪ ACTIVER LE SON' : '♪ COUPER LE SON'; }
+  /* Le son part d'entrée. Si le navigateur refuse le son avant toute interaction,
+     la vidéo démarre muette et le son s'enclenche au premier clic, toucher ou touche du clavier. */
+  function autoUnmute(e){
+    if(done || userMuted) return;
+    if(e && e.target && e.target.closest && e.target.closest('#introSkip, #introSound')) return;
+    v.muted = false; v.volume = 0.8; if(v.paused) v.play(); label();
+    ['pointerdown','keydown','touchend'].forEach(function(n){ document.removeEventListener(n, autoUnmute, true); });
+  }
+  v.volume = 0.8; v.muted = false;
+  var p = v.play();
+  if(p && p.catch){
+    p.catch(function(){
+      v.muted = true; label();
+      v.play().catch(function(){ document.getElementById('introPlay').style.display = 'block'; });
+      ['pointerdown','keydown','touchend'].forEach(function(n){ document.addEventListener(n, autoUnmute, true); });
+    });
+  }
+  document.getElementById('introPlay').addEventListener('click', function(){ this.style.display = 'none'; v.muted = userMuted; v.play(); label(); });
   snd.addEventListener('click', function(){
-    v.muted = !v.muted;
+    v.muted = !v.muted; userMuted = v.muted;
     if(!v.muted){ v.volume = 0.8; if(v.paused) v.play(); }
-    snd.textContent = v.muted ? '♪ ACTIVER LE SON' : '♪ COUPER LE SON';
+    label();
   });
   document.getElementById('introSkip').addEventListener('click', function(){ v.muted = true; reveal(); });
 })();
