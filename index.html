@@ -124,16 +124,16 @@ html,body{margin:0;background:var(--ink);color:var(--cream);font-family:var(--sa
   .hotspot.pulse::after,.hotspot.deny::after{animation:none}
 }
 
-.spot-logo{ left:55.4%; top:8.5%; width:10.4%; height:21%; }
-.spot-about{ left:67.4%; top:6%; width:13.4%; height:23.5%; }
-.spot-portfolio{ left:82.4%; top:2.5%; width:16%; height:28%; }
-.spot-services{ left:55.4%; top:31.5%; width:10.4%; height:21%; }
-.spot-ideas{ left:67.4%; top:31.5%; width:13.4%; height:23%; }
-.spot-contact{ left:82.4%; top:34%; width:16%; height:22%; }
-.spot-walkman{ left:79%; top:68.5%; width:11.5%; height:11.5%; }
+.spot-logo{ left:58.1%; top:22.5%; width:10.8%; height:16.3%; }
+.spot-about{ left:69.2%; top:20.4%; width:11.7%; height:17.9%; }
+.spot-portfolio{ left:81.5%; top:17%; width:16.3%; height:20.7%; }
+.spot-services{ left:58.1%; top:39.3%; width:10.8%; height:15.1%; }
+.spot-ideas{ left:69.2%; top:38.8%; width:11.8%; height:16.5%; }
+.spot-contact{ left:81.5%; top:38.5%; width:16.4%; height:18.4%; }
+.spot-walkman{ left:92.3%; top:54%; width:5%; height:11.6%; }
 
 .deny-flag{
-  position:absolute;left:67.4%;top:44%;width:13.4%;
+  position:absolute;left:69.2%;top:46%;width:11.8%;
   display:none;justify-content:center;pointer-events:none;z-index:6;
 }
 .deny-flag span{
@@ -145,7 +145,7 @@ html,body{margin:0;background:var(--ink);color:var(--cream);font-family:var(--sa
 .deny-flag.show{display:flex}
 
 .music-note{
-  position:absolute;left:84%;top:63.5%;
+  position:absolute;left:91.4%;top:56%;
   font-size:clamp(.9rem,1.8vw,1.4rem);color:var(--amber);
   text-shadow:0 0 10px rgba(224,162,74,.7);
   display:none;pointer-events:none;z-index:6;
@@ -299,7 +299,7 @@ footer .credit{font-size:.62rem;opacity:.6}
   <div class="m-frame">
   <div id="world">
   <picture>
-    <img class="scene" id="fallbackScene" src="assets/scene-v2.jpg" alt="Poste de pilotage S.MART1 Builder : six écrans présentant le studio, avec Jax le whippet dans son panier et une baie vitrée sur une cité végétale">
+    <img class="scene" id="fallbackScene" src="assets/scene-v3.jpg" alt="Bureau S.MART1 Builder : six écrans présentant le studio, un casque posé sur le bureau et une baie vitrée sur Lyon, la Saône et la basilique de Fourvière au crépuscule">
   </picture>
 
   <button class="hotspot spot-logo" id="btnLogo" aria-label="S.MART1 Builder" title="S.MART1 Builder"></button>
@@ -308,7 +308,7 @@ footer .credit{font-size:.62rem;opacity:.6}
   <button class="hotspot spot-services" id="btnServices" aria-haspopup="dialog" aria-label="Services" title="Services"></button>
   <button class="hotspot spot-ideas" id="btnIdeas" aria-label="Idées en cours" title="Idées en cours"></button>
   <button class="hotspot spot-contact" id="btnContact" aria-haspopup="dialog" aria-label="Contact" title="Contact"></button>
-  <button class="hotspot spot-walkman" id="btnWalkman" aria-label="Écouter la musique du Walkman" title="Walkman"></button>
+  <button class="hotspot spot-walkman" id="btnWalkman" aria-label="Écouter la musique du casque" title="Casque"></button>
 
   <div class="deny-flag" id="denyFlag"><span>⛔ CHASSE GARDÉE</span></div>
   <div class="music-note" id="musicNote">♪</div>
@@ -323,7 +323,7 @@ footer .credit{font-size:.62rem;opacity:.6}
   </div>
 
   <div class="m-bottom">
-    <div class="cta">TOUCHEZ LES ÉCRANS OU LE WALKMAN</div>
+    <div class="cta">TOUCHEZ LES ÉCRANS OU LE CASQUE</div>
     <div class="sub">INCLINEZ OU GLISSEZ POUR BALAYER LE MUR<br>TOURNEZ LE TÉLÉPHONE POUR LA VUE COMPLÈTE</div>
     <div class="rule"></div>
     <button class="legal" id="btnLegalMobile">MENTIONS LÉGALES</button>
@@ -338,7 +338,7 @@ footer .credit{font-size:.62rem;opacity:.6}
   <button id="mGateBtn">◉ ÉTABLIR LA LIAISON</button>
 </div>
 
-<p class="hint"><span class="blink">▮</span> CLIQUEZ SUR LES ÉCRANS ET LE WALKMAN POUR EXPLORER</p>
+<p class="hint"><span class="blink">▮</span> CLIQUEZ SUR LES ÉCRANS ET LE CASQUE POUR EXPLORER</p>
 
 <footer>
   S.MART1 BUILDER · STÉPHANE MARTIN · 2026<br>
@@ -967,14 +967,14 @@ footer .credit{font-size:.62rem;opacity:.6}
         '  float m = texture2D(uMask, uv).r;',
         '  float top = 1.0 - uv.y;',
         '  vec2 suv = uv;',
-        /* micro-remous strictement dans l eau, tres attenue */
-        '  suv.y += m * 0.0005 * sin(top*70.0 + uTime*1.4 + uv.x*50.0);',
+        /* reflets qui ondulent horizontalement, strictement sur la Saone */
+        '  suv.x += m * 0.0011 * sin(top*240.0 + uTime*1.3);',
         '  vec3 col = texture2D(uTex, suv).rgb;',
-        /* flux lumineux lent qui descend le long des chutes */
-        '  float f1 = vnoise(vec2(uv.x*110.0, top*55.0 - uTime*0.5));',
-        '  float f2 = vnoise(vec2(uv.x*190.0 + 7.3, top*95.0 - uTime*0.85));',
+        /* scintillement des reflets, etire a l horizontale et derivant lentement */
+        '  float f1 = vnoise(vec2(uv.x*35.0 - uTime*0.12, top*300.0 + uTime*0.35));',
+        '  float f2 = vnoise(vec2(uv.x*60.0 + 7.3 + uTime*0.08, top*480.0 - uTime*0.5));',
         '  float glint = f1*0.55 + f2*0.45 - 0.5;',
-        '  col += m * glint * 0.11 * vec3(0.88, 0.97, 1.06);',
+        '  col += m * glint * 0.12 * vec3(1.06, 0.96, 0.82);',
         '  gl_FragColor = vec4(col, 1.0);',
         '}'
       ].join('\n')
@@ -991,7 +991,7 @@ footer .credit{font-size:.62rem;opacity:.6}
         requestAnimationFrame(loop);
       }
     }
-    loader.load('assets/scene-v2.jpg', function(tex){
+    loader.load('assets/scene-v3.jpg', function(tex){
       tex.minFilter = THREE.LinearFilter;
       tex.magFilter = THREE.LinearFilter;
       uniforms.uTex.value = tex;
@@ -1059,10 +1059,10 @@ footer .credit{font-size:.62rem;opacity:.6}
       var r = stage.getBoundingClientRect();
       var n = 1 + Math.floor(Math.random() * 3);
       var dir = Math.random() < 0.5 ? 1 : -1;
-      var baseY = (0.07 + Math.random() * 0.16) * r.height;
+      var baseY = (0.04 + Math.random() * 0.10) * r.height;
       for(var i = 0; i < n; i++){
         birds.push({
-          x: (dir === 1 ? 0.17 : 0.48) * r.width + (Math.random() - 0.5) * 20,
+          x: (dir === 1 ? 0.255 : 0.443) * r.width + (Math.random() - 0.5) * 12,
           y: baseY + i * (6 + Math.random() * 8),
           vx: dir * (0.018 + Math.random() * 0.008) * r.width / 60,
           size: 3.2 + Math.random() * 2.4,
@@ -1079,7 +1079,7 @@ footer .credit{font-size:.62rem;opacity:.6}
         spawnFlock();
         nextFlock = t + 9000 + Math.random() * 11000;
       }
-      var x0 = 0.185 * r.width, x1 = 0.465 * r.width;
+      var x0 = 0.267 * r.width, x1 = 0.431 * r.width;
       for(var i = birds.length - 1; i >= 0; i--){
         var b = birds[i];
         b.x += b.vx;
@@ -1119,8 +1119,8 @@ footer .credit{font-size:.62rem;opacity:.6}
     var frame = document.querySelector('.m-frame');
     var gate = document.getElementById('mGate');
     var RATIO = 1672 / 941;
-    /* le mur des six ecrans occupe 43% de la largeur de l image : on montre 45% */
-    var WALL_SHARE = 0.45, WALL_CX = 0.769, WALL_CY = 0.285;
+    /* le mur des six ecrans occupe 40% de la largeur de l image : on montre 42% */
+    var WALL_SHARE = 0.42, WALL_CX = 0.780, WALL_CY = 0.369;
     var IW = 0, IH = 0, FW = 0, FH = 0, travelX = 0, travelY = 0, wide = false;
     var base = {x:0, y:0}, target = {x:0, y:0}, cur = {x:0, y:0};
     var drag = null, moved = 0, gN = null, bN = null;
