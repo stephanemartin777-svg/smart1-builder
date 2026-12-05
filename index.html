@@ -126,8 +126,16 @@ html,body{margin:0;background:var(--ink);color:var(--cream);font-family:var(--sa
   60%{transform:translateX(-3px)}
   80%{transform:translateX(2px)}
 }
+/* Les écrans s'allument un par un pour signaler qu'on peut cliquer */
+.hotspot.lit::after{animation:light 1.9s cubic-bezier(.4,0,.2,1) both}
+@keyframes light{
+  0%{background:transparent;box-shadow:0 0 0 0 rgba(240,190,110,0),0 0 0 0 rgba(224,162,74,0)}
+  22%{background:rgba(224,162,74,.07);box-shadow:0 0 0 2px rgba(240,190,110,.95),0 0 30px 6px rgba(224,162,74,.45)}
+  62%{background:rgba(224,162,74,.05);box-shadow:0 0 0 2px rgba(240,190,110,.8),0 0 22px 4px rgba(224,162,74,.32)}
+  100%{background:transparent;box-shadow:0 0 0 0 rgba(240,190,110,0),0 0 0 0 rgba(224,162,74,0)}
+}
 @media (prefers-reduced-motion: reduce){
-  .hotspot.pulse::after,.hotspot.deny::after{animation:none}
+  .hotspot.pulse::after,.hotspot.deny::after,.hotspot.lit::after{animation:none}
 }
 
 .spot-logo{ left:58.1%; top:22.5%; width:10.8%; height:16.3%; }
@@ -774,6 +782,33 @@ body.intro-on{overflow:hidden}
     startAmbient();
   });
 
+  /* Allume le contour des écrans un par un ; recommence toutes les 12 s tant que le visiteur n'a cliqué sur aucun */
+  var LIT_ORDER = ['btnLogo','btnAbout','btnPortfolio','btnServices','btnIdeas','btnContact','btnWalkman'];
+  var litTimer = null, litStopped = false;
+  function lightScreens(){
+    if(litStopped || reduced) return;
+    LIT_ORDER.forEach(function(id, i){
+      var b = document.getElementById(id); if(!b) return;
+      setTimeout(function(){
+        if(litStopped) return;
+        b.classList.remove('lit'); void b.offsetWidth; b.classList.add('lit');
+        setTimeout(function(){ b.classList.remove('lit'); }, 2000);
+      }, i * 380);
+    });
+  }
+  function startLighting(){
+    if(litTimer || litStopped || reduced) return;
+    lightScreens();
+    litTimer = setInterval(lightScreens, 12000);
+  }
+  document.querySelectorAll('.hotspot').forEach(function(b){
+    b.addEventListener('click', function(){
+      litStopped = true; if(litTimer){ clearInterval(litTimer); litTimer = null; }
+      document.querySelectorAll('.hotspot.lit').forEach(function(x){ x.classList.remove('lit'); });
+    });
+  });
+  window.__startLighting = startLighting;
+
   function flash(btn){
     btn.classList.add('pulse');
     setTimeout(function(){btn.classList.remove('pulse')}, 1100);
@@ -922,10 +957,8 @@ body.intro-on{overflow:hidden}
     });
   });
 
-  if(!reduced){
-    setTimeout(function(){
-      document.querySelectorAll('.hotspot').forEach(flash);
-    }, 900);
+  if(!reduced && !document.getElementById('intro')){
+    setTimeout(startLighting, 900);
   }
 
   /* ============ SCÈNE VIVANTE — WebGL ============ */
@@ -1265,7 +1298,7 @@ body.intro-on{overflow:hidden}
    puis se fond dans le site, chargé dessous. ?nointro pour l'ignorer. */
 (function(){
   var intro = document.getElementById('intro');
-  if(location.search.indexOf('nointro') > -1){ intro.parentNode.removeChild(intro); return; }
+  if(location.search.indexOf('nointro') > -1){ intro.parentNode.removeChild(intro); setTimeout(function(){ if(window.__startLighting) window.__startLighting(); }, 900); return; }
   var v = document.getElementById('introVideo');
   var HANDOFF = 46.87; /* fin de la recomposition du site par bandes, sur 49,6 s */
   var done = false;
@@ -1274,11 +1307,7 @@ body.intro-on{overflow:hidden}
     if(done) return; done = true;
     intro.classList.add('out');
     document.body.classList.remove('intro-on');
-    setTimeout(function(){
-      document.querySelectorAll('.hotspot').forEach(function(b){
-        b.classList.add('pulse'); setTimeout(function(){ b.classList.remove('pulse'); }, 1100);
-      });
-    }, 900);
+    setTimeout(function(){ if(window.__startLighting) window.__startLighting(); }, 900);
     setTimeout(function(){ if(v.muted || v.ended){ v.pause(); intro.style.display = 'none'; } }, 1500);
   }
   v.addEventListener('timeupdate', function(){ if(v.currentTime >= HANDOFF) reveal(); });
