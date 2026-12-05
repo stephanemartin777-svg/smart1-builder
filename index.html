@@ -406,7 +406,7 @@ body.intro-on{overflow:hidden}
 
     <div class="work">
       <span class="tag">Propriété intellectuelle</span>
-      <p>L'ensemble des textes et du code de ce site est la propriété de Stéphane Martin, sauf mention contraire. Le visuel principal a été créé avec l'assistance d'outils d'IA générative puis retravaillé. La musique "Dream" est une œuvre tierce par Tyler Gill, diffusée sous licence Pixabay (usage commercial autorisé, aucune autorisation supplémentaire requise). Toute reproduction du reste du contenu sans autorisation est interdite.</p>
+      <p>L'ensemble des textes et du code de ce site est la propriété de Stéphane Martin, sauf mention contraire. Le visuel principal a été créé avec l'assistance d'outils d'IA générative puis retravaillé. La musique "Dream" est une œuvre tierce par Tyler Gill, diffusée sous licence Pixabay (usage commercial autorisé, aucune autorisation supplémentaire requise). Sons d'ambiance : « Mechanical Keyboard » par bangcorrupt (Freesound, CC0) ; « Book, Flipping Through Pages, A.wav » par InspectorJ (www.jshaw.co.uk) de Freesound.org, licence CC BY 4.0, raccourci et normalisé. Toute reproduction du reste du contenu sans autorisation est interdite.</p>
     </div>
 
     <div class="work">
@@ -680,102 +680,84 @@ body.intro-on{overflow:hidden}
     tone(640, .012, .05, 'sine', .06);
   }
 
-  /* Ambiance sonore de la piece : souffle doux + oiseaux + trafic lointain, coupe quand un ecran est ouvert */
-  var ambient = {started:false, gain:null, active:false};
+  /* Ambiance sonore : bureau cosy à Lyon. Fond de pièce, ville lointaine, clavier mécanique par moments,
+     une page qu'on tourne. Tout est synthétisé ; coupé quand un écran est ouvert. */
+  var ambient = {started:false, bus:null, active:false};
+  function brownBuffer(c, sec, k){
+    var len = sec * c.sampleRate, buf = c.createBuffer(1, len, c.sampleRate), d = buf.getChannelData(0), last = 0;
+    for(var i = 0; i < len; i++){ var w = Math.random() * 2 - 1; d[i] = (last + k * w) / (1 + k); last = d[i]; d[i] *= 3.5; }
+    return buf;
+  }
   function startAmbient(){
     if(ambient.started) return;
     var c = ctx(); if(!c) return;
 
-    /* souffle de fond */
-    var len = 2 * c.sampleRate;
-    var buf = c.createBuffer(1, len, c.sampleRate);
-    var d = buf.getChannelData(0);
-    var last = 0;
-    for(var i = 0; i < len; i++){
-      var w = Math.random() * 2 - 1;
-      d[i] = (last + 0.02 * w) / 1.02;
-      last = d[i];
-      d[i] *= 3.5;
-    }
-    var src = c.createBufferSource();
-    src.buffer = buf; src.loop = true;
-    var filt = c.createBiquadFilter();
-    filt.type = 'lowpass'; filt.frequency.value = 300; filt.Q.value = 0.4;
-    var g = c.createGain(); g.gain.value = 0;
-    var lfo = c.createOscillator(); lfo.frequency.value = 0.07;
-    var lfoGain = c.createGain(); lfoGain.gain.value = 0.008;
-    lfo.connect(lfoGain); lfoGain.connect(g.gain);
-    src.connect(filt); filt.connect(g); g.connect(c.destination);
-    src.start(); lfo.start();
+    /* bus commun : tout passe par lui, adouci, et se coupe d'un seul geste */
+    var bus = c.createGain(); bus.gain.value = 0;
+    var soft = c.createBiquadFilter(); soft.type = 'lowpass'; soft.frequency.value = 7000;
+    bus.connect(soft); soft.connect(c.destination);
 
-    /* bruit de circulation tres lointain, continu et tres bas */
-    var trafficLen = 4 * c.sampleRate;
-    var trafficBuf = c.createBuffer(1, trafficLen, c.sampleRate);
-    var td = trafficBuf.getChannelData(0);
-    var tlast = 0;
-    for(var j = 0; j < trafficLen; j++){
-      var tw = Math.random() * 2 - 1;
-      td[j] = (tlast + 0.01 * tw) / 1.01;
-      tlast = td[j];
-    }
-    var tsrc = c.createBufferSource();
-    tsrc.buffer = trafficBuf; tsrc.loop = true;
-    var tfilt = c.createBiquadFilter();
-    tfilt.type = 'lowpass'; tfilt.frequency.value = 180;
-    var tgain = c.createGain(); tgain.gain.value = 0;
-    tsrc.connect(tfilt); tfilt.connect(tgain); tgain.connect(c.destination);
-    tsrc.start();
+    /* fond de pièce : un souffle très bas, à peine perceptible */
+    var room = c.createBufferSource(); room.buffer = brownBuffer(c, 3, 0.02); room.loop = true;
+    var rf = c.createBiquadFilter(); rf.type = 'lowpass'; rf.frequency.value = 180;
+    var rg = c.createGain(); rg.gain.value = 0.035;
+    room.connect(rf); rf.connect(rg); rg.connect(bus); room.start();
 
-    ambient.gain = g;
-    ambient.trafficGain = tgain;
+    /* la ville derrière la fenêtre, très loin */
+    var city = c.createBufferSource(); city.buffer = brownBuffer(c, 5, 0.01); city.loop = true;
+    var cf = c.createBiquadFilter(); cf.type = 'bandpass'; cf.frequency.value = 260; cf.Q.value = 0.6;
+    var cg = c.createGain(); cg.gain.value = 0.02;
+    var clfo = c.createOscillator(); clfo.frequency.value = 0.05;
+    var clg = c.createGain(); clg.gain.value = 0.008; clfo.connect(clg); clg.connect(cg.gain);
+    city.connect(cf); cf.connect(cg); cg.connect(bus); city.start(); clfo.start();
+
+    /* bruit blanc réutilisé pour les touches et les pages */
+    var wl = c.sampleRate, wb = c.createBuffer(1, wl, c.sampleRate), wd = wb.getChannelData(0);
+    for(var i = 0; i < wl; i++) wd[i] = Math.random() * 2 - 1;
+    ambient.white = wb;
+
+    ambient.bus = bus;
     ambient.started = true;
-    scheduleBird();
+    chargerSons();
+    scheduleTyping(); schedulePage();
     updateAmbient();
   }
 
-  function chirp(){
-    var c = ctx(); if(!c || !ambient.active) return;
-    var base = 2400 + Math.random() * 1400;
-    var notes = 2 + Math.floor(Math.random() * 3);
-    for(var n = 0; n < notes; n++){
-      (function(k){
-        var t0 = k * 0.09;
-        var o = c.createOscillator(), g = c.createGain();
-        o.type = 'sine';
-        var f0 = base + (Math.random()-0.5) * 300;
-        o.frequency.setValueAtTime(f0, c.currentTime + t0);
-        o.frequency.exponentialRampToValueAtTime(f0 * 1.4, c.currentTime + t0 + 0.05);
-        o.frequency.exponentialRampToValueAtTime(f0 * 0.9, c.currentTime + t0 + 0.1);
-        g.gain.setValueAtTime(0, c.currentTime + t0);
-        g.gain.linearRampToValueAtTime(0.02, c.currentTime + t0 + 0.015);
-        g.gain.exponentialRampToValueAtTime(0.0005, c.currentTime + t0 + 0.11);
-        o.connect(g); g.connect(c.destination);
-        o.start(c.currentTime + t0);
-        o.stop(c.currentTime + t0 + 0.13);
-      })(n);
-    }
+  /* Vrais enregistrements : clavier Keychron K7 Pro (bangcorrupt, CC0) et pages de livre (InspectorJ, CC-BY 4.0) */
+  var SONS = {clavier:[], pages:[]};
+  function chargerSon(url, liste){
+    fetch(url).then(function(r){ return r.arrayBuffer(); })
+      .then(function(a){ return new Promise(function(ok, ko){ audioCtx.decodeAudioData(a, ok, ko); }); })
+      .then(function(b){ liste.push(b); }).catch(function(){});
   }
-  var birdTimer = null;
-  function scheduleBird(){
-    clearTimeout(birdTimer);
-    var delay = 4000 + Math.random() * 9000;
-    birdTimer = setTimeout(function(){
-      if(ambient.active) chirp();
-      scheduleBird();
-    }, delay);
+  function chargerSons(){
+    for(var k = 1; k <= 7; k++) chargerSon('assets/sons/clavier-' + k + '.mp3', SONS.clavier);
+    chargerSon('assets/sons/pages.mp3', SONS.pages);
   }
+  function jouer(buf, vol, rate){
+    var c = audioCtx, src = c.createBufferSource(), g = c.createGain();
+    src.buffer = buf; src.playbackRate.value = rate || 1; g.gain.value = vol;
+    src.connect(g); g.connect(ambient.bus); src.start(c.currentTime + 0.05);
+  }
+  function typingBurst(){
+    if(!SONS.clavier.length) return;
+    jouer(SONS.clavier[Math.floor(Math.random() * SONS.clavier.length)], 0.32, 0.97 + Math.random() * 0.06);
+  }
+  function pageTurn(){
+    if(!SONS.pages.length) return;
+    jouer(SONS.pages[0], 0.28, 0.9 + Math.random() * 0.2);
+  }
+  var typeTimer = null, pageTimer = null;
+  function scheduleTyping(){ clearTimeout(typeTimer); typeTimer = setTimeout(function(){ if(ambient.active) typingBurst(); scheduleTyping(); }, 9000 + Math.random() * 10000); }
+  function schedulePage(){ clearTimeout(pageTimer); pageTimer = setTimeout(function(){ if(ambient.active) pageTurn(); schedulePage(); }, 12000 + Math.random() * 14000); }
 
   function updateAmbient(){
     if(!ambient.started || !audioCtx) return;
     var modalOpen = !!document.querySelector('.modal-veil.open');
     var walkmanOn = !document.getElementById('walkmanAudio').paused;
     ambient.active = !(modalOpen || walkmanOn);
-    var target = ambient.active ? 0.035 : 0;
-    var trafficTarget = ambient.active ? 0.018 : 0;
-    ambient.gain.gain.cancelScheduledValues(audioCtx.currentTime);
-    ambient.gain.gain.setTargetAtTime(target, audioCtx.currentTime, 0.5);
-    ambient.trafficGain.gain.cancelScheduledValues(audioCtx.currentTime);
-    ambient.trafficGain.gain.setTargetAtTime(trafficTarget, audioCtx.currentTime, 0.7);
+    ambient.bus.gain.cancelScheduledValues(audioCtx.currentTime);
+    ambient.bus.gain.setTargetAtTime(ambient.active ? 1 : 0, audioCtx.currentTime, 0.5);
   }
   document.addEventListener('pointerdown', function once(){
     document.removeEventListener('pointerdown', once);
