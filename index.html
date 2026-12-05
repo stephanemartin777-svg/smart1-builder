@@ -1281,7 +1281,7 @@ body.intro-on{overflow:hidden}
   var intro = document.getElementById('intro');
   if(location.search.indexOf('nointro') > -1){ intro.parentNode.removeChild(intro); return; }
   var v = document.getElementById('introVideo');
-  var HANDOFF = 34.1; /* fin de la recomposition du site par bandes, sur 36,2 s */
+  var HANDOFF = 46.87; /* fin de la recomposition du site par bandes, sur 49,6 s */
   var done = false;
   document.body.classList.add('intro-on');
   function reveal(){
@@ -1301,24 +1301,26 @@ body.intro-on{overflow:hidden}
   var snd = document.getElementById('introSound');
   var userMuted = false;
   function label(){ snd.textContent = v.muted ? '♪ ACTIVER LE SON' : '♪ COUPER LE SON'; }
-  /* Le son part d'entrée. Si le navigateur refuse le son avant toute interaction,
-     la vidéo démarre muette et le son s'enclenche au premier clic, toucher ou touche du clavier. */
-  function autoUnmute(e){
-    if(done || userMuted) return;
+  /* La vidéo ne part jamais muette. Elle démarre avec le son ; si le navigateur refuse le son
+     avant toute interaction (Safari, lien ouvert depuis un mail ou un réseau social), elle attend
+     sur son image d'ouverture avec « LANCER LA VIDÉO » : un toucher n'importe où et elle part avec le son. */
+  var playBtn = document.getElementById('introPlay');
+  function lancer(e){
+    if(done) return;
     if(e && e.target && e.target.closest && e.target.closest('#introSkip, #introSound')) return;
-    v.muted = false; v.volume = 0.8; if(v.paused) v.play(); label();
-    ['pointerdown','keydown','touchend'].forEach(function(n){ document.removeEventListener(n, autoUnmute, true); });
+    playBtn.style.display = 'none'; intro.removeEventListener('click', lancer);
+    v.muted = userMuted; v.volume = 0.8; v.play().catch(function(){}); label();
   }
-  v.volume = 0.8; v.muted = false;
+  v.volume = 0.8; v.muted = false; label();
   var p = v.play();
   if(p && p.catch){
     p.catch(function(){
-      v.muted = true; label();
-      v.play().catch(function(){ document.getElementById('introPlay').style.display = 'block'; });
-      ['pointerdown','keydown','touchend'].forEach(function(n){ document.addEventListener(n, autoUnmute, true); });
+      if(done) return;
+      playBtn.style.display = 'block';
+      intro.addEventListener('click', lancer);
     });
   }
-  document.getElementById('introPlay').addEventListener('click', function(){ this.style.display = 'none'; v.muted = userMuted; v.play(); label(); });
+  playBtn.addEventListener('click', function(e){ e.stopPropagation(); lancer(e); });
   snd.addEventListener('click', function(){
     v.muted = !v.muted; userMuted = v.muted;
     if(!v.muted){ v.volume = 0.8; if(v.paused) v.play(); }
