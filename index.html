@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>S.MART1 Builder — Stéphane Martin</title>
 <meta name="description" content="Stéphane Martin, Product Builder à Lyon. Sites, webapps, logiciels SaaS, automatisations et assistants IA : du problème de terrain à l'outil qui tourne.">
 <meta property="og:type" content="website">
@@ -314,6 +314,9 @@ footer .credit{font-size:.62rem;opacity:.6}
   background:rgba(14,14,13,.72);border:1px solid rgba(236,232,225,.35);border-radius:999px;padding:11px 18px;cursor:pointer;
   -webkit-tap-highlight-color:transparent}
 #intro .ib:hover{border-color:#E0401C}
+#introFull{display:none}
+@media (max-height:500px){ #introBar{bottom:calc(8px + env(safe-area-inset-bottom));gap:8px} #intro .ib{font-size:10px;padding:7px 12px;letter-spacing:.12em} #introTurn{display:none} }
+@media (hover:none) and (pointer:coarse){ #introFull{display:inline-block} }
 #introPlay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:none;font-size:14px;padding:16px 26px}
 body.intro-on{overflow:hidden}
 </style>
@@ -325,6 +328,7 @@ body.intro-on{overflow:hidden}
   <button class="ib" id="introPlay">▶ LANCER LA VIDÉO</button>
   <div id="introTurn">↻ TOURNEZ LE TÉLÉPHONE POUR LA VIDÉO EN GRAND</div>
   <div id="introBar">
+    <button class="ib" id="introFull">⛶ PLEIN ÉCRAN</button>
     <button class="ib" id="introSound">♪ COUPER LE SON</button>
     <button class="ib" id="introSkip">PASSER AU SITE →</button>
   </div>
@@ -1285,8 +1289,16 @@ body.intro-on{overflow:hidden}
   var HANDOFF = 46.87; /* fin de la recomposition du site par bandes, sur 49,6 s */
   var done = false;
   document.body.classList.add('intro-on');
+  function sortirPleinEcran(){
+    try{
+      if(document.fullscreenElement && document.exitFullscreen) document.exitFullscreen();
+      else if(document.webkitFullscreenElement && document.webkitExitFullscreen) document.webkitExitFullscreen();
+      if(v.webkitDisplayingFullscreen && v.webkitExitFullscreen) v.webkitExitFullscreen();
+    }catch(e){}
+  }
   function reveal(){
     if(done) return; done = true;
+    sortirPleinEcran();
     intro.classList.add('out');
     document.body.classList.remove('intro-on');
     setTimeout(function(){ if(window.__startLighting) window.__startLighting(); }, 900);
@@ -1318,6 +1330,16 @@ body.intro-on{overflow:hidden}
     });
   }
   playBtn.addEventListener('click', function(e){ e.stopPropagation(); lancer(e); });
+  /* Plein écran sur téléphone et tablette. Android et iPad : toute l'intro (boutons compris).
+     iPhone : Safari n'autorise que le lecteur vidéo d'Apple ; à la fin, le site reprend la main. */
+  document.getElementById('introFull').addEventListener('click', function(e){
+    e.stopPropagation();
+    playBtn.style.display = 'none'; intro.removeEventListener('click', lancer);
+    if(v.paused){ v.muted = userMuted; v.volume = 0.8; v.play().catch(function(){}); label(); }
+    var req = intro.requestFullscreen || intro.webkitRequestFullscreen;
+    if(req){ try{ var r = req.call(intro); if(r && r.catch) r.catch(function(){ if(v.webkitEnterFullscreen) v.webkitEnterFullscreen(); }); return; }catch(err){} }
+    if(v.webkitEnterFullscreen) v.webkitEnterFullscreen();
+  });
   snd.addEventListener('click', function(){
     v.muted = !v.muted; userMuted = v.muted;
     if(!v.muted){ v.volume = 0.8; if(v.paused) v.play(); }
