@@ -4,118 +4,352 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Product Builder à Lyon : le métier expliqué · Stéphane Martin</title>
-<meta name="description" content="Qu'est-ce qu'un Product Builder ? Définition, titre RNCP 39108, différences avec le Product Owner et le Product Manager. Stéphane Martin, Product Builder à Lyon.">
+<meta name="description" content="Qu'est-ce qu'un Product Builder ? Définition, titre RNCP 39108, méthode, différences avec le Product Owner et le Product Manager. Stéphane Martin, Product Builder à Lyon.">
 <link rel="canonical" href="https://stephanemartin777-svg.github.io/smart1-builder/product-builder-lyon.html">
 <meta name="robots" content="index, follow">
 <meta name="author" content="Stéphane Martin">
+<meta name="theme-color" content="#dfe3d3">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:site_name" content="S.MART1 Builder">
 <meta property="og:title" content="Product Builder à Lyon : le métier expliqué">
-<meta property="og:description" content="Définition, statut officiel et différences avec le Product Owner et le Product Manager.">
+<meta property="og:description" content="Du problème de terrain à l'outil qui tourne. Définition, méthode, et ce qui distingue le Product Builder du PO et du PM.">
 <meta property="og:url" content="https://stephanemartin777-svg.github.io/smart1-builder/product-builder-lyon.html">
-<meta property="og:image" content="https://stephanemartin777-svg.github.io/smart1-builder/assets/showreel-poster.jpg">
+<meta property="og:image" content="https://stephanemartin777-svg.github.io/smart1-builder/assets/pb/hero.jpg">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="assets/fonts/inter-tight-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/pb/hero.jpg" as="image">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Article","headline":"Product Builder à Lyon : le métier expliqué","inLanguage":"fr","author":{"@id":"https://stephanemartin777-svg.github.io/smart1-builder/#stephane","@type":"Person","name":"Stéphane Martin"},"publisher":{"@type":"Person","name":"Stéphane Martin"},"datePublished":"2026-12-06","image":"https://stephanemartin777-svg.github.io/smart1-builder/assets/showreel-poster.jpg","mainEntityOfPage":"https://stephanemartin777-svg.github.io/smart1-builder/product-builder-lyon.html"}
+{"@context":"https://schema.org","@type":"Article","headline":"Product Builder à Lyon : le métier expliqué","inLanguage":"fr","author":{"@id":"https://stephanemartin777-svg.github.io/smart1-builder/#stephane","@type":"Person","name":"Stéphane Martin","jobTitle":"Product Builder"},"publisher":{"@type":"Person","name":"Stéphane Martin"},"datePublished":"2026-12-06","dateModified":"2026-12-06","image":"https://stephanemartin777-svg.github.io/smart1-builder/assets/pb/hero.jpg","mainEntityOfPage":"https://stephanemartin777-svg.github.io/smart1-builder/product-builder-lyon.html"}
 </script>
 <style>
-:root{--ink:#0d0a06;--amber:#e0a24a;--cream:#ede2cd;--dim:#b8a98c;--line:#2c241a;
---mono:ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,monospace;
---sans:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,Roboto,Helvetica,Arial,sans-serif}
+@font-face{font-family:"Inter Tight";src:url(assets/fonts/inter-tight-var.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Instrument Serif";src:url(assets/fonts/instrument-serif-italic.woff2) format("woff2");font-style:italic;font-weight:400;font-display:swap}
+:root{
+  --bg:#e2e5d6; --bg2:#eceadb; --sage:#b9c2ab; --sage-d:#8d9a7e; --ink:#1f231c; --ink2:#4c5345; --dim:#737a6a;
+  --cream:#f6f2e9; --verm:#e8492c; --glass:rgba(250,248,242,.58); --line:rgba(31,35,28,.10);
+  --sans:"Inter Tight",-apple-system,"SF Pro Display",Helvetica,Arial,sans-serif;
+  --serif:"Instrument Serif","New York",Georgia,serif;
+  --mono:ui-monospace,"SF Mono",Menlo,monospace;
+}
 *{box-sizing:border-box}
-html,body{margin:0;background:var(--ink);color:var(--cream);font-family:var(--sans);line-height:1.65}
-.wrap{max-width:760px;margin:0 auto;padding:48px 22px 70px}
-.top{font-family:var(--mono);font-size:.74rem;letter-spacing:.12em;color:var(--dim);text-transform:uppercase}
-.top a{color:var(--amber);text-decoration:none}
-h1{font-size:clamp(1.9rem,5vw,2.7rem);line-height:1.15;margin:18px 0 8px;letter-spacing:-.01em}
-.lead{color:var(--dim);font-size:1.08rem;margin:0 0 30px}
-h2{font-family:var(--mono);font-size:.86rem;letter-spacing:.14em;text-transform:uppercase;color:var(--amber);margin:44px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--line)}
-p{margin:10px 0}
-ul{padding-left:20px;margin:10px 0}
-li{margin:6px 0}
-dt{font-weight:600;margin-top:16px}
-dd{margin:4px 0 0}
-.ex{color:var(--dim);font-style:italic}
-.tbl{overflow-x:auto}
-table{border-collapse:collapse;width:100%;margin:14px 0;font-size:.95rem;min-width:520px}
-th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
-th{font-family:var(--mono);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);font-weight:500}
-tr.pb td{background:rgba(224,162,74,.09);color:#fff;font-weight:600}
-.quote{border-left:3px solid var(--amber);padding:12px 18px;margin:22px 0;font-size:1.15rem;font-weight:600;background:rgba(224,162,74,.06)}
-.cta{margin-top:40px;padding:26px;border:1px solid var(--line);background:rgba(237,226,205,.03)}
-.cta a.btn{display:inline-block;margin-top:12px;font-family:var(--mono);font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);background:var(--amber);padding:12px 18px;text-decoration:none}
-.src{font-size:.82rem;color:var(--dim)}
-footer{font-family:var(--mono);font-size:.72rem;color:var(--dim);text-align:center;padding:30px 0 50px;letter-spacing:.08em}
-footer a{color:inherit}
+html{background:var(--bg)}
+body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+img{max-width:100%;display:block}
+a{color:inherit}
+em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.01em}
+.v{color:var(--verm)}
+.kick{font:600 12px/1 var(--mono);letter-spacing:.28em;text-transform:uppercase;color:var(--dim)}
+.glass{background:var(--glass);backdrop-filter:blur(18px) saturate(1.25);-webkit-backdrop-filter:blur(18px) saturate(1.25);border:1px solid rgba(255,255,255,.75);box-shadow:0 18px 50px rgba(55,65,45,.10)}
+.wrap{width:min(1180px,90vw);margin:0 auto}
+
+/* NAV */
+nav{position:fixed;top:22px;left:50%;transform:translateX(-50%);width:min(1180px,92vw);display:flex;align-items:center;justify-content:space-between;padding:10px 10px 10px 22px;border-radius:999px;z-index:50}
+.logo{font-weight:700;font-size:15px;letter-spacing:.03em;text-decoration:none}
+.logo i{color:var(--verm);font-style:normal}
+.links{display:flex;gap:28px;font-size:14px;color:var(--ink2)}
+.links a{text-decoration:none}.links a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:15px;text-decoration:none;border-radius:999px;padding:15px 26px;transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s}
+.btn:hover{transform:translateY(-2px)}
+.btn.dark{background:var(--ink);color:var(--cream);box-shadow:0 10px 30px rgba(31,35,28,.18)}
+.btn.sm{padding:10px 18px;font-size:14px}
+.btn.glass{color:var(--ink)}
+
+/* HERO */
+.hero{position:relative;padding-top:168px;background:radial-gradient(ellipse 75% 55% at 52% 34%,#efecdc 0%,#dfe2d1 52%,#c6cdb7 100%);overflow:hidden}
+.hero .copy{position:relative;z-index:3;text-align:center}
+h1{font-size:clamp(54px,8vw,124px);font-weight:740;letter-spacing:-.034em;line-height:.92;margin:20px 0 0}
+h1 .line{display:block;overflow:hidden;padding-bottom:.08em}
+h1 .line>span{display:inline-block}
+h1 em.s{font-size:1.04em;letter-spacing:-.025em;color:var(--verm)}
+.hero .sub{margin:22px auto 0;max-width:560px;font-size:19px;line-height:1.5;color:var(--ink2)}
+.hero .btns{margin-top:30px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.scene{position:relative;z-index:1;margin:-330px auto 0;width:min(1500px,118vw);left:50%;transform:translateX(-50%)}
+.scene img{width:100%;
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 26%,#000 80%,transparent 100%),linear-gradient(to right,transparent 0%,#000 14%,#000 86%,transparent 100%);
+  -webkit-mask-composite:source-in;mask-image:linear-gradient(to bottom,transparent 0%,#000 26%,#000 80%,transparent 100%),linear-gradient(to right,transparent 0%,#000 14%,#000 86%,transparent 100%);mask-composite:intersect}
+.float{position:absolute;z-index:4;padding:16px 18px;border-radius:20px;font-size:13px;color:var(--dim)}
+.float b{display:block;font-size:26px;color:var(--ink);letter-spacing:-.03em;font-weight:700}
+.f1{left:7%;bottom:22%}.f2{right:7%;bottom:36%}
+.f2 .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--verm);margin-right:7px;box-shadow:0 0 0 0 rgba(232,73,44,.5);animation:pulse 2.4s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(232,73,44,0)}100%{box-shadow:0 0 0 0 rgba(232,73,44,0)}}
+.hero-fade{position:absolute;left:0;right:0;bottom:0;height:160px;background:linear-gradient(to bottom,rgba(226,229,214,0),var(--bg));z-index:2;pointer-events:none}
+.scroll-cue{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);z-index:5;font:600 11px var(--mono);letter-spacing:.3em;color:var(--dim)}
+
+/* SECTIONS */
+section.blk{padding:130px 0}
+h2{font-size:clamp(40px,5.4vw,78px);font-weight:720;letter-spacing:-.03em;line-height:.98;margin:18px 0 0}
+h2 em.s{color:var(--verm)}
+.lead{font-size:21px;line-height:1.55;color:var(--ink2);max-width:640px;margin-top:24px}
+
+/* STATUT */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:60px}
+.stat{border-radius:26px;padding:30px 28px 28px}
+.stat .n{font-size:58px;font-weight:720;letter-spacing:-.03em;line-height:1}
+.stat .n em.s{font-size:1.05em}
+.stat p{margin:14px 0 0;color:var(--ink2);font-size:16px;line-height:1.5}
+.stat .k{font:600 11px var(--mono);letter-spacing:.22em;color:var(--dim);text-transform:uppercase;margin-bottom:18px}
+
+/* FAIT */
+.does{display:grid;grid-template-columns:1.05fr .95fr;gap:70px;align-items:start}
+.does ul{list-style:none;padding:0;margin:0}
+.does li{display:flex;gap:18px;padding:24px 0;border-top:1px solid var(--line);font-size:18px;line-height:1.5;color:var(--ink2)}
+.does li:last-child{border-bottom:1px solid var(--line)}
+.does li b{color:var(--ink);font-weight:650}
+.does li .i{font:600 12px var(--mono);color:var(--verm);padding-top:5px;min-width:26px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
+.chip{font-size:14px;padding:9px 15px;border-radius:999px;color:var(--ink2)}
+
+/* METHODE */
+.method{background:linear-gradient(to bottom,var(--bg) 0%,#d9ddcb 12%,#d9ddcb 88%,var(--bg) 100%)}
+.station{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;margin-top:120px}
+.station:nth-child(even) .pic{order:2}
+.pic{position:relative;border-radius:34px;overflow:hidden;aspect-ratio:5/4;box-shadow:0 40px 90px rgba(55,65,45,.18)}
+.pic img{width:100%;height:100%;object-fit:cover;transform:scale(1.12)}
+.pic .tag{position:absolute;left:18px;top:18px;padding:8px 14px;border-radius:999px;font:600 11px var(--mono);letter-spacing:.2em;color:var(--ink)}
+.station .num{font:600 13px var(--mono);letter-spacing:.24em;color:var(--verm)}
+.station h3{font-size:clamp(38px,4.4vw,64px);font-weight:720;letter-spacing:-.03em;line-height:1;margin:14px 0 0}
+.station p{font-size:18px;line-height:1.6;color:var(--ink2);margin:20px 0 0;max-width:520px}
+.term{margin-top:26px;border-radius:22px;padding:22px 24px;max-width:520px}
+.term .t{font:600 11px var(--mono);letter-spacing:.2em;color:var(--dim);text-transform:uppercase}
+.term .d{margin-top:8px;font-size:16px;line-height:1.55;color:var(--ink)}
+.term .ex{margin-top:10px;font-family:var(--serif);font-style:italic;font-size:19px;line-height:1.4;color:var(--ink2)}
+
+/* ROLES */
+.roles{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:64px;align-items:stretch}
+.role{border-radius:28px;padding:32px 28px 30px;display:flex;flex-direction:column}
+.role .who{font:600 12px var(--mono);letter-spacing:.22em;color:var(--dim);text-transform:uppercase}
+.role .q{font-size:28px;font-weight:680;letter-spacing:-.022em;line-height:1.12;margin-top:22px}
+.role dl{margin:28px 0 0;font-size:15px}
+.role dt{color:var(--dim);font:600 11px var(--mono);letter-spacing:.18em;text-transform:uppercase;margin-top:16px}
+.role dd{margin:6px 0 0;color:var(--ink);font-weight:550}
+.role p{margin:auto 0 0;padding-top:26px;font-size:15px;line-height:1.55;color:var(--ink2)}
+.role.pb{background:var(--ink);color:var(--cream);border:none;box-shadow:0 40px 90px rgba(31,35,28,.28);transform:translateY(-14px)}
+.role.pb .who,.role.pb dt{color:#a3aa95}.role.pb dd{color:var(--cream)}.role.pb p{color:#c9ceba}
+.role.pb .q em.s{color:var(--verm)}
+.big-quote{margin:110px auto 0;text-align:center;font-size:clamp(38px,5.4vw,80px);font-weight:720;letter-spacing:-.03em;line-height:1.02;max-width:1050px}
+.big-quote .w{display:inline-block;opacity:.18}
+.big-quote em.s{color:var(--verm)}
+
+/* CTA */
+.cta{position:relative;border-radius:40px;overflow:hidden;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;background:var(--cream);box-shadow:0 50px 120px rgba(55,65,45,.18)}
+.cta .txt{padding:70px 64px}
+.cta h2{font-size:clamp(38px,4.4vw,64px)}
+.cta p{font-size:19px;line-height:1.55;color:var(--ink2);margin:22px 0 32px;max-width:460px}
+.cta .img{height:100%;min-height:440px;background:url(assets/pb/hero.jpg) 46% 30%/240% auto no-repeat}
+
+/* SOURCES / FOOTER */
+.src{margin-top:100px;padding-top:30px;border-top:1px solid var(--line);display:grid;grid-template-columns:200px 1fr;gap:30px;font-size:14px;color:var(--dim);line-height:1.7}
+.src ul{margin:0;padding:0;list-style:none}
+footer{padding:60px 0 70px;text-align:center;font:600 11px var(--mono);letter-spacing:.24em;color:var(--dim)}
+footer a{text-decoration:none;border-bottom:1px solid currentColor}
+
+/* REVEAL (sans JS : tout visible) */
+.js .rv{opacity:0;transform:translateY(40px)}
+
+@media (max-width:900px){
+  .links{display:none}
+  .hero{padding-top:130px}
+  .hero .sub{font-size:17px;padding:0 6vw}
+  .scene{margin-top:-150px;width:190vw}
+  .float{display:none}
+  .stats,.roles{grid-template-columns:1fr}
+  .role.pb{transform:none}
+  .does,.station{grid-template-columns:1fr;gap:34px}
+  .station:nth-child(even) .pic{order:0}
+  .station{margin-top:80px}
+  section.blk{padding:90px 0}
+  .cta{grid-template-columns:1fr}.cta .txt{padding:44px 30px}.cta .img{min-height:260px}
+  .src{grid-template-columns:1fr;gap:6px}
+}
+@media (prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none}.f2 .dot{animation:none}}
 </style>
 </head>
 <body>
-<main class="wrap">
-<div class="top"><a href="./">← S.MART1 Builder</a> · Lyon</div>
+<script>document.documentElement.classList.add('js')</script>
 
-<h1>Product Builder à Lyon : le métier expliqué</h1>
-<p class="lead">Définition, statut officiel, et ce qui distingue le Product Builder du Product Owner et du Product Manager. Par Stéphane Martin, Product Builder à Lyon.</p>
+<nav class="glass" aria-label="Navigation">
+  <a class="logo" href="./">S.MART1 <i>●</i> BUILDER</a>
+  <div class="links"><a href="#metier">Le métier</a><a href="#methode">Méthode</a><a href="#roles">PO, PM, PB</a></div>
+  <a class="btn dark sm" href="./">Discutons →</a>
+</nav>
 
-<h2>Statut officiel</h2>
-<ul>
-<li>France Compétences décrit le Product Builder comme un nouveau métier à la croisée du produit et de la tech. Sa mission : initier et conduire des projets digitaux à forte valeur ajoutée dans l'entreprise.</li>
-<li>Le titre RNCP 39108 « Product Builder no-code » est de niveau 6 (Bac+3/4).</li>
-<li>L'École Cube est le premier organisme à délivrer ce titre en France. D'autres écoles ont depuis enregistré leur propre titre.</li>
-</ul>
+<header class="hero" id="top">
+  <div class="copy wrap">
+    <div class="kick hx">Stéphane Martin · Titre RNCP 39108</div>
+    <h1><span class="line"><span>Product Builder</span></span><span class="line"><span><em class="s">à Lyon.</em></span></span></h1>
+    <p class="sub hx">Du problème de terrain à l'outil qui tourne. Sites, logiciels SaaS, automatisations et IA, construits en quelques semaines.</p>
+    <div class="btns hx"><a class="btn dark" href="./">Démarrer un projet</a><a class="btn glass" href="#metier">Le métier, expliqué ↓</a></div>
+  </div>
+  <div class="scene" id="scene"><img src="assets/pb/hero.jpg" width="2400" height="1340" alt="Maquette 3D de Lyon : la basilique de Fourvière, la Saône et sa passerelle, et des interfaces d'applications en construction avec une grue qui pose un cube vermillon"></div>
+  <div class="float glass f1"><b>2 semaines</b>pour un premier outil qui tourne</div>
+  <div class="float glass f2"><span class="dot"></span>En construction · <b style="display:inline;font-size:15px">votre prochain outil</b></div>
+  <div class="hero-fade"></div>
+</header>
 
-<h2>Ce que fait un Product Builder</h2>
-<ul>
-<li>Il conçoit, construit et déploie des outils digitaux (applications, automatisations, agents IA) sans dépendre d'une équipe de développement.</li>
-<li>Il analyse le besoin et construit des réponses sur mesure, vite, avec le no-code et l'IA. Il travaille aux côtés des équipes produit et tech.</li>
-<li>Il combine la rigueur stratégique du Product Manager et la capacité technique de construire.</li>
-<li>Ses compétences couvrent les user stories, les spécifications, les parcours utilisateurs, la cartographie des flux de données et la protection des données, jusqu'au prototypage de MVP, au déploiement et à la gouvernance.</li>
-</ul>
+<main>
+<section class="blk" id="metier">
+  <div class="wrap">
+    <div class="kick rv">01 · Statut officiel</div>
+    <h2 class="rv">Un métier <em class="s">reconnu</em>,<br>à la croisée du produit et de la tech.</h2>
+    <p class="lead rv">France Compétences décrit le Product Builder comme un nouveau métier : il initie et conduit des projets digitaux à forte valeur ajoutée dans l'entreprise.</p>
+    <div class="stats">
+      <div class="stat glass rv"><div class="k">Titre</div><div class="n">RNCP <em class="s v">39108</em></div><p>« Product Builder no-code », enregistré par France Compétences.</p></div>
+      <div class="stat glass rv"><div class="k">Niveau</div><div class="n">6 <em class="s v">/ Bac+3-4</em></div><p>Le niveau d'une licence ou d'un bachelor, attesté par l'État.</p></div>
+      <div class="stat glass rv"><div class="k">Pionnier</div><div class="n">École <em class="s v">Cube</em></div><p>Premier organisme à délivrer ce titre en France. D'autres écoles ont suivi.</p></div>
+    </div>
+  </div>
+</section>
 
-<h2>Les termes, simplement</h2>
-<dl>
-<dt>User story</dt>
-<dd>Une phrase qui décrit un besoin du point de vue de l'utilisateur : « En tant que [qui], je veux [quoi] afin de [pourquoi] ».<br><span class="ex">Exemple : « En tant que client, je veux recevoir un rappel afin de ne pas oublier mon rendez-vous. »</span></dd>
-<dt>Spécifications fonctionnelles</dt>
-<dd>Le document qui décrit ce que l'outil doit faire : ses fonctions, ses règles et ses cas particuliers. Il répond à « que fait l'outil ? », pas à « comment est-il codé ? ».<br><span class="ex">Exemple : le rappel part 24 h avant, par SMS, sauf si le client a refusé les SMS. Ces « si… alors » s'appellent les règles de gestion.</span></dd>
-<dt>Parcours utilisateur</dt>
-<dd>Le chemin complet d'une personne dans l'outil, de son arrivée jusqu'à son but. Il sert à repérer les étapes inutiles ou bloquantes.<br><span class="ex">Exemple : ouvrir le lien, se connecter, choisir un créneau, confirmer, recevoir la confirmation.</span></dd>
-<dt>Cartographie des flux de données</dt>
-<dd>Le schéma qui montre quelles données entrent dans l'outil, où elles sont stockées, qui les modifie et où elles repartent. Il suit les données plutôt que les actions, et sert aussi à vérifier la conformité RGPD.</dd>
-</dl>
+<section class="blk" style="padding-top:40px">
+  <div class="wrap does">
+    <div>
+      <div class="kick rv">02 · Ce qu'il fait</div>
+      <h2 class="rv">Il ne fait pas faire.<br><em class="s">Il construit.</em></h2>
+      <div class="chips rv">
+        <span class="chip glass">User stories</span><span class="chip glass">Spécifications</span><span class="chip glass">Parcours utilisateurs</span><span class="chip glass">Flux de données</span><span class="chip glass">Protection des données</span><span class="chip glass">MVP</span><span class="chip glass">Déploiement</span><span class="chip glass">Gouvernance</span>
+      </div>
+    </div>
+    <ul>
+      <li class="rv"><span class="i">01</span><span><b>Il conçoit, construit et déploie</b> des outils digitaux (applications, automatisations, agents IA) sans dépendre d'une équipe de développement.</span></li>
+      <li class="rv"><span class="i">02</span><span><b>Il analyse le besoin</b> et construit des réponses sur mesure, vite, avec le no-code et l'IA, aux côtés des équipes produit et tech.</span></li>
+      <li class="rv"><span class="i">03</span><span><b>Il combine</b> la rigueur stratégique du Product Manager et la capacité technique de construire.</span></li>
+    </ul>
+  </div>
+</section>
 
-<h2>Product Builder, Product Owner, Product Manager</h2>
-<div class="tbl">
-<table>
-<tr><th></th><th>Question centrale</th><th>Livrable</th><th>Construit lui-même</th></tr>
-<tr><td><b>Product Owner</b></td><td>Quoi livrer dans ce sprint ?</td><td>Backlog priorisé</td><td>Non, l'équipe de dev code</td></tr>
-<tr><td><b>Product Manager</b></td><td>Pourquoi et pour qui ?</td><td>Vision et roadmap</td><td>Non, il coordonne</td></tr>
-<tr class="pb"><td>Product Builder</td><td>Comment faire exister la solution maintenant ?</td><td>Un produit fonctionnel</td><td>Oui, de bout en bout</td></tr>
-</table>
-</div>
-<ul>
-<li>Le Product Owner est un rôle dans une équipe Scrum. Il gère le backlog et fait le lien entre l'équipe de dev et les parties prenantes. Son horizon : le sprint.</li>
-<li>Le Product Manager définit la vision, la stratégie et le positionnement. Il porte les résultats business du produit. Son horizon : la roadmap.</li>
-<li>Le Product Builder fait la découverte, la conception et la construction lui-même. Une organisation classique répartit ces étapes entre un PM, un designer et une équipe de dev ; le Product Builder les tient de bout en bout.</li>
-</ul>
-<p class="quote">Le PM décide, le PO organise, le Product Builder construit.</p>
+<section class="blk method" id="methode">
+  <div class="wrap">
+    <div class="kick rv">03 · La méthode</div>
+    <h2 class="rv">Quatre étapes,<br><em class="s">un outil qui tourne.</em></h2>
 
-<h2>Travailler avec un Product Builder à Lyon</h2>
-<p>Je suis Stéphane Martin, Product Builder à Lyon, titulaire du titre RNCP 39108 (École Cube). Je construis des sites, des webapps, des logiciels SaaS, des automatisations et des assistants IA pour les entreprises de Lyon et d'ailleurs : du problème de terrain à l'outil qui tourne.</p>
-<div class="cta">
-<b>Un besoin, un processus qui fait perdre du temps, une idée d'outil ?</b>
-<p>Parlons-en. Premier échange sans engagement.</p>
-<a class="btn" href="./">Voir le studio et me contacter →</a>
-</div>
+    <div class="stations">
+      <article class="station">
+        <div class="pic rv"><img src="assets/pb/comprendre.jpg" width="809" height="637" loading="lazy" alt="Maquette 3D : des petits personnages esquissent une interface sur des panneaux"><span class="tag glass">COMPRENDRE</span></div>
+        <div>
+          <div class="num rv">ÉTAPE 01</div>
+          <h3 class="rv">Comprendre</h3>
+          <p class="rv">Partir du terrain, pas de la technique. On écoute ceux qui vivent le problème, on suit leur parcours étape par étape et on repère ce qui bloque.</p>
+          <div class="term glass rv"><div class="t">User story</div><div class="d">Une phrase qui décrit un besoin du point de vue de l'utilisateur : « En tant que [qui], je veux [quoi] afin de [pourquoi] ».</div><div class="ex">« En tant que client, je veux recevoir un rappel afin de ne pas oublier mon rendez-vous. »</div></div>
+        </div>
+      </article>
 
-<h2>Sources</h2>
-<ul class="src">
-<li>France Compétences, fiche RNCP 39108 « Product builder no-code »</li>
-<li>École Cube, fiche métier Product Builder</li>
-<li>Converteo, « Product Builder: the new Product Manager in the age of AI »</li>
-<li>LogRocket, Toptal, Userpilot : Product Owner vs Product Manager</li>
-</ul>
+      <article class="station">
+        <div class="pic rv"><img src="assets/pb/construire.jpg" width="688" height="585" loading="lazy" alt="Maquette 3D : une grue pose un cube vermillon sur des blocs d'interface"><span class="tag glass">CONSTRUIRE</span></div>
+        <div>
+          <div class="num rv">ÉTAPE 02</div>
+          <h3 class="rv">Construire</h3>
+          <p class="rv">Écrire ce que l'outil doit faire, puis le fabriquer. Un premier MVP en une ou deux semaines, qu'on améliore avec ceux qui l'utilisent.</p>
+          <div class="term glass rv"><div class="t">Spécifications fonctionnelles</div><div class="d">Ce que l'outil doit faire : ses fonctions, ses règles, ses cas particuliers. « Que fait l'outil ? », pas « comment est-il codé ? ».</div><div class="ex">Le rappel part 24 h avant, par SMS, sauf si le client l'a refusé : c'est une règle de gestion.</div></div>
+        </div>
+      </article>
+
+      <article class="station">
+        <div class="pic rv"><img src="assets/pb/tester.jpg" width="735" height="516" loading="lazy" alt="Maquette 3D : des cartes de tableau de bord et un graphique en anneau"><span class="tag glass">TESTER</span></div>
+        <div>
+          <div class="num rv">ÉTAPE 03</div>
+          <h3 class="rv">Tester</h3>
+          <p class="rv">Mettre l'outil entre les mains des vrais utilisateurs, mesurer, corriger. Ce qui n'est pas utilisé n'existe pas.</p>
+          <div class="term glass rv"><div class="t">Parcours utilisateur</div><div class="d">Le chemin complet d'une personne dans l'outil, de son arrivée jusqu'à son but, pour repérer les étapes inutiles ou bloquantes.</div><div class="ex">Ouvrir le lien, se connecter, choisir un créneau, confirmer, recevoir la confirmation.</div></div>
+        </div>
+      </article>
+
+      <article class="station">
+        <div class="pic rv"><img src="assets/pb/securiser.jpg" width="1024" height="1024" loading="lazy" alt="Maquette 3D : une fenêtre d'application transformée en forteresse avec un cadenas vermillon"><span class="tag glass">SÉCURISER</span></div>
+        <div>
+          <div class="num rv">ÉTAPE 04</div>
+          <h3 class="rv">Sécuriser</h3>
+          <p class="rv">Savoir où vont les données avant qu'elles y aillent. Conformité RGPD dès la conception, pas en rattrapage.</p>
+          <div class="term glass rv"><div class="t">Cartographie des flux de données</div><div class="d">Quelles données entrent, où elles sont stockées, qui les modifie, où elles repartent. Elle suit les données plutôt que les actions.</div><div class="ex">C'est elle qui permet de vérifier la conformité RGPD.</div></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="blk" id="roles">
+  <div class="wrap">
+    <div class="kick rv">04 · PO, PM, Product Builder</div>
+    <h2 class="rv">Trois rôles,<br><em class="s">trois questions.</em></h2>
+    <div class="roles">
+      <div class="role glass rv"><div class="who">Product Owner</div><div class="q">Quoi livrer dans ce sprint ?</div><dl><dt>Livrable</dt><dd>Un backlog priorisé</dd><dt>Construit lui-même</dt><dd>Non, l'équipe de dev code</dd></dl><p>Un rôle dans une équipe Scrum : il gère le backlog et fait le lien avec les parties prenantes. Horizon : le sprint.</p></div>
+      <div class="role glass rv"><div class="who">Product Manager</div><div class="q">Pourquoi, et pour qui ?</div><dl><dt>Livrable</dt><dd>Une vision et une roadmap</dd><dt>Construit lui-même</dt><dd>Non, il coordonne</dd></dl><p>Il définit la vision, la stratégie et le positionnement, et porte les résultats business. Horizon : la roadmap.</p></div>
+      <div class="role pb rv"><div class="who">Product Builder</div><div class="q">Comment faire exister la solution <em class="s">maintenant&nbsp;?</em></div><dl><dt>Livrable</dt><dd>Un produit qui fonctionne</dd><dt>Construit lui-même</dt><dd>Oui, de bout en bout</dd></dl><p>Découverte, conception et construction : ce qu'une organisation classique répartit entre un PM, un designer et une équipe de dev.</p></div>
+    </div>
+    <p class="big-quote" id="quote"><span class="w">Le PM décide.</span> <span class="w">Le PO organise.</span> <span class="w">Le Product Builder <em class="s">construit.</em></span></p>
+  </div>
+</section>
+
+<section class="blk" style="padding-top:20px">
+  <div class="wrap">
+    <div class="cta rv">
+      <div class="txt">
+        <div class="kick">Lyon et partout en France</div>
+        <h2>Un besoin ?<br><em class="s">Construisons-le.</em></h2>
+        <p>Un processus qui fait perdre du temps, une idée d'outil, un site à créer. Premier échange sans engagement.</p>
+        <a class="btn dark" href="./">Voir le studio et me contacter →</a>
+      </div>
+      <div class="img" role="img" aria-label="Détail de la maquette : Fourvière et la passerelle sur la Saône"></div>
+    </div>
+
+    <div class="src">
+      <div class="kick">Sources</div>
+      <ul>
+        <li>France Compétences, fiche RNCP 39108 « Product builder no-code »</li>
+        <li>École Cube, fiche métier Product Builder</li>
+        <li>Converteo, « Product Builder: the new Product Manager in the age of AI »</li>
+        <li>LogRocket, Toptal, Userpilot : Product Owner vs Product Manager</li>
+      </ul>
+    </div>
+  </div>
+</section>
 </main>
+
 <footer>S.MART1 BUILDER · STÉPHANE MARTIN · PRODUCT BUILDER À LYON · <a href="./">ACCUEIL</a></footer>
+
+<script src="assets/js/gsap.min.js"></script>
+<script src="assets/js/ScrollTrigger.min.js"></script>
+<script src="assets/js/lenis.min.js"></script>
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!window.gsap || reduce){document.querySelectorAll('.rv').forEach(function(e){e.style.opacity=1;e.style.transform='none'});return;}
+  gsap.registerPlugin(ScrollTrigger);
+
+  var lenis = new Lenis({lerp:.09});
+  lenis.on('scroll', ScrollTrigger.update);
+  gsap.ticker.add(function(t){lenis.raf(t*1000)}); gsap.ticker.lagSmoothing(0);
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){var t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();lenis.scrollTo(t,{offset:-90})}})});
+
+  // Arrivée
+  var tl = gsap.timeline({defaults:{ease:'expo.out'}});
+  tl.from('#scene',{y:140,scale:.94,opacity:0,duration:2.2},0)
+    .from('h1 .line>span',{yPercent:110,duration:1.4,stagger:.12},.15)
+    .from('.hx',{y:24,opacity:0,duration:1.2,stagger:.1},.45)
+    .from('nav',{y:-30,opacity:0,duration:1.2},.3)
+    .from('.float',{y:30,opacity:0,scale:.92,duration:1.2,stagger:.15},1.1);
+
+  // Parallaxe de la maquette
+  gsap.to('#scene img',{yPercent:12,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+  gsap.to('.f1',{y:-90,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+  gsap.to('.f2',{y:-150,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+  gsap.to('.hero .copy',{y:-80,opacity:.2,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'60% top',scrub:true}});
+  gsap.to('.float',{y:'+=8',duration:2.6,ease:'sine.inOut',yoyo:true,repeat:-1,stagger:.6,delay:2.4});
+
+  // Apparitions
+  gsap.utils.toArray('.rv').forEach(function(el){
+    gsap.to(el,{opacity:1,y:0,duration:1.1,ease:'expo.out',scrollTrigger:{trigger:el,start:'top 88%'}});
+  });
+  gsap.utils.toArray('.pic img').forEach(function(img){
+    gsap.to(img,{scale:1,yPercent:-4,ease:'none',scrollTrigger:{trigger:img.parentNode,start:'top bottom',end:'bottom top',scrub:true}});
+  });
+
+  // Phrase finale : les mots s'allument l'un après l'autre
+  gsap.to('#quote .w',{opacity:1,stagger:.5,ease:'none',scrollTrigger:{trigger:'#quote',start:'top 80%',end:'top 35%',scrub:true}});
+  gsap.to('#quote .w:not(:last-child)',{opacity:.28,ease:'none',scrollTrigger:{trigger:'#quote',start:'top 35%',end:'top 15%',scrub:true}});
+})();
+</script>
 </body>
 </html>
