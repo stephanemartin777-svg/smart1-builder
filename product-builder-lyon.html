@@ -46,13 +46,14 @@ em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
 .wrap{width:min(1180px,90vw);margin:0 auto}
 
 /* NAV */
-nav{position:fixed;top:22px;left:50%;transform:translateX(-50%);width:min(1180px,92vw);display:flex;align-items:center;justify-content:space-between;padding:10px 10px 10px 22px;border-radius:999px;z-index:50}
+nav{position:fixed;top:22px;left:0;right:0;margin:0 auto;width:min(1180px,92vw);transform:translateZ(0);will-change:transform;isolation:isolate;display:flex;align-items:center;justify-content:space-between;padding:10px 10px 10px 22px;border-radius:999px;z-index:50}
 .logo{font-weight:700;font-size:15px;letter-spacing:.03em;text-decoration:none}
 .logo i{color:var(--verm);font-style:normal}
 .links{display:flex;gap:28px;font-size:14px;color:var(--ink2)}
 .links a{text-decoration:none}.links a:hover{color:var(--ink)}
 .btn{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:15px;text-decoration:none;border-radius:999px;padding:15px 26px;transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s}
 .btn:hover{transform:translateY(-2px)}
+nav .btn:hover{transform:none;opacity:.88}
 .btn.dark{background:var(--ink);color:var(--cream);box-shadow:0 10px 30px rgba(31,35,28,.18)}
 .btn.sm{padding:10px 18px;font-size:14px}
 .btn.glass{color:var(--ink)}
@@ -117,22 +118,20 @@ h2 em.s{color:var(--verm)}
 .term .d{margin-top:8px;font-size:16px;line-height:1.55;color:var(--ink)}
 .term .ex{margin-top:10px;font-family:var(--serif);font-style:italic;font-size:19px;line-height:1.4;color:var(--ink2)}
 
-/* ROLES */
-.roles{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:64px;align-items:stretch}
-.role{border-radius:28px;padding:32px 28px 30px;display:flex;flex-direction:column}
-.role .who{font:600 12px var(--mono);letter-spacing:.22em;color:var(--dim);text-transform:uppercase}
-.role .q{font-size:28px;font-weight:680;letter-spacing:-.022em;line-height:1.12;margin-top:22px}
-.role dl{margin:28px 0 0;font-size:15px}
-.role dt{color:var(--dim);font:600 11px var(--mono);letter-spacing:.18em;text-transform:uppercase;margin-top:16px}
-.role dd{margin:6px 0 0;color:var(--ink);font-weight:550}
-.role p{margin:auto 0 0;padding-top:26px;font-size:15px;line-height:1.55;color:var(--ink2)}
-.role.pb{background:var(--ink);color:var(--cream);border:none;box-shadow:0 40px 90px rgba(31,35,28,.28);transform:translateY(-14px)}
-.role.pb .who,.role.pb dt{color:#a3aa95}.role.pb dd{color:var(--cream)}.role.pb p{color:#c9ceba}
-.role.pb .q em.s{color:var(--verm)}
-.big-quote{margin:110px auto 0;text-align:center;font-size:clamp(38px,5.4vw,80px);font-weight:720;letter-spacing:-.03em;line-height:1.02;max-width:1050px}
-.big-quote .w{display:inline-block;opacity:.18}
-.big-quote em.s{color:var(--verm)}
-
+.secure{margin-top:120px;border-radius:36px;padding:26px;display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
+.secure .simg{border-radius:26px;overflow:hidden;aspect-ratio:1}
+.secure .simg img{width:100%;height:100%;object-fit:cover}
+.secure h3{font-size:clamp(38px,4.4vw,64px);font-weight:720;letter-spacing:-.03em;line-height:1;margin:14px 0 0}
+.secure p{font-size:18px;line-height:1.6;color:var(--ink2);margin:20px 0 0;max-width:520px}
+.secure .num{font:600 13px var(--mono);letter-spacing:.24em;color:var(--verm)}
+.make{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:60px}
+.mk{border-radius:28px;padding:30px 28px;min-height:240px;display:flex;flex-direction:column}
+.mk .mn{font:600 12px var(--mono);letter-spacing:.2em;color:var(--verm)}
+.mk h4{font-size:28px;font-weight:700;letter-spacing:-.025em;margin:auto 0 0;padding-top:40px}
+.mk p{font-size:16px;line-height:1.55;color:var(--ink2);margin:10px 0 0}
+.mk.dark{background:var(--ink);color:var(--cream);box-shadow:0 40px 90px rgba(31,35,28,.25)}
+.mk.dark p{color:#c9ceba}
+.mk .btn{align-self:flex-start}
 /* CTA */
 .cta{position:relative;border-radius:40px;overflow:hidden;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;background:var(--cream);box-shadow:0 50px 120px rgba(55,65,45,.18)}
 .cta .txt{padding:70px 64px}
@@ -155,8 +154,8 @@ footer a{text-decoration:none;border-bottom:1px solid currentColor}
   .hero .sub{font-size:17px;padding:0 6vw}
   .scene{margin-top:-150px;width:190vw}
   .float{display:none}
-  .stats,.roles{grid-template-columns:1fr}
-  .role.pb{transform:none}
+  .stats,.make{grid-template-columns:1fr}
+  .secure{grid-template-columns:1fr;gap:28px;padding:18px}
   .does,.station{grid-template-columns:1fr;gap:34px}
   .station:nth-child(even) .pic{order:0}
   .station{margin-top:80px}
@@ -172,7 +171,7 @@ footer a{text-decoration:none;border-bottom:1px solid currentColor}
 
 <nav class="glass" aria-label="Navigation">
   <a class="logo" href="./">S.MART1 <i>●</i> BUILDER</a>
-  <div class="links"><a href="#metier">Le métier</a><a href="#methode">Méthode</a><a href="#roles">PO, PM, PB</a></div>
+  <div class="links"><a href="#metier">Le métier</a><a href="#methode">Méthode</a><a href="#moi">Ce que je construis</a></div>
   <a class="btn dark sm" href="./">Discutons →</a>
 </nav>
 
@@ -192,7 +191,7 @@ footer a{text-decoration:none;border-bottom:1px solid currentColor}
 <main>
 <section class="blk" id="metier">
   <div class="wrap">
-    <div class="kick rv">01 · Statut officiel</div>
+    <div class="kick rv">Statut officiel</div>
     <h2 class="rv">Un métier <em class="s">reconnu</em>,<br>à la croisée du produit et de la tech.</h2>
     <p class="lead rv">France Compétences décrit le Product Builder comme un nouveau métier : il initie et conduit des projets digitaux à forte valeur ajoutée dans l'entreprise.</p>
     <div class="stats">
@@ -206,32 +205,33 @@ footer a{text-decoration:none;border-bottom:1px solid currentColor}
 <section class="blk" style="padding-top:40px">
   <div class="wrap does">
     <div>
-      <div class="kick rv">02 · Ce qu'il fait</div>
+      <div class="kick rv">Ce qu'il fait</div>
       <h2 class="rv">Il ne fait pas faire.<br><em class="s">Il construit.</em></h2>
       <div class="chips rv">
         <span class="chip glass">User stories</span><span class="chip glass">Spécifications</span><span class="chip glass">Parcours utilisateurs</span><span class="chip glass">Flux de données</span><span class="chip glass">Protection des données</span><span class="chip glass">MVP</span><span class="chip glass">Déploiement</span><span class="chip glass">Gouvernance</span>
       </div>
     </div>
     <ul>
-      <li class="rv"><span class="i">01</span><span><b>Il conçoit, construit et déploie</b> des outils digitaux (applications, automatisations, agents IA) sans dépendre d'une équipe de développement.</span></li>
-      <li class="rv"><span class="i">02</span><span><b>Il analyse le besoin</b> et construit des réponses sur mesure, vite, avec le no-code et l'IA, aux côtés des équipes produit et tech.</span></li>
-      <li class="rv"><span class="i">03</span><span><b>Il combine</b> la rigueur stratégique du Product Manager et la capacité technique de construire.</span></li>
+      <li class="rv"><span class="i">01</span><span><b>Il part d'un besoin, ou d'une idée</b>, et le transforme en outil qui fonctionne : application, automatisation, agent IA, site.</span></li>
+      <li class="rv"><span class="i">02</span><span><b>Il construit lui-même</b>, vite, avec le no-code et l'IA, sans attendre qu'une équipe de développement se libère.</span></li>
+      <li class="rv"><span class="i">03</span><span><b>Il réunit tout en une personne</b> : la vision du produit, la conception et la construction, de l'idée jusqu'à l'outil en service.</span></li>
     </ul>
   </div>
 </section>
 
 <section class="blk method" id="methode">
   <div class="wrap">
-    <div class="kick rv">03 · La méthode</div>
-    <h2 class="rv">Quatre étapes,<br><em class="s">un outil qui tourne.</em></h2>
+    <div class="kick rv">La méthode</div>
+    <h2 class="rv">Du besoin<br><em class="s">à l'outil qui tourne.</em></h2>
+    <p class="lead rv">Trois temps, et une règle qui ne se négocie pas : la sécurité des données, du premier jour au dernier.</p>
 
     <div class="stations">
       <article class="station">
         <div class="pic rv"><img src="assets/pb/comprendre.jpg" width="809" height="637" loading="lazy" alt="Maquette 3D : des petits personnages esquissent une interface sur des panneaux"><span class="tag glass">COMPRENDRE</span></div>
         <div>
-          <div class="num rv">ÉTAPE 01</div>
+          <div class="num rv">D'ABORD</div>
           <h3 class="rv">Comprendre</h3>
-          <p class="rv">Partir du terrain, pas de la technique. On écoute ceux qui vivent le problème, on suit leur parcours étape par étape et on repère ce qui bloque.</p>
+          <p class="rv">Partir du terrain, pas de la technique. On écoute ceux qui vivent le problème, on suit leur parcours pas à pas et on repère ce qui bloque.</p>
           <div class="term glass rv"><div class="t">User story</div><div class="d">Une phrase qui décrit un besoin du point de vue de l'utilisateur : « En tant que [qui], je veux [quoi] afin de [pourquoi] ».</div><div class="ex">« En tant que client, je veux recevoir un rappel afin de ne pas oublier mon rendez-vous. »</div></div>
         </div>
       </article>
@@ -239,46 +239,49 @@ footer a{text-decoration:none;border-bottom:1px solid currentColor}
       <article class="station">
         <div class="pic rv"><img src="assets/pb/construire.jpg" width="688" height="585" loading="lazy" alt="Maquette 3D : une grue pose un cube vermillon sur des blocs d'interface"><span class="tag glass">CONSTRUIRE</span></div>
         <div>
-          <div class="num rv">ÉTAPE 02</div>
+          <div class="num rv">ENSUITE</div>
           <h3 class="rv">Construire</h3>
-          <p class="rv">Écrire ce que l'outil doit faire, puis le fabriquer. Un premier MVP en une ou deux semaines, qu'on améliore avec ceux qui l'utilisent.</p>
+          <p class="rv">Écrire ce que l'outil doit faire, puis le fabriquer. Un premier outil utilisable en une ou deux semaines, pas en six mois.</p>
           <div class="term glass rv"><div class="t">Spécifications fonctionnelles</div><div class="d">Ce que l'outil doit faire : ses fonctions, ses règles, ses cas particuliers. « Que fait l'outil ? », pas « comment est-il codé ? ».</div><div class="ex">Le rappel part 24 h avant, par SMS, sauf si le client l'a refusé : c'est une règle de gestion.</div></div>
         </div>
       </article>
 
       <article class="station">
-        <div class="pic rv"><img src="assets/pb/tester.jpg" width="735" height="516" loading="lazy" alt="Maquette 3D : des cartes de tableau de bord et un graphique en anneau"><span class="tag glass">TESTER</span></div>
+        <div class="pic rv"><img src="assets/pb/tester.jpg" width="735" height="516" loading="lazy" alt="Maquette 3D : des cartes de tableau de bord et des graphiques en blocs"><span class="tag glass">LIVRER</span></div>
         <div>
-          <div class="num rv">ÉTAPE 03</div>
-          <h3 class="rv">Tester</h3>
-          <p class="rv">Mettre l'outil entre les mains des vrais utilisateurs, mesurer, corriger. Ce qui n'est pas utilisé n'existe pas.</p>
+          <div class="num rv">ENFIN</div>
+          <h3 class="rv">Tester et livrer</h3>
+          <p class="rv">Mettre l'outil entre les mains des vrais utilisateurs, mesurer, corriger, puis le mettre en service. Ce qui n'est pas utilisé n'existe pas.</p>
           <div class="term glass rv"><div class="t">Parcours utilisateur</div><div class="d">Le chemin complet d'une personne dans l'outil, de son arrivée jusqu'à son but, pour repérer les étapes inutiles ou bloquantes.</div><div class="ex">Ouvrir le lien, se connecter, choisir un créneau, confirmer, recevoir la confirmation.</div></div>
         </div>
       </article>
+    </div>
 
-      <article class="station">
-        <div class="pic rv"><img src="assets/pb/securiser.jpg" width="1024" height="1024" loading="lazy" alt="Maquette 3D : une fenêtre d'application transformée en forteresse avec un cadenas vermillon"><span class="tag glass">SÉCURISER</span></div>
-        <div>
-          <div class="num rv">ÉTAPE 04</div>
-          <h3 class="rv">Sécuriser</h3>
-          <p class="rv">Savoir où vont les données avant qu'elles y aillent. Conformité RGPD dès la conception, pas en rattrapage.</p>
-          <div class="term glass rv"><div class="t">Cartographie des flux de données</div><div class="d">Quelles données entrent, où elles sont stockées, qui les modifie, où elles repartent. Elle suit les données plutôt que les actions.</div><div class="ex">C'est elle qui permet de vérifier la conformité RGPD.</div></div>
-        </div>
-      </article>
+    <div class="secure glass rv">
+      <div class="simg"><img src="assets/pb/securiser.jpg" width="1024" height="1024" loading="lazy" alt="Maquette 3D : une fenêtre d'application transformée en forteresse avec un cadenas vermillon"></div>
+      <div class="stx">
+        <div class="num">À CHAQUE ÉTAPE</div>
+        <h3>Sécuriser</h3>
+        <p>Savoir où vont les données avant qu'elles y aillent. La conformité RGPD se pense dès le premier croquis, pas en rattrapage à la fin.</p>
+        <div class="term glass"><div class="t">Cartographie des flux de données</div><div class="d">Quelles données entrent, où elles sont stockées, qui les modifie, où elles repartent. Elle suit les données plutôt que les actions.</div></div>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="blk" id="roles">
+<section class="blk" id="moi">
   <div class="wrap">
-    <div class="kick rv">04 · PO, PM, Product Builder</div>
-    <h2 class="rv">Trois rôles,<br><em class="s">trois questions.</em></h2>
-    <div class="roles">
-      <div class="role glass rv"><div class="who">Product Owner</div><div class="q">Quoi livrer dans ce sprint ?</div><dl><dt>Livrable</dt><dd>Un backlog priorisé</dd><dt>Construit lui-même</dt><dd>Non, l'équipe de dev code</dd></dl><p>Un rôle dans une équipe Scrum : il gère le backlog et fait le lien avec les parties prenantes. Horizon : le sprint.</p></div>
-      <div class="role glass rv"><div class="who">Product Manager</div><div class="q">Pourquoi, et pour qui ?</div><dl><dt>Livrable</dt><dd>Une vision et une roadmap</dd><dt>Construit lui-même</dt><dd>Non, il coordonne</dd></dl><p>Il définit la vision, la stratégie et le positionnement, et porte les résultats business. Horizon : la roadmap.</p></div>
-      <div class="role pb rv"><div class="who">Product Builder</div><div class="q">Comment faire exister la solution <em class="s">maintenant&nbsp;?</em></div><dl><dt>Livrable</dt><dd>Un produit qui fonctionne</dd><dt>Construit lui-même</dt><dd>Oui, de bout en bout</dd></dl><p>Découverte, conception et construction : ce qu'une organisation classique répartit entre un PM, un designer et une équipe de dev.</p></div>
+    <div class="kick rv">Ce que je construis</div>
+    <h2 class="rv">Le diplôme, c'est la base.<br><em class="s">Le terrain, c'est bien plus large.</em></h2>
+    <p class="lead rv">Mon titre RNCP 39108 atteste la méthode. Au quotidien, je construis tout ce qui fait gagner du temps à une équipe ou à une entreprise.</p>
+    <div class="make">
+      <div class="mk glass rv"><span class="mn">01</span><h4>Sites</h4><p>Sites vitrines et boutiques en ligne, sur Webflow ou Shopify, jusqu'au site qui écrit et publie tout seul.</p></div>
+      <div class="mk glass rv"><span class="mn">02</span><h4>Logiciels SaaS et webapps</h4><p>Des applications métier complètes, construites en équipe avec des ingénieurs.</p></div>
+      <div class="mk glass rv"><span class="mn">03</span><h4>Automatisations</h4><p>Les tâches répétitives confiées à Make ou n8n : relances, saisies, imports, rapports.</p></div>
+      <div class="mk glass rv"><span class="mn">04</span><h4>Assistants IA</h4><p>Des agents qui répondent, trient, résument et préparent le travail, dans un cadre maîtrisé.</p></div>
+      <div class="mk glass rv"><span class="mn">05</span><h4>Tableaux de bord</h4><p>Les bons chiffres, au bon moment, sans retraiter un fichier Excel chaque lundi.</p></div>
+      <div class="mk dark rv"><span class="mn">06</span><h4>Et votre idée</h4><p>Vous avez un besoin qui n'entre dans aucune case ? C'est souvent là que ça devient intéressant.</p><a class="btn sm" href="./" style="margin-top:18px;background:var(--verm);color:#fff">Parlons-en →</a></div>
     </div>
-    <p class="big-quote" id="quote"><span class="w">Le PM décide.</span> <span class="w">Le PO organise.</span> <span class="w">Le Product Builder <em class="s">construit.</em></span></p>
   </div>
 </section>
 
@@ -300,7 +303,6 @@ footer a{text-decoration:none;border-bottom:1px solid currentColor}
         <li>France Compétences, fiche RNCP 39108 « Product builder no-code »</li>
         <li>École Cube, fiche métier Product Builder</li>
         <li>Converteo, « Product Builder: the new Product Manager in the age of AI »</li>
-        <li>LogRocket, Toptal, Userpilot : Product Owner vs Product Manager</li>
       </ul>
     </div>
   </div>
@@ -328,7 +330,7 @@ footer a{text-decoration:none;border-bottom:1px solid currentColor}
   tl.from('#scene',{y:140,scale:.94,opacity:0,duration:2.2},0)
     .from('h1 .line>span',{yPercent:110,duration:1.4,stagger:.12},.15)
     .from('.hx',{y:24,opacity:0,duration:1.2,stagger:.1},.45)
-    .from('nav',{y:-30,opacity:0,duration:1.2},.3)
+    .from('nav',{opacity:0,duration:1.2,clearProps:'opacity'},.3)
     .from('.float',{y:30,opacity:0,scale:.92,duration:1.2,stagger:.15},1.1);
 
   // Parallaxe de la maquette
@@ -346,9 +348,6 @@ footer a{text-decoration:none;border-bottom:1px solid currentColor}
     gsap.to(img,{scale:1,yPercent:-4,ease:'none',scrollTrigger:{trigger:img.parentNode,start:'top bottom',end:'bottom top',scrub:true}});
   });
 
-  // Phrase finale : les mots s'allument l'un après l'autre
-  gsap.to('#quote .w',{opacity:1,stagger:.5,ease:'none',scrollTrigger:{trigger:'#quote',start:'top 80%',end:'top 35%',scrub:true}});
-  gsap.to('#quote .w:not(:last-child)',{opacity:.28,ease:'none',scrollTrigger:{trigger:'#quote',start:'top 35%',end:'top 15%',scrub:true}});
 })();
 </script>
 </body>
