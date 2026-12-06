@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://stephanemartin777-svg.github.io/smart1-builder/sitemap.xml
