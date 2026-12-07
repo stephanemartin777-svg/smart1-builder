@@ -401,7 +401,7 @@ body.intro-on{overflow:hidden}
 }
 /* Téléphone à l'horizontale : la vidéo remplit l'écran, recadrage limité à 9 % en haut et en bas */
 @media (orientation:landscape) and (pointer:coarse) and (max-height:500px){
-  #intro video{width:min(100%,210vh);width:min(100%,210dvh);height:100%;object-fit:cover;object-position:50% 62%;margin:0 auto}
+  #intro video{width:min(100%,210vh);width:min(100%,210dvh);height:100%;object-fit:cover;object-position:50% 62%;margin:0 auto;-webkit-mask-image:linear-gradient(to right,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(to right,transparent,#000 4%,#000 96%,transparent)}
 }
 /* Fenêtre très plate (téléphone tourné avec les barres du navigateur) : l'image seule, rien par-dessus le haut */
 @media (orientation:landscape) and (pointer:coarse) and (max-height:340px){
@@ -409,6 +409,8 @@ body.intro-on{overflow:hidden}
   body.is-wide .m-bottom{background:none;padding-bottom:6px}
   body.is-wide .m-bottom .legal{background:#fbf8ee;border-radius:999px;padding:6px 10px;color:#4f5c42}
 }
+#fsBtn{display:none;position:fixed;top:calc(8px + env(safe-area-inset-top));right:calc(10px + env(safe-area-inset-right));z-index:30;border:none;border-radius:999px;padding:8px 13px;background:#37352e;color:#fbf8ee;font:600 .68rem Fredoka,ui-rounded,sans-serif;letter-spacing:.06em}
+@media (orientation:landscape) and (pointer:coarse){ html.fs-possible:not(.fs-actif) #fsBtn{display:block} }
 </style>
 </head>
 <body>
@@ -1391,8 +1393,6 @@ body.intro-on{overflow:hidden}
   document.body.classList.add('intro-on');
   function sortirPleinEcran(){
     try{
-      if(document.fullscreenElement && document.exitFullscreen) document.exitFullscreen();
-      else if(document.webkitFullscreenElement && document.webkitExitFullscreen) document.webkitExitFullscreen();
       if(v.webkitDisplayingFullscreen && v.webkitExitFullscreen) v.webkitExitFullscreen();
     }catch(e){}
   }
@@ -1441,8 +1441,7 @@ body.intro-on{overflow:hidden}
     e.stopPropagation();
     playBtn.style.display = 'none'; intro.removeEventListener('click', lancer);
     if(v.paused){ v.muted = userMuted; v.volume = 0.8; v.play().catch(function(){}); label(); }
-    var req = intro.requestFullscreen || intro.webkitRequestFullscreen;
-    if(req){ try{ var r = req.call(intro); if(r && r.catch) r.catch(function(){ if(v.webkitEnterFullscreen) v.webkitEnterFullscreen(); }); return; }catch(err){} }
+    if(window.__pleinEcran && window.__pleinEcran(true)) return;
     if(v.webkitEnterFullscreen) v.webkitEnterFullscreen();
   });
   snd.addEventListener('click', function(){
@@ -1451,6 +1450,39 @@ body.intro-on{overflow:hidden}
     label();
   });
   document.getElementById('introSkip').addEventListener('click', function(){ v.muted = true; reveal(); });
+})();
+</script>
+<script>
+/* Plein écran sur téléphone et tablette (Android, iPad) : toute la page, de la vidéo au bureau.
+   L'iPhone ne l'autorise pas aux sites : rien ne s'affiche alors. */
+(function(){
+  var racine = document.documentElement;
+  var demander = racine.requestFullscreen || racine.webkitRequestFullscreen;
+  var tactile = window.matchMedia && window.matchMedia('(hover:none) and (pointer:coarse)').matches;
+  if(!demander || !tactile) return;
+  var refuse = false;
+  function actif(){ return !!(document.fullscreenElement || document.webkitFullscreenElement); }
+  window.__pleinEcran = function(voulu){
+    if(actif()) return true;
+    if(refuse && !voulu) return false;
+    try{ var r = demander.call(racine, {navigationUI:'hide'}); if(r && r.catch) r.catch(function(){}); }catch(e){ return false; }
+    return true;
+  };
+  racine.classList.add('fs-possible');
+  var b = document.createElement('button');
+  b.id = 'fsBtn'; b.type = 'button'; b.textContent = '⛶ PLEIN ÉCRAN';
+  document.body.appendChild(b);
+  /* si le visiteur quitte le plein écran, on ne le lui réimpose pas */
+  function change(){ racine.classList.toggle('fs-actif', actif()); if(!actif()) refuse = true; }
+  document.addEventListener('fullscreenchange', change);
+  document.addEventListener('webkitfullscreenchange', change);
+  document.addEventListener('click', function(e){
+    var t = e.target.closest ? e.target : e.target.parentNode;
+    if(t.closest('a[href]')) return;
+    if(t.closest('#fsBtn')) return window.__pleinEcran(true);
+    var paysage = window.matchMedia('(orientation:landscape) and (max-height:600px)').matches;
+    if(paysage || t.closest('#mGateBtn, #introPlay')) window.__pleinEcran(false);
+  }, true);
 })();
 </script>
 </body>
