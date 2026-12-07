@@ -1,0 +1,1393 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://stephanemartin777-svg.github.io/smart1-builder/">
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Product Builder à Lyon · Stéphane Martin · S.MART1 Builder</title>
+<meta name="description" content="Stéphane Martin, Product Builder à Lyon. Sites, webapps, logiciels SaaS, automatisations et assistants IA : du problème de terrain à l'outil qui tourne.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Le temps est la ressource la plus importante.">
+<meta property="og:description" content="J'automatise vos tâches et j'allège vos process. Parlons-en.">
+<meta property="og:url" content="https://stephanemartin777-svg.github.io/smart1-builder/">
+<meta property="og:image" content="https://stephanemartin777-svg.github.io/smart1-builder/assets/showreel-poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://stephanemartin777-svg.github.io/smart1-builder/">
+<meta name="robots" content="index, follow">
+<meta name="google-site-verification" content="ywBx8GRtFkrbJu8TjoX70fnDVgp81NXMzqZACMUtiPM" />
+<meta name="author" content="Stéphane Martin">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="S.MART1 Builder">
+<meta name="twitter:title" content="Le temps est la ressource la plus importante.">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"Person","@id":"https://stephanemartin777-svg.github.io/smart1-builder/#stephane","name":"Stéphane Martin","jobTitle":"Product Builder","url":"https://stephanemartin777-svg.github.io/smart1-builder/","image":"https://stephanemartin777-svg.github.io/smart1-builder/assets/showreel-poster.jpg","address":{"@type":"PostalAddress","addressLocality":"Lyon","addressRegion":"Auvergne-Rhône-Alpes","addressCountry":"FR"},"hasCredential":{"@type":"EducationalOccupationalCredential","name":"Titre RNCP 39108 Product Builder no-code, niveau 6","credentialCategory":"Titre professionnel RNCP"},"knowsAbout":["Product Builder","No-code","Automatisation","Intelligence artificielle","Logiciels SaaS","Sites web"]},
+{"@type":"ProfessionalService","@id":"https://stephanemartin777-svg.github.io/smart1-builder/#studio","name":"S.MART1 Builder","url":"https://stephanemartin777-svg.github.io/smart1-builder/","image":"https://stephanemartin777-svg.github.io/smart1-builder/assets/showreel-poster.jpg","description":"Product Builder à Lyon : sites, webapps, logiciels SaaS, automatisations et assistants IA, du problème de terrain à l'outil qui tourne.","founder":{"@id":"https://stephanemartin777-svg.github.io/smart1-builder/#stephane"},"areaServed":[{"@type":"City","name":"Lyon"},{"@type":"Country","name":"France"}],"address":{"@type":"PostalAddress","addressLocality":"Lyon","addressCountry":"FR"}}
+]}
+</script>
+<style>
+:root{
+  --ink:#0d0a06;
+  --amber:#e0a24a;
+  --cream:#ede2cd;
+  --text-dim:#b8a98c;
+  --led:#ff4b3a;
+  --mono:ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--ink);color:var(--cream);font-family:var(--sans)}
+
+.stage{
+  position:relative;
+  max-width:1200px;
+  margin:0 auto;
+  aspect-ratio:1672/941;
+  overflow:hidden;
+}
+@media (min-width:1300px){
+  .stage{ max-width:min(1800px, 90vw); }
+}
+.stage img.scene{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;
+}
+#gl,#birds{
+  position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;
+}
+#gl{opacity:0;transition:opacity .8s ease}
+#gl.ready{opacity:1}
+
+/* ============ MOBILE : HUBLOT GYROSCOPIQUE ============ */
+#world{position:absolute;inset:0}
+.m-frame{position:absolute;inset:0}
+@media (max-width:640px), (hover:none) and (pointer:coarse) and (max-width:900px){
+  html,body{overflow:hidden;height:100%}
+  .stage{
+    max-width:none;width:100vw;height:100dvh;aspect-ratio:auto;margin:0;
+    background:var(--ink);touch-action:none;
+    display:flex;flex-direction:column;justify-content:space-between;
+  }
+  .m-frame{
+    position:relative;inset:auto;flex:none;width:100%;overflow:hidden;background:#070501;
+    border-top:1px solid rgba(224,162,74,.3);border-bottom:1px solid rgba(224,162,74,.3);
+  }
+  #world{inset:auto;left:0;top:0;transform-origin:0 0;will-change:transform}
+  #world img.scene{position:absolute;inset:0;width:100%;height:100%;object-fit:fill}
+  #gl,#birds{display:none}
+  .hint,footer{display:none}
+  .m-vignette{position:absolute;inset:0;pointer-events:none;z-index:7;box-shadow:inset 0 0 60px 14px rgba(6,4,2,.5)}
+
+  .m-top,.m-bottom{position:relative;z-index:8;flex:none;font-family:var(--mono);padding:0 22px}
+  .m-top{order:-1;padding-top:calc(18px + env(safe-area-inset-top))}
+  .m-top .led{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--amber);margin-right:8px;animation:blink 1.8s steps(2) infinite}
+  .m-top .link{font-size:.6rem;letter-spacing:.16em;color:var(--amber)}
+  .m-top .name{margin-top:8px;font-size:.9rem;letter-spacing:.08em;color:var(--cream)}
+  .m-top .role{margin-top:3px;font-size:.6rem;letter-spacing:.14em;color:var(--text-dim)}
+
+  .m-bottom{padding-bottom:calc(16px + env(safe-area-inset-bottom));text-align:center}
+  .m-bottom .cta{font-size:.68rem;letter-spacing:.12em;color:var(--cream)}
+  .m-bottom .sub{margin-top:9px;font-size:.58rem;letter-spacing:.13em;color:var(--text-dim);line-height:1.9}
+  .m-bottom .rule{height:1px;background:rgba(224,162,74,.22);margin:16px auto 0;max-width:180px}
+  .m-bottom .legal{pointer-events:auto;margin-top:6px;background:none;border:none;color:var(--text-dim);font-family:var(--mono);font-size:.54rem;letter-spacing:.12em;text-decoration:underline;padding:10px}
+
+  /* ---- paysage : la scene entiere, le texte se replie sur une ligne aux extremites ---- */
+  body.is-wide .stage{justify-content:center}
+  body.is-wide .m-frame{position:absolute;inset:0;border:none}
+  body.is-wide .m-top,body.is-wide .m-bottom{
+    position:absolute;left:0;right:0;display:flex;align-items:center;gap:14px;
+    padding:8px 16px;text-align:left;
+  }
+  body.is-wide .m-top{top:0;padding-top:calc(8px + env(safe-area-inset-top));background:linear-gradient(to bottom,rgba(6,4,2,.8),transparent)}
+  body.is-wide .m-bottom{bottom:0;justify-content:center;padding-bottom:calc(6px + env(safe-area-inset-bottom));background:linear-gradient(to top,rgba(6,4,2,.8),transparent)}
+  body.is-wide .m-top .link,body.is-wide .m-top .name,body.is-wide .m-top .role,
+  body.is-wide .m-bottom .cta,body.is-wide .m-bottom .sub{margin:0;font-size:.52rem;letter-spacing:.14em}
+  body.is-wide .m-bottom .legal{margin:0;font-size:.5rem;padding:6px}
+  body.is-wide .m-bottom .rule{display:none}
+  body.is-wide .m-vignette{box-shadow:inset 0 0 80px 16px rgba(6,4,2,.45)}
+
+  .m-gate{position:fixed;inset:0;z-index:40;background:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;font-family:var(--mono);transition:opacity .6s ease}
+  .m-gate.hide{opacity:0;pointer-events:none}
+  .m-gate .logo{font-size:1.05rem;letter-spacing:.22em;color:var(--cream)}
+  .m-gate .sub{font-size:.62rem;letter-spacing:.16em;color:var(--text-dim);text-align:center;line-height:2.1;padding:0 34px}
+  .m-gate button{background:rgba(224,162,74,.1);border:1px solid rgba(224,162,74,.5);color:var(--amber);font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;padding:16px 26px;border-radius:6px;min-height:52px}
+}
+@media (hover:hover) and (min-width:641px){ .m-vignette,.m-top,.m-bottom,.m-gate{display:none} }
+
+/* ============ HOTSPOTS ============ */
+.hotspot{
+  position:absolute;border:none;background:transparent;cursor:pointer;padding:0;
+  -webkit-tap-highlight-color:transparent;z-index:5;
+}
+.hotspot::after{
+  content:"";position:absolute;inset:0;border-radius:8px;
+  box-shadow:0 0 0 0 rgba(224,162,74,0);
+  transition:box-shadow .25s ease, background .25s ease;
+}
+.hotspot:hover::after{
+  background:rgba(224,162,74,.08);
+  box-shadow:0 0 24px 5px rgba(224,162,74,.35);
+}
+.hotspot.pulse::after{animation:pulse 1.1s ease}
+@keyframes pulse{
+  0%{box-shadow:0 0 0 0 rgba(224,162,74,.7)}
+  100%{box-shadow:0 0 30px 14px rgba(224,162,74,0)}
+}
+.hotspot.deny::after{animation:deny .5s ease}
+@keyframes deny{
+  0%,100%{box-shadow:0 0 0 0 rgba(255,75,58,0);transform:translateX(0)}
+  20%{box-shadow:0 0 26px 8px rgba(255,75,58,.5);transform:translateX(-4px)}
+  40%{transform:translateX(4px)}
+  60%{transform:translateX(-3px)}
+  80%{transform:translateX(2px)}
+}
+/* Les écrans s'allument un par un pour signaler qu'on peut cliquer */
+.hotspot.lit::after{animation:light 1.9s cubic-bezier(.4,0,.2,1) both}
+@keyframes light{
+  0%{background:transparent;box-shadow:0 0 0 0 rgba(240,190,110,0),0 0 0 0 rgba(224,162,74,0)}
+  22%{background:rgba(224,162,74,.07);box-shadow:0 0 0 2px rgba(240,190,110,.95),0 0 30px 6px rgba(224,162,74,.45)}
+  62%{background:rgba(224,162,74,.05);box-shadow:0 0 0 2px rgba(240,190,110,.8),0 0 22px 4px rgba(224,162,74,.32)}
+  100%{background:transparent;box-shadow:0 0 0 0 rgba(240,190,110,0),0 0 0 0 rgba(224,162,74,0)}
+}
+@media (prefers-reduced-motion: reduce){
+  .hotspot.pulse::after,.hotspot.deny::after,.hotspot.lit::after{animation:none}
+}
+
+.spot-logo{ left:58.1%; top:22.5%; width:10.8%; height:16.3%; }
+.spot-about{ left:69.2%; top:20.4%; width:11.7%; height:17.9%; }
+.spot-portfolio{ left:81.5%; top:17%; width:16.3%; height:20.7%; }
+.spot-services{ left:58.1%; top:39.3%; width:10.8%; height:15.1%; }
+.spot-ideas{ left:69.2%; top:38.8%; width:11.8%; height:16.5%; }
+.spot-contact{ left:81.5%; top:38.5%; width:16.4%; height:18.4%; }
+.spot-walkman{ left:92.3%; top:54%; width:5%; height:11.6%; }
+
+.deny-flag{
+  position:absolute;left:69.2%;top:46%;width:11.8%;
+  display:none;justify-content:center;pointer-events:none;z-index:6;
+}
+.deny-flag span{
+  background:#160604;border:1px solid #5a1710;border-radius:3px;
+  color:var(--led);text-shadow:0 0 7px rgba(255,75,58,.6);
+  font-family:var(--mono);font-size:clamp(.5rem,1vw,.72rem);font-weight:700;
+  letter-spacing:.08em;padding:4px 10px;white-space:nowrap;
+}
+.deny-flag.show{display:flex}
+
+.music-note{
+  position:absolute;left:91.4%;top:56%;
+  font-size:clamp(.9rem,1.8vw,1.4rem);color:var(--amber);
+  text-shadow:0 0 10px rgba(224,162,74,.7);
+  display:none;pointer-events:none;z-index:6;
+}
+.music-note.show{display:block}
+@media (prefers-reduced-motion: no-preference){
+  .music-note.show{animation:bob 1.6s ease-in-out infinite}
+}
+@keyframes bob{
+  0%,100%{transform:translateY(0) rotate(-6deg)}
+  50%{transform:translateY(-7px) rotate(6deg)}
+}
+
+.hint{
+  text-align:center;color:var(--text-dim);font-family:var(--mono);
+  font-size:.72rem;letter-spacing:.08em;padding:14px 16px 0;
+}
+.hint .blink{color:var(--amber);animation:blink 2.2s steps(2) infinite}
+@keyframes blink{50%{opacity:.25}}
+@media (prefers-reduced-motion: reduce){.hint .blink{animation:none}}
+
+footer{
+  text-align:center;padding:26px 0 50px;color:var(--text-dim);
+  font-family:var(--mono);font-size:.78rem;line-height:1.9;
+}
+footer .credit{font-size:.62rem;opacity:.6}
+footer .site-h1{font:inherit;font-size:.78rem;text-transform:uppercase;letter-spacing:inherit;margin:0;color:var(--cream)}
+footer a{color:inherit}
+
+/* ============ MODALES (dossier crème) ============ */
+.modal-veil{
+  position:fixed;inset:0;background:rgba(6,4,2,.82);
+  display:none;align-items:flex-start;justify-content:center;
+  padding:5vh 16px;overflow-y:auto;z-index:50;
+}
+.modal-veil.open{display:flex}
+.modal{
+  background:#F7F5EF;color:#15171C;border:1px solid #E5E1D6;border-radius:14px;
+  max-width:760px;width:100%;padding:32px 30px;position:relative;
+  box-shadow:0 30px 80px rgba(0,0,0,.6);
+}
+.modal-close{
+  position:absolute;top:16px;right:16px;
+  background:none;border:1px solid #E5E1D6;color:#5C5F69;
+  width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:1rem;
+  display:flex;align-items:center;justify-content:center;
+}
+.modal-close:hover{color:#15171C;border-color:#1F6B4C}
+.modal h2{color:#15171C;margin-top:0;font-size:1.4rem;letter-spacing:-.015em}
+.modal .eyebrow{
+  font-family:var(--mono);font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;
+  color:#1F6B4C;font-weight:700;margin-bottom:10px;
+}
+.modal p{color:#15171C;line-height:1.6;font-size:1rem}
+.modal .dim{color:#5C5F69}
+
+.work{
+  background:#FFFFFF;border:1px solid #E5E1D6;border-radius:14px;
+  padding:24px 24px;margin-bottom:16px;
+}
+.work .tag{
+  display:inline-block;font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;
+  font-weight:700;color:#1F6B4C;background:#E7F0EA;
+  padding:5px 12px;border-radius:999px;margin-bottom:12px;
+}
+.work h3{margin:0 0 4px;font-size:1.2rem;font-weight:700;color:#15171C;letter-spacing:-.01em}
+.work .sub{color:#5C5F69;font-size:.94rem;margin:0 0 14px}
+.work .k{
+  font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;
+  color:#5C5F69;font-weight:700;margin:12px 0 3px;
+}
+.work p{font-size:.95rem;margin:0}
+.metrics{
+  display:flex;flex-wrap:wrap;gap:14px;margin-top:18px;padding-top:16px;border-top:1px solid #E5E1D6;
+}
+.metric{flex:1;min-width:110px}
+.metric .big{font-size:1.7rem;font-weight:700;color:#1F6B4C;letter-spacing:-.02em;line-height:1}
+.metric .cap{font-size:.8rem;color:#5C5F69;margin-top:5px}
+.others{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.mini{
+  background:#FFFFFF;border:1px solid #E5E1D6;border-radius:14px;padding:20px;
+}
+.mini h4{font-size:1rem;font-weight:650;margin:0 0 8px;color:#15171C}
+.mini p{font-size:.88rem;color:#5C5F69;margin:0}
+.mini .res{margin-top:10px;font-size:.84rem;font-weight:600;color:#1F6B4C}
+@media(max-width:560px){.others{grid-template-columns:1fr}}
+
+.field-row{margin-bottom:14px}
+.field-row label{
+  display:block;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;
+  font-weight:700;color:#5C5F69;margin-bottom:5px;
+}
+.field-row input,.field-row textarea{
+  width:100%;border:1px solid #E5E1D6;border-radius:8px;background:#FFFFFF;
+  padding:11px 13px;font-size:.95rem;font-family:var(--sans);color:#15171C;
+}
+.field-row input:focus,.field-row textarea:focus{outline:2px solid #1F6B4C;outline-offset:1px;border-color:#1F6B4C}
+.field-row textarea{min-height:90px;resize:vertical}
+.contact-btn{
+  display:inline-flex;align-items:center;gap:8px;
+  background:#1F6B4C;color:#fff;font-weight:700;text-decoration:none;
+  padding:12px 24px;border-radius:8px;font-size:.95rem;border:none;cursor:pointer;
+  font-family:var(--sans);
+}
+.contact-btn:hover{filter:brightness(1.1)}
+.contact-btn.wa-btn{background:#25D366;color:#000}
+.form-note{font-size:.8rem;color:#5C5F69;margin-top:12px}
+
+.work ul{margin:10px 0 0;padding-left:18px;color:#15171C;font-size:.95rem;line-height:1.7}
+.work ul li{margin-bottom:5px}
+.malt{
+  display:flex;align-items:center;justify-content:space-between;gap:14px;
+  background:#FFFFFF;border:1px solid #E5E1D6;border-radius:14px;padding:16px 18px;margin-bottom:22px;
+  text-decoration:none;color:#15171C;
+}
+.malt:hover{border-color:#1F6B4C}
+.malt .txt{display:flex;flex-direction:column;gap:3px}
+.malt .lbl{display:block;font-size:.95rem;font-weight:650}
+.malt .dim2{display:block;font-size:.82rem;color:#5C5F69}
+.malt .go{color:#1F6B4C;font-weight:700;font-size:.88rem;white-space:nowrap}
+
+.svc{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid #E5E1D6;border-radius:14px;padding:18px 20px;margin-bottom:12px}
+.svc .ico{
+  min-width:40px;height:40px;border-radius:9px;background:#E7F0EA;color:#1F6B4C;
+  display:flex;align-items:center;justify-content:center;font-size:1.1rem;font-weight:700;
+}
+.svc h4{margin:0 0 4px;font-size:1.02rem;color:#15171C}
+.svc p{margin:0;font-size:.9rem;color:#5C5F69}
+.toolchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chip{
+  background:#fff;border:1px solid #E5E1D6;border-radius:999px;
+  padding:7px 14px;font-size:.85rem;color:#15171C;
+}
+
+/* ============ MOBILE : OVERRIDES DE FIN DE CASCADE ============ */
+@media (max-width:640px), (hover:none) and (pointer:coarse) and (max-width:900px){
+  .hotspot::after{
+    background:rgba(224,162,74,.05);
+    border:1px solid rgba(224,162,74,.45);
+    box-shadow:inset 0 0 22px 3px rgba(224,162,74,.16);
+  }
+  .spot-walkman::after{border-radius:50%}
+  .modal-veil{padding:0;align-items:flex-end}
+  .modal{border-radius:18px 18px 0 0;max-height:90dvh;overflow-y:auto;padding:26px 20px calc(30px + env(safe-area-inset-bottom))}
+}
+
+/* ============ INTRO VIDÉO (showreel, puis fondu vers le site) ============ */
+#intro{position:fixed;inset:0;z-index:100;background:#0E0E0D;transition:opacity 1.4s ease}
+#intro.out{opacity:0;pointer-events:none}
+#intro video{width:100%;height:100%;object-fit:contain;display:block;background:#0E0E0D}
+#introBar{position:absolute;left:0;right:0;bottom:calc(18px + env(safe-area-inset-bottom));z-index:2;display:flex;justify-content:center;gap:10px;flex-wrap:wrap;padding:0 12px}
+#introTurn{position:absolute;left:0;right:0;top:calc(22px + env(safe-area-inset-top));text-align:center;font-family:var(--mono);font-size:10px;letter-spacing:.08em;padding:0 10px;color:rgba(236,232,225,.7);display:none}
+@media (orientation:portrait) and (max-width:900px){ #introTurn{display:block} }
+#intro .ib{position:relative;z-index:2;font-family:var(--mono);font-size:12px;letter-spacing:.16em;color:#ECE8E1;
+  background:rgba(14,14,13,.72);border:1px solid rgba(236,232,225,.35);border-radius:999px;padding:11px 18px;cursor:pointer;
+  -webkit-tap-highlight-color:transparent}
+#intro .ib:hover{border-color:#E0401C}
+#introFull{display:none}
+/* Téléphone et tablette : boutons minuscules dans le coin, pour ne pas gâcher la vidéo */
+@media (hover:none) and (pointer:coarse){
+  #introBar{left:auto;right:calc(10px + env(safe-area-inset-right));bottom:calc(10px + env(safe-area-inset-bottom));justify-content:flex-end;gap:6px;padding:0}
+  #intro .ib{font-size:9px;letter-spacing:.12em;padding:6px 10px;background:rgba(14,14,13,.28);border-color:rgba(236,232,225,.16);color:rgba(236,232,225,.62);transition:opacity .3s,color .3s}
+  #intro .ib:active{color:#ECE8E1;border-color:rgba(236,232,225,.5)}
+  #introTurn{font-size:8px;color:rgba(236,232,225,.42);transition:opacity 1s}
+  #introTurn.fini{opacity:0}
+  #introPlay{font-size:12px;padding:12px 20px}
+}
+@media (hover:none) and (pointer:coarse){ #introFull{display:inline-block} }
+#introPlay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:none;font-size:14px;padding:16px 26px}
+body.intro-on{overflow:hidden}
+</style>
+</head>
+<body>
+
+<div id="intro" aria-label="Showreel de présentation">
+  <video id="introVideo" src="../assets/showreel.mp4" poster="../assets/showreel-poster.jpg" playsinline preload="auto"></video>
+  <button class="ib" id="introPlay">▶ LANCER LA VIDÉO</button>
+  <div id="introTurn">↻ TOURNEZ LE TÉLÉPHONE POUR LA VIDÉO EN GRAND</div>
+  <div id="introBar">
+    <button class="ib" id="introFull" aria-label="Plein écran">⛶</button>
+    <button class="ib" id="introSound">♪ COUPER LE SON</button>
+    <button class="ib" id="introSkip">PASSER AU SITE →</button>
+  </div>
+</div>
+
+<div class="stage" id="stage">
+  <canvas id="gl"></canvas>
+  <canvas id="birds"></canvas>
+
+  <div class="m-frame">
+  <div id="world">
+  <picture>
+    <img class="scene" id="fallbackScene" src="../assets/scene-v4.jpg" alt="Bureau S.MART1 Builder : six écrans présentant le studio, un casque posé sur le bureau et une baie vitrée sur Lyon, la Saône et la basilique de Fourvière au crépuscule">
+  </picture>
+
+  <button class="hotspot spot-logo" id="btnLogo" aria-label="S.MART1 Builder" title="S.MART1 Builder"></button>
+  <button class="hotspot spot-about" id="btnAbout" aria-haspopup="dialog" aria-label="À propos" title="À propos"></button>
+  <button class="hotspot spot-portfolio" id="btnPortfolio" aria-haspopup="dialog" aria-label="Portfolio" title="Portfolio"></button>
+  <button class="hotspot spot-services" id="btnServices" aria-haspopup="dialog" aria-label="Services" title="Services"></button>
+  <button class="hotspot spot-ideas" id="btnIdeas" aria-label="Idées en cours" title="Idées en cours"></button>
+  <button class="hotspot spot-contact" id="btnContact" aria-haspopup="dialog" aria-label="Contact" title="Contact"></button>
+  <button class="hotspot spot-walkman" id="btnWalkman" aria-label="Écouter la musique du casque" title="Casque"></button>
+
+  <div class="deny-flag" id="denyFlag"><span>⛔ CHASSE GARDÉE</span></div>
+  <div class="music-note" id="musicNote">♪</div>
+  </div>
+  <div class="m-vignette"></div>
+  </div>
+
+  <div class="m-top">
+    <div class="link"><span class="led"></span>BIENVENUE</div>
+    <div class="name">STÉPHANE MARTIN</div>
+    <div class="role">PRODUCT BUILDER · LYON</div>
+  </div>
+
+  <div class="m-bottom">
+    <div class="cta">TOUCHEZ LES ÉCRANS OU LE CASQUE</div>
+    <div class="sub">INCLINEZ OU GLISSEZ POUR BALAYER LE MUR<br>TOURNEZ LE TÉLÉPHONE POUR LA VUE COMPLÈTE</div>
+    <div class="rule"></div>
+    <button class="legal" id="btnLegalMobile">MENTIONS LÉGALES</button>
+  </div>
+
+  <audio id="walkmanAudio" src="../assets/theme.m4a" preload="metadata" loop></audio>
+</div>
+
+<div class="m-gate" id="mGate">
+  <div class="logo">S.MART1 BUILDER</div>
+  <div class="sub">BIENVENUE AU BUREAU · LYON<br>SITES · SAAS · AUTOMATISATION · IA</div>
+  <button id="mGateBtn">ENTREZ, JE VOUS EN PRIE →</button>
+</div>
+
+<p class="hint"><span class="blink">▮</span> CLIQUEZ SUR LES ÉCRANS ET LE CASQUE POUR EXPLORER</p>
+
+<footer>
+  <h1 class="site-h1">Stéphane Martin · Product Builder à Lyon</h1>
+  S.MART1 BUILDER · 2026 · <a href="../product-builder-lyon.html">Le métier de Product Builder</a><br>
+  <span class="credit">Musique : "Dream" — Tyler Gill (Pixabay) · <button id="btnLegal" style="background:none;border:none;color:inherit;font:inherit;text-decoration:underline;cursor:pointer;padding:0">Mentions légales &amp; confidentialité</button></span>
+</footer>
+
+<!-- Modal: Mentions légales -->
+<div class="modal-veil" id="modalLegal">
+  <div class="modal" style="max-width:640px" role="dialog" aria-modal="true" aria-label="Mentions légales et confidentialité">
+    <button class="modal-close" data-close>✕</button>
+    <div class="eyebrow">Mentions légales &amp; confidentialité</div>
+    <h2>Le cadre, en clair</h2>
+
+    <div class="work">
+      <span class="tag">Éditeur</span>
+      <p>Ce site est édité par Stéphane Martin, entrepreneur individuel (EI), exerçant sous le nom S.MART1 Builder.<br>
+      36, rue Jean Moulin, 69300 Caluire-et-Cuire, France<br>
+      Téléphone : +33 6 61 56 76 64 · Email : stephane.martin777@gmail.com<br>
+      <span class="dim">SIREN 983 923 145 · SIRET 983 923 145 00012 · inscrit au RNE</span><br>
+      Directeur de la publication : Stéphane Martin<br>
+      Les services présentés s'adressent exclusivement aux professionnels.</p>
+    </div>
+
+    <div class="work">
+      <span class="tag">Hébergement</span>
+      <p>GitHub, Inc. — 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis (hébergement GitHub Pages). Téléphone : +1 877 448 4820.<br>
+      <span class="dim">github.com</span></p>
+    </div>
+
+    <div class="work">
+      <span class="tag">Propriété intellectuelle</span>
+      <p>L'ensemble des textes et du code de ce site est la propriété de Stéphane Martin, sauf mention contraire. Les visuels (scène, portrait, maquettes 3D) ont été créés avec l'assistance d'outils d'IA générative puis retravaillé. La musique "Dream" est une œuvre tierce par Tyler Gill, diffusée sous licence Pixabay (usage commercial autorisé, aucune autorisation supplémentaire requise). Sons d'ambiance : « Mechanical Keyboard » par bangcorrupt (Freesound, CC0) ; « Book, Flipping Through Pages, A.wav » par InspectorJ (www.jshaw.co.uk) de Freesound.org, licence CC BY 4.0, raccourci et normalisé. Toute reproduction du reste du contenu sans autorisation est interdite.</p>
+    </div>
+
+    <div class="work">
+      <span class="tag">Données personnelles</span>
+      <p>Ce site ne dépose aucun cookie et n'utilise aucun traceur. Les informations saisies dans le formulaire de contact (nom, email, téléphone si vous le donnez, message) me sont transmises par FormSubmit, un service d'envoi de formulaires basé aux États-Unis, puis arrivent dans ma messagerie Gmail (Google). Si vous me contactez par WhatsApp, vos messages et votre numéro passent par WhatsApp (Meta). Elles servent uniquement à répondre à votre demande, ne sont jamais vendues ni utilisées à d'autres fins, et sont conservées au plus trois ans après notre dernier échange. Conformément au RGPD, vous pouvez y accéder, les faire corriger ou supprimer à tout moment en écrivant à l'adresse de contact ci-dessus. Vous pouvez aussi saisir la CNIL (cnil.fr).</p>
+    </div>
+
+    <p style="margin-top:18px"><a href="../mentions-legales.html" style="color:inherit;font-weight:600">Lire les mentions légales et la politique de confidentialité complètes →</a></p>
+  </div>
+</div>
+
+<!-- Modal: Portfolio -->
+<div class="modal-veil" id="modalPortfolio">
+  <div class="modal" role="dialog" aria-modal="true" aria-label="Portfolio">
+    <button class="modal-close" data-close>✕</button>
+    <div class="eyebrow">Portfolio · Projets &amp; réalisations</div>
+    <h2 style="margin-bottom:18px">Du problème de terrain à l'outil qui tourne</h2>
+
+    <a class="malt" id="maltLink" href="https://www.malt.fr/profile/stephanemartin10" target="_blank" rel="noopener">
+      <span class="txt">
+        <span class="lbl">Profil Malt · Stéphane Martin</span>
+        <span class="dim2">Missions détaillées, avis clients et disponibilité</span>
+      </span>
+      <span class="go">Voir le profil ↗</span>
+    </a>
+
+    <article class="work">
+      <span class="tag">SaaS · En développement</span>
+      <h3>Un logiciel SaaS, construit avec des ingénieurs</h3>
+      <p class="sub">Des données sensibles, des obligations légales strictes, et une interface que chacun prend en main en deux minutes.</p>
+      <div class="k">Le problème</div>
+      <p>Beaucoup de petites structures sans service informatique doivent échanger avec leur public sur des sujets confidentiels. Les outils du marché sont trop lourds, trop chers, ou ne respectent pas la loi.</p>
+      <div class="k">Ce qui est construit</div>
+      <p>Je porte le produit : je recueille le besoin sur le terrain, je dessine les parcours, je fixe les priorités et je teste. L'équipe d'ingénieurs développe le cœur technique. Hébergement certifié, chiffrement et droits d'accès fins sont prévus dès la première version.</p>
+      <div class="metrics">
+        <div class="metric"><div class="big">en équipe</div><div class="cap">de l'idée au produit, avec des ingénieurs</div></div>
+        <div class="metric"><div class="big">dès la V1</div><div class="cap">sécurité et conformité intégrées</div></div>
+      </div>
+    </article>
+
+    <article class="work">
+      <span class="tag">Agent autonome</span>
+      <h3>SnipeMyCar, la chasse aux bonnes affaires, jour et nuit</h3>
+      <p class="sub">Un agent qui repère, contacte et négocie avant tout le monde.</p>
+      <div class="k">Le problème</div>
+      <p>Un professionnel de l'automobile qui cherche un modèle précis au bon prix doit surveiller plusieurs sites d'annonces toute la journée. Les meilleures affaires partent dans l'heure.</p>
+      <div class="k">Ce qui a été construit</div>
+      <p>Un agent qui surveille sans interruption les trois plus gros sites d'une région, trie ce qu'il trouve, envoie de lui-même une première offre sous le prix affiché, et alerte sur Telegram dès qu'un vendeur répond. Le reste s'empile proprement dans un tableau de suivi, avec un récapitulatif midi et soir.</p>
+      <div class="metrics">
+        <div class="metric"><div class="big">3 plateformes</div><div class="cap">surveillées en continu, sans intervention</div></div>
+        <div class="metric"><div class="big">immédiat</div><div class="cap">l'alerte part dès qu'un vendeur répond</div></div>
+      </div>
+    </article>
+
+    <article class="work">
+      <span class="tag">Site client · Contenu autonome</span>
+      <h3>Un site Webflow qui écrit et publie tout seul</h3>
+      <p class="sub">Deux lignes éditoriales tenues sans une heure de rédaction.</p>
+      <div class="k">Le problème</div>
+      <p>Le client avait un beau site, et plus le temps de l'alimenter : il fallait à la fois des articles de fond et une veille sur l'actualité de son secteur.</p>
+      <div class="k">Ce qui a été construit</div>
+      <p>Deux chaînes en parallèle. L'une rédige et publie les articles de fond sur le blog et sur Medium. L'autre, un bot Telegram, ramasse chaque semaine ce qui se dit dans la presse française sur ses mots-clés et alimente une gazette. Personne n'y touche.</p>
+      <div class="metrics">
+        <div class="metric"><div class="big">15 jours</div><div class="cap">entre deux articles de fond, publiés sur deux canaux</div></div>
+        <div class="metric"><div class="big">hebdo</div><div class="cap">une gazette alimentée seule, et un levier d'abonnés</div></div>
+      </div>
+    </article>
+
+    <div class="eyebrow" style="margin-top:28px">Autres réalisations</div>
+    <div class="others" style="margin-top:14px">
+      <div class="mini">
+        <h4>Sites Webflow sur mesure</h4>
+        <p>Plusieurs sites complets pour des clients : design, CMS, blog, intégrations, référencement. Certains ont demandé plusieurs mois de développement.</p>
+        <div class="res">Conçus, livrés, maintenus</div>
+      </div>
+      <div class="mini">
+        <h4>Boutiques Shopify</h4>
+        <p>Plusieurs boutiques construites de A à Z : catalogue, paiement, print-on-demand, contenus automatisés.</p>
+        <div class="res">De l'idée à la vente en ligne</div>
+      </div>
+      <div class="mini">
+        <h4>Assistant IA personnel, au prix d'un abonnement</h4>
+        <p>Agenda, mémoire, routines, veille quotidienne, sans facturation à l'usage. Et pour ceux qui veulent tout garder chez eux, la même chose sur serveur privé avec un modèle open source.</p>
+        <div class="res">Environ 20 €/mois</div>
+      </div>
+      <div class="mini">
+        <h4>Agence de marketing digital</h4>
+        <p>Branding, contenus et réseaux sociaux pour des clients.</p>
+        <div class="res">Créée, développée, puis cédée</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: À propos -->
+<div class="modal-veil" id="modalAbout">
+  <div class="modal" style="max-width:640px" role="dialog" aria-modal="true" aria-label="À propos">
+    <button class="modal-close" data-close>✕</button>
+    <div class="eyebrow">À propos</div>
+    <h2>Qui je suis</h2>
+    <p>Stéphane Martin, Product Builder à Lyon. Je construis des produits digitaux de bout en bout : sites, webapps, logiciels SaaS, automatisations, agents IA. Je pars d'un problème concret, je choisis l'outil le plus simple qui le résout vraiment, et je livre quelque chose qui tourne.</p>
+
+    <div class="work" style="margin-top:18px">
+      <span class="tag">Parcours</span>
+      <p>Entrepreneur avant tout : j'ai créé une agence de marketing digital, que j'ai développée puis cédée. Outre le branding de société et le growth hacking réseaux sociaux, j'y ai conçu et livré de vrais sites complets sous Webflow : CMS, blog, intégrations, automatisations, référencement. Certains projets ont représenté plusieurs mois de développement.</p>
+      <p style="margin-top:10px">Aujourd'hui, je développe un logiciel SaaS en équipe avec des ingénieurs, et je conçois sur mesure des automatisations, des tableaux de bord et des assistants IA.</p>
+    </div>
+
+    <div class="work">
+      <span class="tag">Formation</span>
+      <p>Titre certifié RNCP niveau 6 « Product Builder No-Code », École Cube, obtenu en 2026 avec 18,4/20. Au programme : Airtable, Make, n8n, prompting avancé, IA appliquée, Claude Code, Bubble, Notion.</p>
+    </div>
+
+    <div class="work">
+      <span class="tag">Ma méthode</span>
+      <p>L'IA n'est qu'un levier. La méthode, c'est :</p>
+      <ol style="margin:10px 0 0;padding-left:20px">
+        <li>Comprendre les vrais problèmes sur le terrain.</li>
+        <li>Construire vite.</li>
+        <li>Tester en réel.</li>
+        <li>Ne jamais rogner sur la sécurité des données.</li>
+      </ol>
+      <p style="margin-top:12px">L'idéal : quelques jours d'immersion dans les équipes pour comprendre le problème. C'est le meilleur moyen de le résoudre.</p>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Services -->
+<div class="modal-veil" id="modalServices">
+  <div class="modal" style="max-width:620px" role="dialog" aria-modal="true" aria-label="Services">
+    <button class="modal-close" data-close>✕</button>
+    <div class="eyebrow">Services</div>
+    <h2 style="margin-bottom:20px">Ce que je peux construire pour vous</h2>
+
+    <div class="svc">
+      <div class="ico">↻</div>
+      <div>
+        <h4>Optimisation de workflows &amp; process internes</h4>
+        <p>Mon terrain de jeu préféré : entrer dans une équipe, comprendre où le temps se perd vraiment, et reconstruire le processus pour qu'il tourne sans friction. C'est le travail que je préfère.</p>
+      </div>
+    </div>
+    <div class="svc">
+      <div class="ico">◧</div>
+      <div>
+        <h4>Sites web sur mesure</h4>
+        <p>Du site vitrine au site complexe sous Webflow ou en code : CMS, blog, intégrations, automatisations, référencement. J'ai livré des projets de plusieurs mois comme des lancements express.</p>
+      </div>
+    </div>
+    <div class="svc">
+      <div class="ico">◈</div>
+      <div>
+        <h4>Logiciels SaaS</h4>
+        <p>De l'idée au logiciel en ligne : besoin terrain, parcours, priorités, tests, en équipe avec des ingénieurs quand le projet le demande. Sécurité et conformité pensées dès la première version.</p>
+      </div>
+    </div>
+    <div class="svc">
+      <div class="ico">▤</div>
+      <div>
+        <h4>Webapps et outils métier</h4>
+        <p>Tableaux de bord, formulaires intelligents, outils internes : tout ce qui remplace les fichiers Excel qui débordent et les copier-coller sans fin.</p>
+      </div>
+    </div>
+    <div class="svc">
+      <div class="ico">⚙</div>
+      <div>
+        <h4>Automatisation et agents IA</h4>
+        <p>Relances, collecte, tri, rapports, chaînes de contenu qui publient toutes seules, agents qui surveillent et alertent. Ce qui est répétitif disparaît de votre journée.</p>
+      </div>
+    </div>
+    <div class="svc">
+      <div class="ico">▣</div>
+      <div>
+        <h4>E-commerce</h4>
+        <p>Boutiques Shopify complètes : catalogue, print-on-demand, tunnel de paiement, automatisation des fiches produits et du contenu.</p>
+      </div>
+    </div>
+    <div class="svc">
+      <div class="ico">✦</div>
+      <div>
+        <h4>Conseil et accompagnement IA / no-code</h4>
+        <p>Choisir l'outil le plus simple qui résout vraiment votre problème, mettre en place la solution, et vous rendre autonome dessus.</p>
+      </div>
+    </div>
+
+    <div class="toolchips">
+      <span class="chip">Claude</span>
+      <span class="chip">Claude Code</span>
+      <span class="chip">GPT</span>
+      <span class="chip">Codex</span>
+      <span class="chip">GPT Vision</span>
+      <span class="chip">OpenClaw</span>
+      <span class="chip">Airtable</span>
+      <span class="chip">Make</span>
+      <span class="chip">n8n</span>
+      <span class="chip">Webflow</span>
+      <span class="chip">Shopify</span>
+      <span class="chip">HTML/CSS/JS</span>
+      <span class="chip">API &amp; Webhooks</span>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Contact -->
+<div class="modal-veil" id="modalContact">
+  <div class="modal" style="max-width:520px" role="dialog" aria-modal="true" aria-label="Contact">
+    <button class="modal-close" data-close>✕</button>
+    <div class="eyebrow">Contact</div>
+    <h2 id="contactIntroTitle">Discutons de votre projet</h2>
+    <p class="dim" id="contactIntroText" style="margin-bottom:20px">Laissez vos coordonnées et quelques mots, je vous recontacte rapidement. Vous pouvez aussi passer par <a href="https://www.malt.fr/profile/stephanemartin10" target="_blank" rel="noopener" style="color:#1F6B4C;font-weight:600">mon profil Malt</a>.</p>
+
+    <a class="contact-btn wa-btn" id="waBtn" href="https://wa.me/33982526800?text=Bonjour%20St%C3%A9phane%2C%20" target="_blank" rel="noopener" style="width:100%;justify-content:center;margin-bottom:8px">Écrivez-moi sur WhatsApp</a>
+    <p class="form-note" style="text-align:center;margin:0 0 16px">ou laissez un message ci-dessous</p>
+
+    <form id="contactForm">
+      <div class="field-row">
+        <label for="cName">Votre nom</label>
+        <input id="cName" name="Nom" type="text" autocomplete="name" placeholder="Jean Dupont" required>
+      </div>
+      <div class="field-row">
+        <label for="cEmail">Votre email</label>
+        <input id="cEmail" name="Email" type="email" autocomplete="email" placeholder="jean@exemple.fr" required>
+      </div>
+      <div class="field-row">
+        <label for="cPhone">Votre téléphone (optionnel)</label>
+        <input id="cPhone" name="Téléphone" type="tel" autocomplete="tel" placeholder="06 12 34 56 78">
+      </div>
+      <div class="field-row">
+        <label for="cMsg">Votre projet en quelques mots</label>
+        <textarea id="cMsg" name="Message" placeholder="Je voudrais automatiser..." required></textarea>
+      </div>
+      <input type="text" name="_honey" style="position:absolute;left:-9999px" tabindex="-1" autocomplete="off">
+      <button type="submit" class="contact-btn" id="sendContact">Envoyer le message</button>
+    </form>
+    <p class="form-note" id="formStatus">Envoi direct, sans passer par votre messagerie.</p>
+    <p class="form-note" style="opacity:.7;font-size:.72rem;margin-top:6px">Vos coordonnées servent uniquement à vous répondre (envoi via FormSubmit, hors UE). <a href="../mentions-legales.html#donnees" style="color:inherit">Confidentialité</a></p>
+  </div>
+</div>
+
+<script src="../assets/three.min.js"></script>
+<script>
+(function(){
+  var lastTrigger = null;
+  var audioCtx = null;
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ============ SONS ============ */
+  function ctx(){
+    if(!audioCtx){
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if(AC) audioCtx = new AC();
+    }
+    return audioCtx;
+  }
+  function tone(freq, start, dur, type, gain){
+    var c = ctx(); if(!c) return;
+    var o = c.createOscillator(), g = c.createGain();
+    o.type = type || 'sine';
+    o.frequency.value = freq;
+    g.gain.setValueAtTime(0, c.currentTime + start);
+    g.gain.linearRampToValueAtTime(gain || .18, c.currentTime + start + .02);
+    g.gain.exponentialRampToValueAtTime(.001, c.currentTime + start + dur);
+    o.connect(g); g.connect(c.destination);
+    o.start(c.currentTime + start);
+    o.stop(c.currentTime + start + dur + .05);
+  }
+  function soundLogo(){
+    tone(523.25, 0, .3, 'sine', .16);
+    tone(659.25, .12, .3, 'sine', .14);
+    tone(783.99, .24, .45, 'sine', .16);
+  }
+  function soundDeny(){
+    tone(130, 0, .16, 'square', .12);
+    tone(98, .2, .3, 'square', .14);
+  }
+  function soundClick(){
+    tone(1250, 0, .04, 'square', .05);
+    tone(640, .012, .05, 'sine', .06);
+  }
+
+  /* Ambiance sonore : bureau cosy à Lyon. Fond de pièce, ville lointaine, clavier mécanique par moments,
+     une page qu'on tourne. Tout est synthétisé ; coupé quand un écran est ouvert. */
+  var ambient = {started:false, bus:null, active:false};
+  function brownBuffer(c, sec, k){
+    var len = sec * c.sampleRate, buf = c.createBuffer(1, len, c.sampleRate), d = buf.getChannelData(0), last = 0;
+    for(var i = 0; i < len; i++){ var w = Math.random() * 2 - 1; d[i] = (last + k * w) / (1 + k); last = d[i]; d[i] *= 3.5; }
+    return buf;
+  }
+  function startAmbient(){
+    if(ambient.started) return;
+    var c = ctx(); if(!c) return;
+
+    /* bus commun : tout passe par lui, adouci, et se coupe d'un seul geste */
+    var bus = c.createGain(); bus.gain.value = 0;
+    var soft = c.createBiquadFilter(); soft.type = 'lowpass'; soft.frequency.value = 7000;
+    bus.connect(soft); soft.connect(c.destination);
+
+    /* fond de pièce : un souffle très bas, à peine perceptible */
+    var room = c.createBufferSource(); room.buffer = brownBuffer(c, 3, 0.02); room.loop = true;
+    var rf = c.createBiquadFilter(); rf.type = 'lowpass'; rf.frequency.value = 180;
+    var rg = c.createGain(); rg.gain.value = 0.035;
+    room.connect(rf); rf.connect(rg); rg.connect(bus); room.start();
+
+    /* la ville derrière la fenêtre, très loin */
+    var city = c.createBufferSource(); city.buffer = brownBuffer(c, 5, 0.01); city.loop = true;
+    var cf = c.createBiquadFilter(); cf.type = 'bandpass'; cf.frequency.value = 260; cf.Q.value = 0.6;
+    var cg = c.createGain(); cg.gain.value = 0.02;
+    var clfo = c.createOscillator(); clfo.frequency.value = 0.05;
+    var clg = c.createGain(); clg.gain.value = 0.008; clfo.connect(clg); clg.connect(cg.gain);
+    city.connect(cf); cf.connect(cg); cg.connect(bus); city.start(); clfo.start();
+
+    /* bruit blanc réutilisé pour les touches et les pages */
+    var wl = c.sampleRate, wb = c.createBuffer(1, wl, c.sampleRate), wd = wb.getChannelData(0);
+    for(var i = 0; i < wl; i++) wd[i] = Math.random() * 2 - 1;
+    ambient.white = wb;
+
+    ambient.bus = bus;
+    ambient.started = true;
+    chargerSons();
+    scheduleTyping(); schedulePage();
+    updateAmbient();
+  }
+
+  /* Vrais enregistrements : clavier Keychron K7 Pro (bangcorrupt, CC0) et pages de livre (InspectorJ, CC-BY 4.0) */
+  var SONS = {clavier:[], pages:[]};
+  function chargerSon(url, liste){
+    fetch(url).then(function(r){ return r.arrayBuffer(); })
+      .then(function(a){ return new Promise(function(ok, ko){ audioCtx.decodeAudioData(a, ok, ko); }); })
+      .then(function(b){ liste.push(b); }).catch(function(){});
+  }
+  function chargerSons(){
+    for(var k = 1; k <= 7; k++) chargerSon('../assets/sons/clavier-' + k + '.mp3', SONS.clavier);
+    chargerSon('../assets/sons/pages.mp3', SONS.pages);
+  }
+  function jouer(buf, vol, rate){
+    var c = audioCtx, src = c.createBufferSource(), g = c.createGain();
+    src.buffer = buf; src.playbackRate.value = rate || 1; g.gain.value = vol;
+    src.connect(g); g.connect(ambient.bus); src.start(c.currentTime + 0.05);
+  }
+  function typingBurst(){
+    if(!SONS.clavier.length) return;
+    jouer(SONS.clavier[Math.floor(Math.random() * SONS.clavier.length)], 0.32, 0.97 + Math.random() * 0.06);
+  }
+  function pageTurn(){
+    if(!SONS.pages.length) return;
+    jouer(SONS.pages[0], 0.28, 0.9 + Math.random() * 0.2);
+  }
+  var typeTimer = null, pageTimer = null;
+  function scheduleTyping(){ clearTimeout(typeTimer); typeTimer = setTimeout(function(){ if(ambient.active) typingBurst(); scheduleTyping(); }, 9000 + Math.random() * 10000); }
+  function schedulePage(){ clearTimeout(pageTimer); pageTimer = setTimeout(function(){ if(ambient.active) pageTurn(); schedulePage(); }, 12000 + Math.random() * 14000); }
+
+  function updateAmbient(){
+    if(!ambient.started || !audioCtx) return;
+    var modalOpen = !!document.querySelector('.modal-veil.open');
+    var walkmanOn = !document.getElementById('walkmanAudio').paused;
+    ambient.active = !(modalOpen || walkmanOn);
+    ambient.bus.gain.cancelScheduledValues(audioCtx.currentTime);
+    ambient.bus.gain.setTargetAtTime(ambient.active ? 1 : 0, audioCtx.currentTime, 0.5);
+  }
+  document.addEventListener('pointerdown', function once(){
+    document.removeEventListener('pointerdown', once);
+    startAmbient();
+  });
+
+  /* Allume le contour des écrans un par un ; recommence toutes les 12 s tant que le visiteur n'a cliqué sur aucun */
+  var LIT_ORDER = ['btnLogo','btnAbout','btnPortfolio','btnServices','btnIdeas','btnContact','btnWalkman'];
+  var litTimer = null, litStopped = false;
+  function lightScreens(){
+    if(litStopped || reduced) return;
+    LIT_ORDER.forEach(function(id, i){
+      var b = document.getElementById(id); if(!b) return;
+      setTimeout(function(){
+        if(litStopped) return;
+        b.classList.remove('lit'); void b.offsetWidth; b.classList.add('lit');
+        setTimeout(function(){ b.classList.remove('lit'); }, 2000);
+      }, i * 380);
+    });
+  }
+  function startLighting(){
+    if(litTimer || litStopped || reduced) return;
+    lightScreens();
+    litTimer = setInterval(lightScreens, 12000);
+  }
+  document.querySelectorAll('.hotspot').forEach(function(b){
+    b.addEventListener('click', function(){
+      litStopped = true; if(litTimer){ clearInterval(litTimer); litTimer = null; }
+      document.querySelectorAll('.hotspot.lit').forEach(function(x){ x.classList.remove('lit'); });
+    });
+  });
+  window.__startLighting = startLighting;
+
+  function flash(btn){
+    btn.classList.add('pulse');
+    setTimeout(function(){btn.classList.remove('pulse')}, 1100);
+  }
+
+  /* ============ MODALES ============ */
+  function openModal(modal, trigger){
+    lastTrigger = trigger;
+    modal.classList.add('open');
+    var close = modal.querySelector('.modal-close');
+    if(close) close.focus();
+    updateAmbient();
+  }
+  function closeModal(veil){
+    veil.classList.remove('open');
+    if(lastTrigger){ lastTrigger.focus(); lastTrigger = null; }
+    updateAmbient();
+  }
+  function wire(btnId, modalId){
+    var btn = document.getElementById(btnId);
+    var modal = document.getElementById(modalId);
+    btn.addEventListener('click', function(){
+      flash(btn);
+      soundClick();
+      openModal(modal, btn);
+    });
+  }
+  wire('btnPortfolio','modalPortfolio');
+  wire('btnAbout','modalAbout');
+  wire('btnServices','modalServices');
+  wire('btnContact','modalContact');
+
+  var contactIntroTitle = document.getElementById('contactIntroTitle');
+  var contactIntroText = document.getElementById('contactIntroText');
+
+  document.getElementById('btnContact').addEventListener('click', function(){
+    contactForm.reset();
+    contactForm.style.display = '';
+    contactIntroTitle.style.display = '';
+    contactIntroText.style.display = '';
+    formStatus.style.color = '';
+    formStatus.textContent = 'Envoi direct, sans passer par votre messagerie.';
+  });
+
+  document.getElementById('btnLegal').addEventListener('click', function(){
+    openModal(document.getElementById('modalLegal'), this);
+  });
+
+  document.querySelectorAll('[data-close]').forEach(function(b){
+    b.addEventListener('click', function(){ closeModal(b.closest('.modal-veil')); });
+  });
+  document.querySelectorAll('.modal-veil').forEach(function(v){
+    v.addEventListener('click', function(e){ if(e.target === v) closeModal(v); });
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape'){
+      var open = document.querySelector('.modal-veil.open');
+      if(open) closeModal(open);
+    }
+  });
+
+  document.getElementById('btnLogo').addEventListener('click', function(){
+    flash(this);
+    soundLogo();
+  });
+
+  var denyFlag = document.getElementById('denyFlag');
+  var denyTimer = null;
+  document.getElementById('btnIdeas').addEventListener('click', function(){
+    var b = this;
+    b.classList.add('deny');
+    setTimeout(function(){b.classList.remove('deny')}, 550);
+    soundDeny();
+    denyFlag.classList.add('show');
+    clearTimeout(denyTimer);
+    denyTimer = setTimeout(function(){denyFlag.classList.remove('show')}, 1800);
+  });
+
+  var walkman = document.getElementById('walkmanAudio');
+  var note = document.getElementById('musicNote');
+  document.getElementById('btnWalkman').addEventListener('click', function(){
+    flash(this);
+    if(walkman.paused){
+      walkman.volume = 0.8;
+      walkman.play().then(function(){ note.classList.add('show'); updateAmbient(); }).catch(function(){});
+    } else {
+      walkman.pause();
+      walkman.currentTime = 0;
+      note.classList.remove('show');
+      updateAmbient();
+    }
+  });
+
+  var contactForm = document.getElementById('contactForm');
+  var formStatus = document.getElementById('formStatus');
+  var sendBtn = document.getElementById('sendContact');
+  var FORM_ENDPOINT = 'https://formsubmit.co/ajax/stephane.martin777@gmail.com';
+
+  contactForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    if(document.querySelector('input[name="_honey"]').value){ return; }
+
+    var nom = document.getElementById('cName').value.trim();
+    var mail = document.getElementById('cEmail').value.trim();
+    var phone = document.getElementById('cPhone').value.trim();
+    var msg = document.getElementById('cMsg').value.trim();
+
+    var intro = 'Formulaire envoyé. Quelqu\'un vient de vous soumettre le formulaire de contact de votre site S.MART1 Builder.';
+
+    var payload = {
+      Nom: nom,
+      Email: mail,
+      Téléphone: phone || 'Non renseigné',
+      Message: intro + '\n\n' + msg,
+      _subject: 'Nouvelle demande · S.MART1 Builder',
+      _template: 'basic',
+      _captcha: 'false'
+    };
+
+    sendBtn.disabled = true;
+    sendBtn.textContent = 'Envoi...';
+    formStatus.style.color = '';
+    formStatus.textContent = 'Envoi en cours...';
+
+    fetch(FORM_ENDPOINT, {
+      method: 'POST',
+      headers: {'Content-Type':'application/json', 'Accept':'application/json'},
+      body: JSON.stringify(payload)
+    })
+    .then(function(r){ if(!r.ok) throw new Error('bad status'); return r.json(); })
+    .then(function(){
+      contactForm.reset();
+      contactForm.style.display = 'none';
+      contactIntroTitle.style.display = 'none';
+      contactIntroText.style.display = 'none';
+      formStatus.textContent = 'Je vous remercie. Votre message a bien été envoyé. Nous vous répondrons dès que possible.';
+      formStatus.style.color = '#1F6B4C';
+      sendBtn.textContent = 'Envoyer le message';
+      sendBtn.disabled = false;
+    })
+    .catch(function(){
+      formStatus.textContent = "L'envoi a échoué. Écrivez directement à stephane.martin777@gmail.com.";
+      formStatus.style.color = '#a33';
+      sendBtn.textContent = 'Envoyer le message';
+      sendBtn.disabled = false;
+    });
+  });
+
+  if(!reduced && !document.getElementById('intro')){
+    setTimeout(startLighting, 900);
+  }
+
+  /* ============ SCÈNE VIVANTE — WebGL ============ */
+  var stage = document.getElementById('stage');
+  var glCanvas = document.getElementById('gl');
+  var fallback = document.getElementById('fallbackScene');
+
+  if(!reduced && window.THREE && !window.matchMedia('(max-width:640px), (hover:none) and (pointer:coarse) and (max-width:900px)').matches){
+    try{ initGL(); }catch(e){ glCanvas.style.display='none'; }
+  }
+
+  function initGL(){
+    var renderer = new THREE.WebGLRenderer({
+      canvas:glCanvas, antialias:false,
+      preserveDrawingBuffer: location.search.indexOf('probe') > -1
+    });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    var scene3 = new THREE.Scene();
+    var camera = new THREE.OrthographicCamera(-1,1,1,-1,0,1);
+    var uniforms = {
+      uTex:{value:null},
+      uMask:{value:null},
+      uTime:{value:0},
+      uMouse:{value:new THREE.Vector2(0,0)}
+    };
+    var material = new THREE.ShaderMaterial({
+      uniforms:uniforms,
+      vertexShader:[
+        'varying vec2 vUv;',
+        'void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }'
+      ].join('\n'),
+      fragmentShader:[
+        'precision mediump float;',
+        'uniform sampler2D uTex;',
+        'uniform sampler2D uMask;',
+        'uniform float uTime;',
+        'uniform vec2 uMouse;',
+        'varying vec2 vUv;',
+        'float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }',
+        'float vnoise(vec2 p){',
+        '  vec2 i = floor(p); vec2 f = fract(p);',
+        '  vec2 u = f*f*(3.0-2.0*f);',
+        '  return mix(mix(hash(i), hash(i+vec2(1.0,0.0)), u.x),',
+        '             mix(hash(i+vec2(0.0,1.0)), hash(i+vec2(1.0,1.0)), u.x), u.y);',
+        '}',
+        'void main(){',
+        /* parallaxe uniforme, uniquement pilotee par la souris : rien ne se deforme */
+        '  vec2 uv = (vUv - 0.5) * 0.985 + 0.5 - uMouse * 0.006;',
+        '  float m = texture2D(uMask, uv).r;',
+        '  float top = 1.0 - uv.y;',
+        '  vec2 suv = uv;',
+        /* rien ne se deforme : les montants de fenetre restent immobiles */
+        '  /* aucune deformation : seule la lumiere des reflets scintille */',
+        '  vec3 col = texture2D(uTex, suv).rgb;',
+        /* scintillement des reflets, etire a l horizontale et derivant lentement */
+        '  float f1 = vnoise(vec2(uv.x*35.0 - uTime*0.12, top*300.0 + uTime*0.35));',
+        '  float f2 = vnoise(vec2(uv.x*60.0 + 7.3 + uTime*0.08, top*480.0 - uTime*0.5));',
+        '  float glint = f1*0.55 + f2*0.45 - 0.5;',
+        '  col += m * glint * 0.07 * vec3(1.06, 0.96, 0.82);',
+        '  gl_FragColor = vec4(col, 1.0);',
+        '}'
+      ].join('\n')
+    });
+    scene3.add(new THREE.Mesh(new THREE.PlaneGeometry(2,2), material));
+
+    var loader = new THREE.TextureLoader();
+    var loaded = 0;
+    function onePart(){
+      loaded++;
+      if(loaded === 2){
+        glCanvas.classList.add('ready');
+        setTimeout(function(){ fallback.style.visibility='hidden'; }, 900);
+        requestAnimationFrame(loop);
+      }
+    }
+    loader.load('../assets/scene-v4.jpg', function(tex){
+      tex.minFilter = THREE.LinearFilter;
+      tex.magFilter = THREE.LinearFilter;
+      uniforms.uTex.value = tex;
+      onePart();
+    });
+    loader.load('../assets/water-mask.png', function(tex){
+      tex.minFilter = THREE.LinearFilter;
+      tex.magFilter = THREE.LinearFilter;
+      uniforms.uMask.value = tex;
+      onePart();
+    });
+
+    var mouseTarget = {x:0, y:0};
+    var mouse = {x:0, y:0};
+    var lastMove = 0;
+    stage.addEventListener('pointermove', function(e){
+      var r = stage.getBoundingClientRect();
+      mouseTarget.x = ((e.clientX - r.left) / r.width) * 2 - 1;
+      mouseTarget.y = ((e.clientY - r.top) / r.height) * 2 - 1;
+      lastMove = performance.now();
+    });
+
+    function resize(){
+      var r = stage.getBoundingClientRect();
+      renderer.setSize(r.width, r.height, false);
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    function loop(t){
+      requestAnimationFrame(loop);
+      uniforms.uTime.value = t / 1000;
+      mouse.x += (mouseTarget.x - mouse.x) * 0.04;
+      mouse.y += (mouseTarget.y - mouse.y) * 0.04;
+      uniforms.uMouse.value.set(mouse.x, mouse.y);
+      renderer.render(scene3, camera);
+    }
+
+    if(location.search.indexOf('probe') > -1){
+      window.__renderAt = function(t){
+        uniforms.uTime.value = t;
+        renderer.render(scene3, camera);
+      };
+    }
+  }
+
+  /* ============ OISEAUX ============ */
+  if(!reduced && !window.matchMedia('(max-width:640px), (hover:none) and (pointer:coarse) and (max-width:900px)').matches){
+    var bCanvas = document.getElementById('birds');
+    var bctx = bCanvas.getContext('2d');
+    var birds = [];
+    var nextFlock = performance.now() + 2500;
+
+    function resizeBirds(){
+      var r = stage.getBoundingClientRect();
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      bCanvas.width = r.width * dpr;
+      bCanvas.height = r.height * dpr;
+      bctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    window.addEventListener('resize', resizeBirds);
+    resizeBirds();
+
+    function spawnFlock(){
+      var r = stage.getBoundingClientRect();
+      var n = 1 + Math.floor(Math.random() * 3);
+      var dir = Math.random() < 0.5 ? 1 : -1;
+      var baseY = (0.04 + Math.random() * 0.10) * r.height;
+      for(var i = 0; i < n; i++){
+        birds.push({
+          x: (dir === 1 ? 0.262 : 0.446) * r.width + (Math.random() - 0.5) * 12,
+          y: baseY + i * (6 + Math.random() * 8),
+          vx: dir * (0.018 + Math.random() * 0.008) * r.width / 60,
+          size: 3.2 + Math.random() * 2.4,
+          phase: Math.random() * Math.PI * 2
+        });
+      }
+    }
+
+    function drawBirds(t){
+      requestAnimationFrame(drawBirds);
+      var r = stage.getBoundingClientRect();
+      bctx.clearRect(0, 0, r.width, r.height);
+      if(t > nextFlock){
+        spawnFlock();
+        nextFlock = t + 9000 + Math.random() * 11000;
+      }
+      var x0 = 0.274 * r.width, x1 = 0.434 * r.width;
+      for(var i = birds.length - 1; i >= 0; i--){
+        var b = birds[i];
+        b.x += b.vx;
+        b.y += Math.sin(t / 900 + b.phase) * 0.15;
+        if(b.x < x0 - 30 || b.x > x1 + 30){ birds.splice(i, 1); continue; }
+        var edge = Math.min((b.x - x0) / 24, (x1 - b.x) / 24, 1);
+        if(edge <= 0) continue;
+        var flap = Math.sin(t / 90 + b.phase) * 0.9;
+        bctx.strokeStyle = 'rgba(30,38,48,' + (0.65 * edge).toFixed(2) + ')';
+        bctx.lineWidth = 1.1;
+        bctx.beginPath();
+        bctx.moveTo(b.x - b.size, b.y - flap * b.size * 0.55);
+        bctx.quadraticCurveTo(b.x - b.size * 0.3, b.y + b.size * 0.22, b.x, b.y);
+        bctx.quadraticCurveTo(b.x + b.size * 0.3, b.y + b.size * 0.22, b.x + b.size, b.y - flap * b.size * 0.55);
+        bctx.stroke();
+      }
+    }
+    requestAnimationFrame(drawBirds);
+  }
+
+  /* ============ MOBILE : HUBLOT GYROSCOPIQUE ============ */
+  var MOBILE_MQ = '(max-width:640px), (hover:none) and (pointer:coarse) and (max-width:900px)';
+  var mqMobile = window.matchMedia(MOBILE_MQ);
+  if(mqMobile.matches){
+    initMobile();
+  } else if(mqMobile.addEventListener){
+    var startOnce = function(){
+      if(!mqMobile.matches) return;
+      mqMobile.removeEventListener('change', startOnce);
+      initMobile();
+    };
+    mqMobile.addEventListener('change', startOnce);
+  }
+
+  function initMobile(){
+    var world = document.getElementById('world');
+    var frame = document.querySelector('.m-frame');
+    var gate = document.getElementById('mGate');
+    var RATIO = 1672 / 941;
+    /* le mur des six ecrans occupe 40% de la largeur de l image : on montre 42% */
+    var WALL_SHARE = 0.42, WALL_CX = 0.780, WALL_CY = 0.369;
+    var IW = 0, IH = 0, FW = 0, FH = 0, travelX = 0, travelY = 0, wide = false;
+    var base = {x:0, y:0}, target = {x:0, y:0}, cur = {x:0, y:0};
+    var drag = null, moved = 0, gN = null, bN = null;
+
+    function clamp(x, y){
+      return {
+        x: IW <= FW ? (FW - IW) / 2 : Math.min(Math.max(x, FW - IW), 0),
+        y: IH <= FH ? (FH - IH) / 2 : Math.min(Math.max(y, FH - IH), 0)
+      };
+    }
+    function apply(){
+      world.style.transform = 'translate(' + cur.x.toFixed(1) + 'px,' + cur.y.toFixed(1) + 'px)';
+    }
+    function layout(){
+      if(!mqMobile.matches){
+        world.style.width = ''; world.style.height = ''; world.style.transform = '';
+        frame.style.height = '';
+        document.body.classList.remove('is-wide');
+        return;
+      }
+      var VW = window.innerWidth, VH = window.innerHeight;
+      wide = VW > VH * 1.15;
+      document.body.classList.toggle('is-wide', wide);
+
+      if(wide){
+        /* paysage : la scene entiere d un coup, plein cadre */
+        IW = Math.min(VW, VH * RATIO);
+        FW = VW; FH = VH;
+        frame.style.height = '';
+      } else {
+        /* portrait : dezoome pour que les six ecrans tiennent dans le cadre */
+        IW = VW / WALL_SHARE;
+        FW = VW; FH = Math.min(IW / RATIO, VH * 0.62);
+        frame.style.height = Math.round(FH) + 'px';
+      }
+      IH = IW / RATIO;
+      world.style.width = IW + 'px';
+      world.style.height = IH + 'px';
+      travelX = Math.max(0, IW - FW);
+      travelY = Math.max(0, IH - FH);
+
+      base = clamp(FW / 2 - (wide ? 0.5 : WALL_CX) * IW, FH / 2 - (wide ? 0.5 : WALL_CY) * IH);
+      target = {x:base.x, y:base.y};
+      cur = {x:base.x, y:base.y};
+      gN = null; bN = null;
+      apply();
+    }
+    layout();
+    window.addEventListener('resize', layout);
+    window.addEventListener('orientationchange', function(){ setTimeout(layout, 250); });
+    if(mqMobile.addEventListener) mqMobile.addEventListener('change', layout);
+
+    (function loop(){
+      cur.x += (target.x - cur.x) * 0.075;
+      cur.y += (target.y - cur.y) * 0.075;
+      apply();
+      requestAnimationFrame(loop);
+    })();
+
+    /* inclinaison : relative a la position de depart du telephone, avec zone morte,
+       recalibree apres chaque glissement pour que doigt et capteur ne se battent pas */
+    function axis(d, dead, span){
+      if(Math.abs(d) < dead) return 0;
+      d = d - (d > 0 ? dead : -dead);
+      return Math.max(-1, Math.min(1, d / span));
+    }
+    function onTilt(e){
+      if(drag || wide) return;
+      var g = e.gamma || 0, b = e.beta || 0;
+      if(gN === null){ gN = g; bN = b; }
+      target = clamp(
+        base.x - axis(g - gN, 2.5, 22) * travelX * 0.55,
+        base.y - axis(b - bN, 3, 26) * travelY * 0.55
+      );
+    }
+    function enableTilt(){
+      var D = window.DeviceOrientationEvent;
+      if(!D || reduced) return;
+      if(typeof D.requestPermission === 'function'){
+        D.requestPermission().then(function(r){
+          if(r === 'granted') window.addEventListener('deviceorientation', onTilt);
+        }).catch(function(){});
+      } else {
+        window.addEventListener('deviceorientation', onTilt);
+      }
+    }
+
+    frame.addEventListener('pointerdown', function(e){
+      drag = {x:e.clientX, y:e.clientY, tx:target.x, ty:target.y};
+      moved = 0;
+    });
+    frame.addEventListener('pointermove', function(e){
+      if(!drag) return;
+      var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+      moved = Math.max(moved, Math.abs(dx) + Math.abs(dy));
+      target = clamp(drag.tx + dx, drag.ty + dy);
+    });
+    function endDrag(){
+      if(!drag) return;
+      base = {x:target.x, y:target.y};
+      gN = null; bN = null;
+      drag = null;
+    }
+    frame.addEventListener('pointerup', endDrag);
+    frame.addEventListener('pointercancel', endDrag);
+    frame.addEventListener('click', function(e){
+      if(moved > 10){ e.stopPropagation(); e.preventDefault(); }
+    }, true);
+
+    function sweep(){
+      if(reduced || wide || travelX < 40) return;
+      target = clamp(FW / 2 - 0.93 * IW, base.y);
+      setTimeout(function(){ if(!drag) target = {x:base.x, y:base.y}; }, 1800);
+    }
+
+    document.getElementById('mGateBtn').addEventListener('click', function(){
+      enableTilt();
+      setTimeout(sweep, 700);
+      gate.classList.add('hide');
+      setTimeout(function(){ gate.style.display = 'none'; }, 700);
+    });
+    document.getElementById('btnLegalMobile').addEventListener('click', function(){
+      openModal(document.getElementById('modalLegal'), this);
+    });
+  }
+
+})();
+</script>
+
+<script>
+/* Intro : le showreel se joue à chaque arrivée (et à chaque rafraîchissement),
+   puis se fond dans le site, chargé dessous. ?nointro pour l'ignorer. */
+(function(){
+  var intro = document.getElementById('intro');
+  if(location.search.indexOf('nointro') > -1){ intro.parentNode.removeChild(intro); setTimeout(function(){ if(window.__startLighting) window.__startLighting(); }, 900); return; }
+  var v = document.getElementById('introVideo');
+  var HANDOFF = 46.87; /* fin de la recomposition du site par bandes, sur 49,6 s */
+  var done = false;
+  document.body.classList.add('intro-on');
+  function sortirPleinEcran(){
+    try{
+      if(document.fullscreenElement && document.exitFullscreen) document.exitFullscreen();
+      else if(document.webkitFullscreenElement && document.webkitExitFullscreen) document.webkitExitFullscreen();
+      if(v.webkitDisplayingFullscreen && v.webkitExitFullscreen) v.webkitExitFullscreen();
+    }catch(e){}
+  }
+  function reveal(){
+    if(done) return; done = true;
+    sortirPleinEcran();
+    intro.classList.add('out');
+    document.body.classList.remove('intro-on');
+    setTimeout(function(){ if(window.__startLighting) window.__startLighting(); }, 900);
+    setTimeout(function(){ if(v.muted || v.ended){ v.pause(); intro.style.display = 'none'; } }, 1500);
+  }
+  v.addEventListener('timeupdate', function(){ if(v.currentTime >= HANDOFF) reveal(); });
+  v.addEventListener('ended', function(){ reveal(); v.pause(); setTimeout(function(){ intro.style.display = 'none'; }, 1500); });
+  v.addEventListener('error', reveal);
+  var snd = document.getElementById('introSound');
+  var userMuted = false;
+  var tactile = window.matchMedia && window.matchMedia('(hover:none) and (pointer:coarse)').matches;
+  function label(){ snd.textContent = tactile ? (v.muted ? '♪ ACTIVER' : '♪ COUPER') : (v.muted ? '♪ ACTIVER LE SON' : '♪ COUPER LE SON'); }
+  if(tactile){
+    document.getElementById('introSkip').textContent = 'PASSER →';
+    setTimeout(function(){ var t = document.getElementById('introTurn'); if(t) t.classList.add('fini'); }, 5000);
+  }
+  /* La vidéo ne part jamais muette. Elle démarre avec le son ; si le navigateur refuse le son
+     avant toute interaction (Safari, lien ouvert depuis un mail ou un réseau social), elle attend
+     sur son image d'ouverture avec « LANCER LA VIDÉO » : un toucher n'importe où et elle part avec le son. */
+  var playBtn = document.getElementById('introPlay');
+  function lancer(e){
+    if(done) return;
+    if(e && e.target && e.target.closest && e.target.closest('#introSkip, #introSound')) return;
+    playBtn.style.display = 'none'; intro.removeEventListener('click', lancer);
+    v.muted = userMuted; v.volume = 0.8; v.play().catch(function(){}); label();
+  }
+  v.volume = 0.8; v.muted = false; label();
+  var p = v.play();
+  if(p && p.catch){
+    p.catch(function(){
+      if(done) return;
+      playBtn.style.display = 'block';
+      intro.addEventListener('click', lancer);
+    });
+  }
+  playBtn.addEventListener('click', function(e){ e.stopPropagation(); lancer(e); });
+  /* Plein écran sur téléphone et tablette. Android et iPad : toute l'intro (boutons compris).
+     iPhone : Safari n'autorise que le lecteur vidéo d'Apple ; à la fin, le site reprend la main. */
+  document.getElementById('introFull').addEventListener('click', function(e){
+    e.stopPropagation();
+    playBtn.style.display = 'none'; intro.removeEventListener('click', lancer);
+    if(v.paused){ v.muted = userMuted; v.volume = 0.8; v.play().catch(function(){}); label(); }
+    var req = intro.requestFullscreen || intro.webkitRequestFullscreen;
+    if(req){ try{ var r = req.call(intro); if(r && r.catch) r.catch(function(){ if(v.webkitEnterFullscreen) v.webkitEnterFullscreen(); }); return; }catch(err){} }
+    if(v.webkitEnterFullscreen) v.webkitEnterFullscreen();
+  });
+  snd.addEventListener('click', function(){
+    v.muted = !v.muted; userMuted = v.muted;
+    if(!v.muted){ v.volume = 0.8; if(v.paused) v.play(); }
+    label();
+  });
+  document.getElementById('introSkip').addEventListener('click', function(){ v.muted = true; reveal(); });
+})();
+</script>
+</body>
+</html>
