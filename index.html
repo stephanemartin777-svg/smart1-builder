@@ -9,7 +9,7 @@
 <meta property="og:title" content="Le temps est la ressource la plus importante.">
 <meta property="og:description" content="J'automatise vos tâches et j'allège vos process. Parlons-en.">
 <meta property="og:url" content="https://stephanemartin777-svg.github.io/smart1-builder/">
-<meta property="og:image" content="https://stephanemartin777-svg.github.io/smart1-builder/assets/showreel-poster.jpg">
+<meta property="og:image" content="https://stephanemartin777-svg.github.io/smart1-builder/assets/showreel-poster-maquette.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://stephanemartin777-svg.github.io/smart1-builder/">
 <meta name="robots" content="index, follow">
@@ -20,8 +20,8 @@
 <meta name="twitter:title" content="Le temps est la ressource la plus importante.">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
-{"@type":"Person","@id":"https://stephanemartin777-svg.github.io/smart1-builder/#stephane","name":"Stéphane Martin","jobTitle":"Product Builder","url":"https://stephanemartin777-svg.github.io/smart1-builder/","image":"https://stephanemartin777-svg.github.io/smart1-builder/assets/showreel-poster.jpg","address":{"@type":"PostalAddress","addressLocality":"Lyon","addressRegion":"Auvergne-Rhône-Alpes","addressCountry":"FR"},"hasCredential":{"@type":"EducationalOccupationalCredential","name":"Titre RNCP 39108 Product Builder no-code, niveau 6","credentialCategory":"Titre professionnel RNCP"},"knowsAbout":["Product Builder","No-code","Automatisation","Intelligence artificielle","Logiciels SaaS","Sites web"]},
-{"@type":"ProfessionalService","@id":"https://stephanemartin777-svg.github.io/smart1-builder/#studio","name":"S.MART1 Builder","url":"https://stephanemartin777-svg.github.io/smart1-builder/","image":"https://stephanemartin777-svg.github.io/smart1-builder/assets/showreel-poster.jpg","description":"Product Builder à Lyon : sites, webapps, logiciels SaaS, automatisations et assistants IA, du problème de terrain à l'outil qui tourne.","founder":{"@id":"https://stephanemartin777-svg.github.io/smart1-builder/#stephane"},"areaServed":[{"@type":"City","name":"Lyon"},{"@type":"Country","name":"France"}],"address":{"@type":"PostalAddress","addressLocality":"Lyon","addressCountry":"FR"}}
+{"@type":"Person","@id":"https://stephanemartin777-svg.github.io/smart1-builder/#stephane","name":"Stéphane Martin","jobTitle":"Product Builder","url":"https://stephanemartin777-svg.github.io/smart1-builder/","image":"https://stephanemartin777-svg.github.io/smart1-builder/assets/showreel-poster-maquette.jpg","address":{"@type":"PostalAddress","addressLocality":"Lyon","addressRegion":"Auvergne-Rhône-Alpes","addressCountry":"FR"},"hasCredential":{"@type":"EducationalOccupationalCredential","name":"Titre RNCP 39108 Product Builder no-code, niveau 6","credentialCategory":"Titre professionnel RNCP"},"knowsAbout":["Product Builder","No-code","Automatisation","Intelligence artificielle","Logiciels SaaS","Sites web"]},
+{"@type":"ProfessionalService","@id":"https://stephanemartin777-svg.github.io/smart1-builder/#studio","name":"S.MART1 Builder","url":"https://stephanemartin777-svg.github.io/smart1-builder/","image":"https://stephanemartin777-svg.github.io/smart1-builder/assets/showreel-poster-maquette.jpg","description":"Product Builder à Lyon : sites, webapps, logiciels SaaS, automatisations et assistants IA, du problème de terrain à l'outil qui tourne.","founder":{"@id":"https://stephanemartin777-svg.github.io/smart1-builder/#stephane"},"areaServed":[{"@type":"City","name":"Lyon"},{"@type":"Country","name":"France"}],"address":{"@type":"PostalAddress","addressLocality":"Lyon","addressCountry":"FR"}}
 ]}
 </script>
 <style>
@@ -139,25 +139,29 @@ html,body{margin:0;background:var(--ink);color:var(--cream);font-family:var(--sa
   60%{transform:translateX(-3px)}
   80%{transform:translateX(2px)}
 }
-/* Les écrans s'allument un par un pour signaler qu'on peut cliquer */
-.hotspot.lit::after{animation:light 1.9s cubic-bezier(.4,0,.2,1) both}
+/* Les écrans scintillent un par un, une seule fois, pour signaler qu'on peut cliquer */
+.hotspot.lit::after{animation:light 1.6s cubic-bezier(.3,0,.2,1) both}
+.hotspot.lit::before{content:"";position:absolute;inset:0;border-radius:12px;pointer-events:none;
+  background:linear-gradient(112deg,transparent 36%,rgba(255,255,255,.95) 50%,transparent 64%) no-repeat;
+  background-size:300% 100%;animation:reflet 1.1s cubic-bezier(.4,0,.3,1) .1s both}
 @keyframes light{
-  0%{background:transparent;box-shadow:0 0 0 0 rgba(240,190,110,0),0 0 0 0 rgba(224,162,74,0)}
-  22%{background:rgba(224,162,74,.07);box-shadow:0 0 0 2px rgba(240,190,110,.95),0 0 30px 6px rgba(224,162,74,.45)}
-  62%{background:rgba(224,162,74,.05);box-shadow:0 0 0 2px rgba(240,190,110,.8),0 0 22px 4px rgba(224,162,74,.32)}
-  100%{background:transparent;box-shadow:0 0 0 0 rgba(240,190,110,0),0 0 0 0 rgba(224,162,74,0)}
+  0%{transform:scale(1);box-shadow:0 0 0 0 rgba(224,72,42,0),0 0 0 0 rgba(255,255,255,0),0 0 0 0 rgba(255,190,90,0)}
+  22%{transform:scale(1.045);box-shadow:0 0 0 4px #e0482a,0 0 0 9px rgba(255,255,255,.95),0 0 44px 20px rgba(255,170,60,.85)}
+  62%{transform:scale(1.02);box-shadow:0 0 0 4px #e0482a,0 0 0 8px rgba(255,255,255,.85),0 0 32px 14px rgba(255,170,60,.6)}
+  100%{transform:scale(1);box-shadow:0 0 0 0 rgba(224,72,42,0),0 0 0 0 rgba(255,255,255,0),0 0 0 0 rgba(255,190,90,0)}
 }
+@keyframes reflet{ 0%{background-position:100% 0} 100%{background-position:0 0} }
 @media (prefers-reduced-motion: reduce){
-  .hotspot.pulse::after,.hotspot.deny::after,.hotspot.lit::after{animation:none}
+  .hotspot.pulse::after,.hotspot.deny::after,.hotspot.lit::after,.hotspot.lit::before{animation:none}
 }
 
-.spot-logo{ left:58.1%; top:22.5%; width:10.8%; height:16.3%; }
-.spot-about{ left:69.2%; top:20.4%; width:11.7%; height:17.9%; }
-.spot-portfolio{ left:81.5%; top:17%; width:16.3%; height:20.7%; }
-.spot-services{ left:58.1%; top:39.3%; width:10.8%; height:15.1%; }
-.spot-ideas{ left:69.2%; top:38.8%; width:11.8%; height:16.5%; }
-.spot-contact{ left:81.5%; top:38.5%; width:16.4%; height:18.4%; }
-.spot-walkman{ left:92.3%; top:54%; width:5%; height:11.6%; }
+.spot-logo{ left:58.2%; top:23.8%; width:10.9%; height:15.1%; }
+.spot-about{ left:69.3%; top:21.9%; width:12.8%; height:16.9%; }
+.spot-portfolio{ left:82.4%; top:19.8%; width:14.4%; height:18.6%; }
+.spot-services{ left:58.2%; top:39.8%; width:10.8%; height:15.4%; }
+.spot-ideas{ left:69.3%; top:39.5%; width:12.9%; height:17%; }
+.spot-contact{ left:82.4%; top:39.3%; width:15.8%; height:18.5%; }
+.spot-walkman{ left:92.7%; top:55%; width:5.4%; height:12.8%; }
 
 .deny-flag{
   position:absolute;left:69.2%;top:46%;width:11.8%;
@@ -320,9 +324,9 @@ footer a{color:inherit}
 }
 
 /* ============ INTRO VIDÉO (showreel, puis fondu vers le site) ============ */
-#intro{position:fixed;inset:0;z-index:100;background:#0E0E0D;transition:opacity 1.4s ease}
+#intro{position:fixed;inset:0;z-index:100;background:#E3E5D3;transition:opacity 1.4s ease}
 #intro.out{opacity:0;pointer-events:none}
-#intro video{width:100%;height:100%;object-fit:contain;display:block;background:#0E0E0D}
+#intro video{width:100%;height:100%;object-fit:contain;display:block;background:#E3E5D3}
 #introBar{position:absolute;left:0;right:0;bottom:calc(18px + env(safe-area-inset-bottom));z-index:2;display:flex;justify-content:center;gap:10px;flex-wrap:wrap;padding:0 12px}
 #introTurn{position:absolute;left:0;right:0;top:calc(22px + env(safe-area-inset-top));text-align:center;font-family:var(--mono);font-size:10px;letter-spacing:.08em;padding:0 10px;color:rgba(236,232,225,.7);display:none}
 @media (orientation:portrait) and (max-width:900px){ #introTurn{display:block} }
@@ -343,12 +347,58 @@ footer a{color:inherit}
 @media (hover:none) and (pointer:coarse){ #introFull{display:inline-block} }
 #introPlay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:none;font-size:14px;padding:16px 26px}
 body.intro-on{overflow:hidden}
+
+/* Bas de page clair, assorti au bureau maquette (ordinateur seulement) */
+@media (min-width:641px) and (hover:hover){
+  html,body{background:#f1e9da}
+  .hint,footer,footer .site-h1{color:#3d4132}
+  .hint .blink{color:#c4472b}
+}
+
+/* Police ronde « maquette » sous le bureau (Fredoka, OFL, hébergée ici) */
+@font-face{font-family:Fredoka;src:url(assets/fonts/fredoka.woff2) format("woff2");font-weight:300 700;font-display:swap}
+.m-bottom .cta,.m-bottom .sub,.m-bottom .legal{font-family:Fredoka,ui-rounded,sans-serif;font-weight:500;letter-spacing:.07em}
+@media (min-width:641px) and (hover:hover){
+  .hint{display:table;margin:16px auto 0;padding:11px 28px 12px;border-radius:999px;background:#fbf8ee;
+    box-shadow:inset 0 2px 0 #fff,0 5px 0 #d6cdb6,0 12px 20px rgba(70,62,40,.18);
+    font-family:Fredoka,ui-rounded,sans-serif;font-weight:600;font-size:.98rem;letter-spacing:.01em;color:#4f5c42}
+  .hint .blink{display:inline-block;width:11px;height:11px;margin-right:10px;border-radius:50%;background:#e0482a;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18)}
+  footer,footer .site-h1{font-family:Fredoka,ui-rounded,sans-serif;letter-spacing:.01em;color:#4f5c42}
+  footer{font-size:.9rem}
+  footer .site-h1{font-weight:600;font-size:.95rem;text-transform:none}
+  footer .credit{font-size:.76rem;opacity:.75}
+}
+
+/* Téléphone et tablette : même habillage maquette que l'ordinateur */
+@media (max-width:640px), (hover:none) and (pointer:coarse) and (max-width:900px){
+  html,body,.stage,.m-gate{background:#f1e9da}
+  .m-frame{background:#f1e9da;border-color:#d6cdb6;box-shadow:0 10px 26px rgba(70,62,40,.18)}
+  .m-vignette,body.is-wide .m-vignette{box-shadow:none}
+  .m-top,.m-bottom,.m-gate,.m-gate button,.m-top div,.m-bottom .legal{font-family:Fredoka,ui-rounded,sans-serif}
+  .m-top .led{background:#e0482a}
+  .m-top .link{font-size:.72rem;color:#c4472b;font-weight:600}
+  .m-top .name{font-size:1.15rem;font-weight:700;color:#37352e;letter-spacing:.04em}
+  .m-top .role{font-size:.72rem;color:#5d6b4f;font-weight:500}
+  .m-bottom .cta{display:inline-block;font-size:.78rem;font-weight:600;color:#4f5c42;background:#fbf8ee;border-radius:999px;padding:11px 20px;box-shadow:inset 0 2px 0 #fff,0 4px 0 #d6cdb6,0 10px 18px rgba(70,62,40,.16)}
+  .m-bottom .sub{margin-top:16px;font-size:.66rem;color:#6a6d5c}
+  .m-bottom .rule{background:#d6cdb6}
+  .m-bottom .legal{font-size:.62rem;color:#6a6d5c}
+  .m-gate .logo{font-size:1.5rem;font-weight:700;letter-spacing:.08em;color:#37352e}
+  .m-gate .sub{font-size:.74rem;color:#5d6b4f;font-weight:500}
+  .m-gate button{background:#e0482a;border:none;border-radius:999px;color:#fff;font-weight:600;font-size:.86rem;letter-spacing:.06em;box-shadow:0 5px 0 #a5311b,0 12px 20px rgba(110,40,20,.25)}
+  body.is-wide .m-top{background:linear-gradient(to bottom,rgba(241,233,218,.95),transparent)}
+  body.is-wide .m-bottom{background:linear-gradient(to top,rgba(241,233,218,.95),transparent)}
+  body.is-wide .m-top .link,body.is-wide .m-top .name,body.is-wide .m-top .role,body.is-wide .m-bottom .sub{font-size:.58rem}
+  body.is-wide .m-bottom .cta{font-size:.6rem;padding:6px 12px}
+  body.is-wide .m-bottom .sub{display:none}
+  body.is-wide .m-top div{text-shadow:0 0 6px #f1e9da,0 0 3px #f1e9da}
+}
 </style>
 </head>
 <body>
 
 <div id="intro" aria-label="Showreel de présentation">
-  <video id="introVideo" src="assets/showreel.mp4" poster="assets/showreel-poster.jpg" playsinline preload="auto"></video>
+  <video id="introVideo" src="assets/showreel.mp4?v=maquette3" poster="assets/showreel-poster-maquette.jpg" playsinline preload="auto"></video>
   <button class="ib" id="introPlay">▶ LANCER LA VIDÉO</button>
   <div id="introTurn">↻ TOURNEZ LE TÉLÉPHONE POUR LA VIDÉO EN GRAND</div>
   <div id="introBar">
@@ -404,7 +454,7 @@ body.intro-on{overflow:hidden}
   <button id="mGateBtn">ENTREZ, JE VOUS EN PRIE →</button>
 </div>
 
-<p class="hint"><span class="blink">▮</span> CLIQUEZ SUR LES ÉCRANS ET LE CASQUE POUR EXPLORER</p>
+<p class="hint"><span class="blink"></span>Cliquez sur les écrans et le casque pour explorer</p>
 
 <footer>
   <h1 class="site-h1">Stéphane Martin · Product Builder à Lyon</h1>
@@ -801,9 +851,9 @@ body.intro-on{overflow:hidden}
     startAmbient();
   });
 
-  /* Allume le contour des écrans un par un ; recommence toutes les 12 s tant que le visiteur n'a cliqué sur aucun */
+  /* Fait scintiller les écrans puis le casque, une seule fois à l'arrivée */
   var LIT_ORDER = ['btnLogo','btnAbout','btnPortfolio','btnServices','btnIdeas','btnContact','btnWalkman'];
-  var litTimer = null, litStopped = false;
+  var litStopped = false;
   function lightScreens(){
     if(litStopped || reduced) return;
     LIT_ORDER.forEach(function(id, i){
@@ -812,17 +862,18 @@ body.intro-on{overflow:hidden}
         if(litStopped) return;
         b.classList.remove('lit'); void b.offsetWidth; b.classList.add('lit');
         setTimeout(function(){ b.classList.remove('lit'); }, 2000);
-      }, i * 380);
+      }, i * 420);
     });
   }
+  var litDone = false;
   function startLighting(){
-    if(litTimer || litStopped || reduced) return;
+    if(litDone || litStopped || reduced) return;
+    litDone = true;
     lightScreens();
-    litTimer = setInterval(lightScreens, 12000);
   }
   document.querySelectorAll('.hotspot').forEach(function(b){
     b.addEventListener('click', function(){
-      litStopped = true; if(litTimer){ clearInterval(litTimer); litTimer = null; }
+      litStopped = true;
       document.querySelectorAll('.hotspot.lit').forEach(function(x){ x.classList.remove('lit'); });
     });
   });
