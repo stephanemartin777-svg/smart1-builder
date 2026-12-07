@@ -164,6 +164,19 @@ footer a{text-decoration:none;border-bottom:1px solid currentColor}
   .cta{grid-template-columns:1fr}.cta .txt{padding:44px 30px}.cta .img{min-height:260px}
   .src{grid-template-columns:1fr;gap:6px}
 }
+/* Smartphone seulement (portrait et paysage) : image d'ouverture à ses vraies proportions */
+@media (max-width:600px), (max-height:500px) and (pointer:coarse){
+  .hero{padding-top:112px;padding-bottom:36px}
+  .hero .kick{font-size:10px;letter-spacing:.2em}
+  .scene{width:130vw;margin-top:-30px}
+  .scene img{height:auto;
+    -webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 24%,#000 94%,transparent 100%),linear-gradient(to right,transparent 0%,#000 9%,#000 91%,transparent 100%);
+    mask-image:linear-gradient(to bottom,transparent 0%,#000 24%,#000 94%,transparent 100%),linear-gradient(to right,transparent 0%,#000 9%,#000 91%,transparent 100%)}
+  .hero-fade{height:56px}
+  .scroll-cue{bottom:12px}
+}
+@media (max-height:500px) and (pointer:coarse){.scene{width:96vw;margin-top:-70px}}
+@media (max-width:360px){nav .logo{font-size:13px;white-space:nowrap}nav .btn{white-space:nowrap;padding-left:12px;padding-right:12px;font-size:12px}}
 @media (prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none}.f2 .dot{animation:none}}
 </style>
 </head>
