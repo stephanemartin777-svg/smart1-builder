@@ -432,6 +432,16 @@ body.intro-on{overflow:hidden}
   body.is-tall .m-top{top:0;padding-bottom:40px;background:linear-gradient(to bottom,rgba(241,233,218,.95) 55%,transparent)}
   body.is-tall .m-bottom{bottom:0;padding-top:46px;background:linear-gradient(to top,rgba(241,233,218,.97) 60%,transparent)}
 }
+/* Entrée : fondu doux de l'écran d'accueil, le bureau se dévoile et s'avance */
+@media (max-width:640px), (hover:none) and (pointer:coarse) and (max-width:900px), (hover:none) and (pointer:coarse) and (max-height:500px){
+  .m-gate{background:rgba(241,233,218,.9) !important;transition:opacity .9s ease, backdrop-filter .9s ease;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+  .m-gate .logo{color:#37352e !important}
+  .m-gate .sub{color:#5d6b4f !important}
+  .m-frame{transition:transform 1.3s cubic-bezier(.2,.7,.2,1), filter 1.3s ease}
+  body.gate-on .m-frame{transform:scale(1.07);filter:blur(3px)}
+  .m-gate button{transition:transform .25s ease}
+  .m-gate button:active{transform:scale(.96)}
+}
 </style>
 </head>
 <body>
@@ -1389,7 +1399,16 @@ body.intro-on{overflow:hidden}
       setTimeout(function(){ if(!drag) target = {x:base.x, y:base.y}; }, 1800);
     }
 
-    gate.style.display = 'none';
+    /* écran d'entrée : le bureau attend derrière, légèrement flou ; au toucher il s'avance en douceur */
+    document.body.classList.add('gate-on');
+    document.getElementById('mGateBtn').addEventListener('click', function(){
+      premierToucher();
+      document.body.classList.remove('gate-on');
+      gate.classList.add('hide');
+      setTimeout(function(){ gate.style.display = 'none'; }, 900);
+      setTimeout(sweep, 1100);
+      setTimeout(function(){ if(window.__startLighting) window.__startLighting(); }, 1000);
+    });
     var tiltOn = false;
     function premierToucher(){
       if(tiltOn) return;
@@ -1403,8 +1422,7 @@ body.intro-on{overflow:hidden}
     }
     document.addEventListener('click', premierToucher, true);
     document.addEventListener('touchend', premierToucher, true);
-    window.__sweepMobile = function(){ setTimeout(sweep, 400); };
-    if(!document.getElementById('intro')) window.__sweepMobile();
+    window.__sweepMobile = function(){};
     document.getElementById('btnLegalMobile').addEventListener('click', function(){
       openModal(document.getElementById('modalLegal'), this);
     });
@@ -1418,7 +1436,7 @@ body.intro-on{overflow:hidden}
    puis se fond dans le site, chargé dessous. ?nointro pour l'ignorer. */
 (function(){
   var intro = document.getElementById('intro');
-  if(location.search.indexOf('nointro') > -1){ intro.parentNode.removeChild(intro); setTimeout(function(){ if(window.__startLighting) window.__startLighting(); }, 900); return; }
+  if(location.search.indexOf('nointro') > -1){ intro.parentNode.removeChild(intro); setTimeout(function(){ if(window.__startLighting && !document.body.classList.contains('gate-on')) window.__startLighting(); }, 900); return; }
   var v = document.getElementById('introVideo');
   var MOBILE = window.matchMedia('(max-width:640px), (hover:none) and (pointer:coarse) and (max-width:900px), (hover:none) and (pointer:coarse) and (max-height:500px)').matches;
   /* ordinateur : fin de la recomposition par bandes ; téléphone : juste avant (ces bandes montrent le bureau d'ordinateur) */
@@ -1435,7 +1453,7 @@ body.intro-on{overflow:hidden}
     sortirPleinEcran();
     intro.classList.add('out');
     document.body.classList.remove('intro-on');
-    setTimeout(function(){ if(window.__startLighting) window.__startLighting(); }, 900);
+    setTimeout(function(){ if(window.__startLighting && !document.body.classList.contains('gate-on')) window.__startLighting(); }, 900);
     if(window.__sweepMobile) window.__sweepMobile();
     setTimeout(function(){ if(v.paused && !v.ended && !userMuted) v.play().catch(function(){}); }, 300);
     setTimeout(function(){ if(v.muted || v.ended){ v.pause(); intro.style.display = 'none'; } }, 1500);
