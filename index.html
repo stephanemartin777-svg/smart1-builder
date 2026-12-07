@@ -421,6 +421,10 @@ body.intro-on{overflow:hidden}
   .m-gate .logo{color:#fbf8ee}
   .m-gate .sub{color:#cfc9b8}
 }
+#introGrand{display:none}
+@media (orientation:landscape) and (pointer:coarse) and (max-height:500px){
+  #intro #introGrand{display:block;position:absolute;left:calc(14px + env(safe-area-inset-left));top:50%;transform:translateY(-50%);z-index:3;background:#e0482a;border-color:#e0482a;color:#fff;font-size:11px;padding:11px 14px;border-radius:999px}
+}
 </style>
 </head>
 <body>
@@ -1460,6 +1464,18 @@ body.intro-on{overflow:hidden}
     label();
   });
   document.getElementById('introSkip').addEventListener('click', function(){ v.muted = true; reveal(); });
+  /* Comme une vidéo YouTube : téléphone à l'horizontale, un toucher (ou « Agrandir ») passe en plein écran */
+  if(tactile){
+    var grand = document.createElement('button');
+    grand.type = 'button'; grand.className = 'ib'; grand.id = 'introGrand'; grand.textContent = '⛶ AGRANDIR';
+    intro.appendChild(grand);
+    intro.addEventListener('click', function(e){
+      if(done || e.target.closest('#introSkip, #introSound, #introFull')) return;
+      if(!window.matchMedia('(orientation:landscape) and (max-height:500px)').matches) return;
+      document.getElementById('introFull').click();
+    });
+    v.addEventListener('webkitendfullscreen', function(){ if(!done) v.play().catch(function(){}); });
+  }
 })();
 </script>
 <script>
