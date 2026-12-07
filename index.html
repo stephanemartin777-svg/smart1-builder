@@ -1381,12 +1381,13 @@ body.intro-on{overflow:hidden}
       setTimeout(function(){ if(!drag) target = {x:base.x, y:base.y}; }, 1800);
     }
 
-    document.getElementById('mGateBtn').addEventListener('click', function(){
-      enableTilt();
-      setTimeout(sweep, 700);
-      gate.classList.add('hide');
-      setTimeout(function(){ gate.style.display = 'none'; }, 700);
-    });
+    gate.style.display = 'none';
+    var tiltOn = false;
+    function premierToucher(){ if(tiltOn) return; tiltOn = true; enableTilt(); }
+    frame.addEventListener('pointerdown', premierToucher);
+    document.addEventListener('click', premierToucher);
+    window.__sweepMobile = function(){ setTimeout(sweep, 400); };
+    if(!document.getElementById('intro')) window.__sweepMobile();
     document.getElementById('btnLegalMobile').addEventListener('click', function(){
       openModal(document.getElementById('modalLegal'), this);
     });
@@ -1402,7 +1403,9 @@ body.intro-on{overflow:hidden}
   var intro = document.getElementById('intro');
   if(location.search.indexOf('nointro') > -1){ intro.parentNode.removeChild(intro); setTimeout(function(){ if(window.__startLighting) window.__startLighting(); }, 900); return; }
   var v = document.getElementById('introVideo');
-  var HANDOFF = 46.87; /* fin de la recomposition du site par bandes, sur 49,6 s */
+  var MOBILE = window.matchMedia('(max-width:640px), (hover:none) and (pointer:coarse) and (max-width:900px), (hover:none) and (pointer:coarse) and (max-height:500px)').matches;
+  /* ordinateur : fin de la recomposition par bandes ; téléphone : juste avant (ces bandes montrent le bureau d'ordinateur) */
+  var HANDOFF = MOBILE ? 44.85 : 46.87;
   var done = false;
   document.body.classList.add('intro-on');
   function sortirPleinEcran(){
@@ -1416,6 +1419,7 @@ body.intro-on{overflow:hidden}
     intro.classList.add('out');
     document.body.classList.remove('intro-on');
     setTimeout(function(){ if(window.__startLighting) window.__startLighting(); }, 900);
+    if(window.__sweepMobile) window.__sweepMobile();
     setTimeout(function(){ if(v.muted || v.ended){ v.pause(); intro.style.display = 'none'; } }, 1500);
   }
   v.addEventListener('timeupdate', function(){ if(v.currentTime >= HANDOFF) reveal(); });
