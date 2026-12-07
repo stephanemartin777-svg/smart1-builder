@@ -59,7 +59,7 @@ html,body{margin:0;background:var(--ink);color:var(--cream);font-family:var(--sa
 /* ============ MOBILE : HUBLOT GYROSCOPIQUE ============ */
 #world{position:absolute;inset:0}
 .m-frame{position:absolute;inset:0}
-@media (max-width:640px), (hover:none) and (pointer:coarse) and (max-width:900px){
+@media (max-width:640px), (hover:none) and (pointer:coarse) and (max-width:900px), (hover:none) and (pointer:coarse) and (max-height:500px){
   html,body{overflow:hidden;height:100%}
   .stage{
     max-width:none;width:100vw;height:100dvh;aspect-ratio:auto;margin:0;
@@ -110,7 +110,7 @@ html,body{margin:0;background:var(--ink);color:var(--cream);font-family:var(--sa
   .m-gate .sub{font-size:.62rem;letter-spacing:.16em;color:var(--text-dim);text-align:center;line-height:2.1;padding:0 34px}
   .m-gate button{background:rgba(224,162,74,.1);border:1px solid rgba(224,162,74,.5);color:var(--amber);font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;padding:16px 26px;border-radius:6px;min-height:52px}
 }
-@media (hover:hover) and (min-width:641px){ .m-vignette,.m-top,.m-bottom,.m-gate{display:none} }
+@media (hover:hover) and (min-width:641px), (hover:none) and (min-width:901px) and (min-height:501px){ .m-vignette,.m-top,.m-bottom,.m-gate{display:none} }
 
 /* ============ HOTSPOTS ============ */
 .hotspot{
@@ -312,7 +312,7 @@ footer a{color:inherit}
 }
 
 /* ============ MOBILE : OVERRIDES DE FIN DE CASCADE ============ */
-@media (max-width:640px), (hover:none) and (pointer:coarse) and (max-width:900px){
+@media (max-width:640px), (hover:none) and (pointer:coarse) and (max-width:900px), (hover:none) and (pointer:coarse) and (max-height:500px){
   .hotspot::after{
     background:rgba(224,162,74,.05);
     border:1px solid rgba(224,162,74,.45);
@@ -349,7 +349,7 @@ footer a{color:inherit}
 body.intro-on{overflow:hidden}
 
 /* Bas de page clair, assorti au bureau maquette (ordinateur seulement) */
-@media (min-width:641px) and (hover:hover){
+@media (min-width:641px) and (hover:hover), (hover:none) and (min-width:901px) and (min-height:501px){
   html,body{background:#f1e9da}
   .hint,footer,footer .site-h1{color:#3d4132}
   .hint .blink{color:#c4472b}
@@ -358,7 +358,7 @@ body.intro-on{overflow:hidden}
 /* Police ronde « maquette » sous le bureau (Fredoka, OFL, hébergée ici) */
 @font-face{font-family:Fredoka;src:url(assets/fonts/fredoka.woff2) format("woff2");font-weight:300 700;font-display:swap}
 .m-bottom .cta,.m-bottom .sub,.m-bottom .legal{font-family:Fredoka,ui-rounded,sans-serif;font-weight:500;letter-spacing:.07em}
-@media (min-width:641px) and (hover:hover){
+@media (min-width:641px) and (hover:hover), (hover:none) and (min-width:901px) and (min-height:501px){
   .hint{display:table;margin:16px auto 0;padding:11px 28px 12px;border-radius:999px;background:#fbf8ee;
     box-shadow:inset 0 2px 0 #fff,0 5px 0 #d6cdb6,0 12px 20px rgba(70,62,40,.18);
     font-family:Fredoka,ui-rounded,sans-serif;font-weight:600;font-size:.98rem;letter-spacing:.01em;color:#4f5c42}
@@ -370,7 +370,7 @@ body.intro-on{overflow:hidden}
 }
 
 /* Téléphone et tablette : même habillage maquette que l'ordinateur */
-@media (max-width:640px), (hover:none) and (pointer:coarse) and (max-width:900px){
+@media (max-width:640px), (hover:none) and (pointer:coarse) and (max-width:900px), (hover:none) and (pointer:coarse) and (max-height:500px){
   html,body,.stage,.m-gate{background:#f1e9da}
   .m-frame{background:#f1e9da;border-color:#d6cdb6;box-shadow:0 10px 26px rgba(70,62,40,.18)}
   .m-vignette,body.is-wide .m-vignette{box-shadow:none}
@@ -398,6 +398,10 @@ body.intro-on{overflow:hidden}
 @media (hover:none) and (pointer:coarse){
   #intro .ib{background:#37352e;border-color:#37352e;color:#fbf8ee}
   #introTurn{color:#4f5c42;font-size:11px}
+}
+/* Téléphone à l'horizontale : la vidéo remplit l'écran, recadrage limité à 9 % en haut et en bas */
+@media (orientation:landscape) and (pointer:coarse) and (max-height:500px){
+  #intro video{width:min(100%,210vh);width:min(100%,210dvh);height:100%;object-fit:cover;object-position:50% 62%;margin:0 auto}
 }
 </style>
 </head>
@@ -1042,7 +1046,7 @@ body.intro-on{overflow:hidden}
   var glCanvas = document.getElementById('gl');
   var fallback = document.getElementById('fallbackScene');
 
-  if(!reduced && window.THREE && !window.matchMedia('(max-width:640px), (hover:none) and (pointer:coarse) and (max-width:900px)').matches){
+  if(!reduced && window.THREE && !window.matchMedia('(max-width:640px), (hover:none) and (pointer:coarse) and (max-width:900px), (hover:none) and (pointer:coarse) and (max-height:500px)').matches){
     try{ initGL(); }catch(e){ glCanvas.style.display='none'; }
   }
 
@@ -1158,7 +1162,7 @@ body.intro-on{overflow:hidden}
   }
 
   /* ============ OISEAUX ============ */
-  if(!reduced && !window.matchMedia('(max-width:640px), (hover:none) and (pointer:coarse) and (max-width:900px)').matches){
+  if(!reduced && !window.matchMedia('(max-width:640px), (hover:none) and (pointer:coarse) and (max-width:900px), (hover:none) and (pointer:coarse) and (max-height:500px)').matches){
     var bCanvas = document.getElementById('birds');
     var bctx = bCanvas.getContext('2d');
     var birds = [];
@@ -1220,7 +1224,7 @@ body.intro-on{overflow:hidden}
   }
 
   /* ============ MOBILE : HUBLOT GYROSCOPIQUE ============ */
-  var MOBILE_MQ = '(max-width:640px), (hover:none) and (pointer:coarse) and (max-width:900px)';
+  var MOBILE_MQ = '(max-width:640px), (hover:none) and (pointer:coarse) and (max-width:900px), (hover:none) and (pointer:coarse) and (max-height:500px)';
   var mqMobile = window.matchMedia(MOBILE_MQ);
   if(mqMobile.matches){
     initMobile();
@@ -1265,8 +1269,8 @@ body.intro-on{overflow:hidden}
       document.body.classList.toggle('is-wide', wide);
 
       if(wide){
-        /* paysage : la scene entiere d un coup, plein cadre */
-        IW = Math.min(VW, VH * RATIO);
+        /* paysage : la scene remplit tout l ecran, on glisse pour voir les bords */
+        IW = Math.max(VW, VH * RATIO);
         FW = VW; FH = VH;
         frame.style.height = '';
       } else {
