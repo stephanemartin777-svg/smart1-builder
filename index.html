@@ -411,6 +411,16 @@ body.intro-on{overflow:hidden}
 }
 #fsBtn{display:none;position:fixed;top:calc(8px + env(safe-area-inset-top));right:calc(10px + env(safe-area-inset-right));z-index:30;border:none;border-radius:999px;padding:8px 13px;background:#37352e;color:#fbf8ee;font:600 .68rem Fredoka,ui-rounded,sans-serif;letter-spacing:.06em}
 @media (orientation:landscape) and (pointer:coarse){ html.fs-possible:not(.fs-actif) #fsBtn{display:block} }
+/* Téléphone à l'horizontale : fond noir comme avant, il se confond avec les marges du navigateur. Rien n'est coupé. */
+@media (orientation:landscape) and (pointer:coarse) and (max-height:500px){
+  html,body,.stage,.m-frame,.m-gate,#intro{background:#000}
+  .m-frame{box-shadow:none;border:none}
+  #intro video{width:100%;height:100%;margin:0;background:#000;object-fit:contain;object-position:50% 50%;-webkit-mask-image:none;mask-image:none}
+  body.is-wide .m-top{display:none}
+  body.is-wide .m-bottom{background:none}
+  .m-gate .logo{color:#fbf8ee}
+  .m-gate .sub{color:#cfc9b8}
+}
 </style>
 </head>
 <body>
@@ -1277,8 +1287,8 @@ body.intro-on{overflow:hidden}
       document.body.classList.toggle('is-wide', wide);
 
       if(wide){
-        /* paysage : la scene remplit tout l ecran, on glisse pour voir les bords */
-        IW = Math.max(VW, VH * RATIO);
+        /* paysage : la scene entiere, sur fond noir qui se fond avec les marges du navigateur */
+        IW = Math.min(VW, VH * RATIO);
         FW = VW; FH = VH;
         frame.style.height = '';
       } else {
