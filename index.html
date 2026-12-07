@@ -403,6 +403,12 @@ body.intro-on{overflow:hidden}
 @media (orientation:landscape) and (pointer:coarse) and (max-height:500px){
   #intro video{width:min(100%,210vh);width:min(100%,210dvh);height:100%;object-fit:cover;object-position:50% 62%;margin:0 auto}
 }
+/* Fenêtre très plate (téléphone tourné avec les barres du navigateur) : l'image seule, rien par-dessus le haut */
+@media (orientation:landscape) and (pointer:coarse) and (max-height:340px){
+  body.is-wide .m-top{display:none}
+  body.is-wide .m-bottom{background:none;padding-bottom:6px}
+  body.is-wide .m-bottom .legal{background:#fbf8ee;border-radius:999px;padding:6px 10px;color:#4f5c42}
+}
 </style>
 </head>
 <body>
@@ -1285,7 +1291,7 @@ body.intro-on{overflow:hidden}
       travelX = Math.max(0, IW - FW);
       travelY = Math.max(0, IH - FH);
 
-      base = clamp(FW / 2 - (wide ? 0.5 : WALL_CX) * IW, FH / 2 - (wide ? 0.5 : WALL_CY) * IH);
+      base = clamp(FW / 2 - (wide ? 0.5 : WALL_CX) * IW, FH / 2 - (wide ? 0.44 : WALL_CY) * IH);
       target = {x:base.x, y:base.y};
       cur = {x:base.x, y:base.y};
       gN = null; bN = null;
