@@ -59,7 +59,7 @@ html,body{margin:0;background:var(--ink);color:var(--cream);font-family:var(--sa
 /* ============ MOBILE : HUBLOT GYROSCOPIQUE ============ */
 #world{position:absolute;inset:0}
 .m-frame{position:absolute;inset:0}
-@media (max-width:640px), (hover:none) and (pointer:coarse) and (max-width:900px), (hover:none) and (pointer:coarse) and (max-height:500px){
+@media (max-width:640px), (hover:none) and (pointer:coarse) and (max-width:900px){
   html,body{overflow:hidden;height:100%}
   .stage{
     max-width:none;width:100vw;height:100dvh;aspect-ratio:auto;margin:0;
@@ -110,7 +110,7 @@ html,body{margin:0;background:var(--ink);color:var(--cream);font-family:var(--sa
   .m-gate .sub{font-size:.62rem;letter-spacing:.16em;color:var(--text-dim);text-align:center;line-height:2.1;padding:0 34px}
   .m-gate button{background:rgba(224,162,74,.1);border:1px solid rgba(224,162,74,.5);color:var(--amber);font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;padding:16px 26px;border-radius:6px;min-height:52px}
 }
-@media (hover:hover) and (min-width:641px), (hover:none) and (min-width:901px) and (min-height:501px){ .m-vignette,.m-top,.m-bottom,.m-gate{display:none} }
+@media (hover:hover) and (min-width:641px){ .m-vignette,.m-top,.m-bottom,.m-gate{display:none} }
 
 /* ============ HOTSPOTS ============ */
 .hotspot{
@@ -312,7 +312,7 @@ footer a{color:inherit}
 }
 
 /* ============ MOBILE : OVERRIDES DE FIN DE CASCADE ============ */
-@media (max-width:640px), (hover:none) and (pointer:coarse) and (max-width:900px), (hover:none) and (pointer:coarse) and (max-height:500px){
+@media (max-width:640px), (hover:none) and (pointer:coarse) and (max-width:900px){
   .hotspot::after{
     background:rgba(224,162,74,.05);
     border:1px solid rgba(224,162,74,.45);
@@ -349,7 +349,7 @@ footer a{color:inherit}
 body.intro-on{overflow:hidden}
 
 /* Bas de page clair, assorti au bureau maquette (ordinateur seulement) */
-@media (min-width:641px) and (hover:hover), (hover:none) and (min-width:901px) and (min-height:501px){
+@media (min-width:641px) and (hover:hover){
   html,body{background:#f1e9da}
   .hint,footer,footer .site-h1{color:#3d4132}
   .hint .blink{color:#c4472b}
@@ -357,8 +357,7 @@ body.intro-on{overflow:hidden}
 
 /* Police ronde « maquette » sous le bureau (Fredoka, OFL, hébergée ici) */
 @font-face{font-family:Fredoka;src:url(assets/fonts/fredoka.woff2) format("woff2");font-weight:300 700;font-display:swap}
-.m-bottom .cta,.m-bottom .sub,.m-bottom .legal{font-family:Fredoka,ui-rounded,sans-serif;font-weight:500;letter-spacing:.07em}
-@media (min-width:641px) and (hover:hover), (hover:none) and (min-width:901px) and (min-height:501px){
+@media (min-width:641px) and (hover:hover){
   .hint{display:table;margin:16px auto 0;padding:11px 28px 12px;border-radius:999px;background:#fbf8ee;
     box-shadow:inset 0 2px 0 #fff,0 5px 0 #d6cdb6,0 12px 20px rgba(70,62,40,.18);
     font-family:Fredoka,ui-rounded,sans-serif;font-weight:600;font-size:.98rem;letter-spacing:.01em;color:#4f5c42}
@@ -369,79 +368,19 @@ body.intro-on{overflow:hidden}
   footer .credit{font-size:.76rem;opacity:.75}
 }
 
-/* Téléphone et tablette : même habillage maquette que l'ordinateur */
-@media (max-width:640px), (hover:none) and (pointer:coarse) and (max-width:900px), (hover:none) and (pointer:coarse) and (max-height:500px){
-  html,body,.stage,.m-gate{background:#f1e9da}
-  .m-frame{background:#f1e9da;border-color:#d6cdb6;box-shadow:0 10px 26px rgba(70,62,40,.18)}
-  .m-vignette,body.is-wide .m-vignette{box-shadow:none}
-  .m-top,.m-bottom,.m-gate,.m-gate button,.m-top div,.m-bottom .legal{font-family:Fredoka,ui-rounded,sans-serif}
-  .m-top .led{background:#e0482a}
-  .m-top .link{font-size:.72rem;color:#c4472b;font-weight:600}
-  .m-top .name{font-size:1.15rem;font-weight:700;color:#37352e;letter-spacing:.04em}
-  .m-top .role{font-size:.72rem;color:#5d6b4f;font-weight:500}
-  .m-bottom .cta{display:inline-block;font-size:.78rem;font-weight:600;color:#4f5c42;background:#fbf8ee;border-radius:999px;padding:11px 20px;box-shadow:inset 0 2px 0 #fff,0 4px 0 #d6cdb6,0 10px 18px rgba(70,62,40,.16)}
-  .m-bottom .sub{margin-top:16px;font-size:.66rem;color:#6a6d5c}
-  .m-bottom .rule{background:#d6cdb6}
-  .m-bottom .legal{font-size:.62rem;color:#6a6d5c}
-  .m-gate .logo{font-size:1.5rem;font-weight:700;letter-spacing:.08em;color:#37352e}
-  .m-gate .sub{font-size:.74rem;color:#5d6b4f;font-weight:500}
-  .m-gate button{background:#e0482a;border:none;border-radius:999px;color:#fff;font-weight:600;font-size:.86rem;letter-spacing:.06em;box-shadow:0 5px 0 #a5311b,0 12px 20px rgba(110,40,20,.25)}
-  body.is-wide .m-top{background:linear-gradient(to bottom,rgba(241,233,218,.95),transparent)}
-  body.is-wide .m-bottom{background:linear-gradient(to top,rgba(241,233,218,.95),transparent)}
-  body.is-wide .m-top .link,body.is-wide .m-top .name,body.is-wide .m-top .role,body.is-wide .m-bottom .sub{font-size:.58rem}
-  body.is-wide .m-bottom .cta{font-size:.6rem;padding:6px 12px}
-  body.is-wide .m-bottom .sub{display:none}
-  body.is-wide .m-top div{text-shadow:0 0 6px #f1e9da,0 0 3px #f1e9da}
-}
 /* Intro sur fond crème : boutons et conseil lisibles au téléphone */
 #introTurn{color:#4f5c42}
 @media (hover:none) and (pointer:coarse){
   #intro .ib{background:#37352e;border-color:#37352e;color:#fbf8ee}
   #introTurn{color:#4f5c42;font-size:11px}
 }
-/* Téléphone à l'horizontale : la vidéo remplit l'écran, recadrage limité à 9 % en haut et en bas */
-@media (orientation:landscape) and (pointer:coarse) and (max-height:500px){
-  #intro video{width:min(100%,210vh);width:min(100%,210dvh);height:100%;object-fit:cover;object-position:50% 62%;margin:0 auto;-webkit-mask-image:linear-gradient(to right,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(to right,transparent,#000 4%,#000 96%,transparent)}
-}
-/* Fenêtre très plate (téléphone tourné avec les barres du navigateur) : l'image seule, rien par-dessus le haut */
-@media (orientation:landscape) and (pointer:coarse) and (max-height:340px){
-  body.is-wide .m-top{display:none}
-  body.is-wide .m-bottom{background:none;padding-bottom:6px}
-  body.is-wide .m-bottom .legal{background:#fbf8ee;border-radius:999px;padding:6px 10px;color:#4f5c42}
-}
 #fsBtn{display:none;position:fixed;top:calc(8px + env(safe-area-inset-top));right:calc(10px + env(safe-area-inset-right));z-index:30;border:none;border-radius:999px;padding:8px 13px;background:#37352e;color:#fbf8ee;font:600 .68rem Fredoka,ui-rounded,sans-serif;letter-spacing:.06em}
 @media (orientation:landscape) and (pointer:coarse){ html.fs-possible:not(.fs-actif) #fsBtn{display:block} }
-/* Téléphone à l'horizontale : fond noir comme avant, il se confond avec les marges du navigateur. Rien n'est coupé. */
-@media (orientation:landscape) and (pointer:coarse) and (max-height:500px){
-  html,body,.stage,.m-frame,.m-gate,#intro{background:#000}
-  .m-frame{box-shadow:none;border:none}
-  #intro video{width:100%;height:100%;margin:0;background:#000;object-fit:contain;object-position:50% 50%;-webkit-mask-image:none;mask-image:none}
-  body.is-wide .m-top{display:none}
-  body.is-wide .m-bottom{background:none}
-  .m-gate .logo{color:#fbf8ee}
-  .m-gate .sub{color:#cfc9b8}
-}
 #introGrand{display:none}
 @media (orientation:landscape) and (pointer:coarse) and (max-height:500px){
   #intro #introGrand{display:block;position:absolute;left:calc(14px + env(safe-area-inset-left));top:50%;transform:translateY(-50%);z-index:3;background:#e0482a;border-color:#e0482a;color:#fff;font-size:11px;padding:11px 14px;border-radius:999px}
 }
-/* Téléphone droit : le bureau remplit l'écran, les textes flottent par-dessus */
-@media (max-width:640px), (hover:none) and (pointer:coarse) and (max-width:900px), (hover:none) and (pointer:coarse) and (max-height:500px){
-  body.is-tall .m-frame{position:absolute;inset:0;border:none;box-shadow:none}
-  body.is-tall .m-top,body.is-tall .m-bottom{position:absolute;left:0;right:0}
-  body.is-tall .m-top{top:0;padding-bottom:40px;background:linear-gradient(to bottom,rgba(241,233,218,.95) 55%,transparent)}
-  body.is-tall .m-bottom{bottom:0;padding-top:46px;background:linear-gradient(to top,rgba(241,233,218,.97) 60%,transparent)}
-}
-/* Entrée : fondu doux de l'écran d'accueil, le bureau se dévoile et s'avance */
-@media (max-width:640px), (hover:none) and (pointer:coarse) and (max-width:900px), (hover:none) and (pointer:coarse) and (max-height:500px){
-  .m-gate{background:rgba(241,233,218,.9) !important;transition:opacity .9s ease, backdrop-filter .9s ease;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
-  .m-gate .logo{color:#37352e !important}
-  .m-gate .sub{color:#5d6b4f !important}
-  .m-frame{transition:transform 1.3s cubic-bezier(.2,.7,.2,1), filter 1.3s ease}
-  body.gate-on .m-frame{transform:scale(1.07);filter:blur(3px)}
-  .m-gate button{transition:transform .25s ease}
-  .m-gate button:active{transform:scale(.96)}
-}
+@media (min-width:901px){ .m-vignette,.m-top,.m-bottom,.m-gate{display:none} }
 </style>
 </head>
 <body>
@@ -1085,7 +1024,7 @@ body.intro-on{overflow:hidden}
   var glCanvas = document.getElementById('gl');
   var fallback = document.getElementById('fallbackScene');
 
-  if(!reduced && window.THREE && !window.matchMedia('(max-width:640px), (hover:none) and (pointer:coarse) and (max-width:900px), (hover:none) and (pointer:coarse) and (max-height:500px)').matches){
+  if(!reduced && window.THREE && !window.matchMedia('(max-width:640px), (hover:none) and (pointer:coarse) and (max-width:900px)').matches){
     try{ initGL(); }catch(e){ glCanvas.style.display='none'; }
   }
 
@@ -1201,7 +1140,7 @@ body.intro-on{overflow:hidden}
   }
 
   /* ============ OISEAUX ============ */
-  if(!reduced && !window.matchMedia('(max-width:640px), (hover:none) and (pointer:coarse) and (max-width:900px), (hover:none) and (pointer:coarse) and (max-height:500px)').matches){
+  if(!reduced && !window.matchMedia('(max-width:640px), (hover:none) and (pointer:coarse) and (max-width:900px)').matches){
     var bCanvas = document.getElementById('birds');
     var bctx = bCanvas.getContext('2d');
     var birds = [];
@@ -1263,7 +1202,7 @@ body.intro-on{overflow:hidden}
   }
 
   /* ============ MOBILE : HUBLOT GYROSCOPIQUE ============ */
-  var MOBILE_MQ = '(max-width:640px), (hover:none) and (pointer:coarse) and (max-width:900px), (hover:none) and (pointer:coarse) and (max-height:500px)';
+  var MOBILE_MQ = '(max-width:640px), (hover:none) and (pointer:coarse) and (max-width:900px)';
   var mqMobile = window.matchMedia(MOBILE_MQ);
   if(mqMobile.matches){
     initMobile();
@@ -1306,18 +1245,17 @@ body.intro-on{overflow:hidden}
       var VW = window.innerWidth, VH = window.innerHeight;
       wide = VW > VH * 1.15;
       document.body.classList.toggle('is-wide', wide);
-      document.body.classList.toggle('is-tall', !wide);
 
       if(wide){
-        /* paysage : la scene remplit toute la fenetre, on glisse pour voir les bords */
-        IW = Math.max(VW, VH * RATIO);
+        /* paysage : la scene entiere d un coup, plein cadre */
+        IW = Math.min(VW, VH * RATIO);
         FW = VW; FH = VH;
         frame.style.height = '';
       } else {
         /* portrait : dezoome pour que les six ecrans tiennent dans le cadre */
-        IW = Math.max(VW / WALL_SHARE, VH * RATIO);
-        FW = VW; FH = VH;
-        frame.style.height = '';
+        IW = VW / WALL_SHARE;
+        FW = VW; FH = Math.min(IW / RATIO, VH * 0.62);
+        frame.style.height = Math.round(FH) + 'px';
       }
       IH = IW / RATIO;
       world.style.width = IW + 'px';
@@ -1325,7 +1263,7 @@ body.intro-on{overflow:hidden}
       travelX = Math.max(0, IW - FW);
       travelY = Math.max(0, IH - FH);
 
-      base = clamp(FW / 2 - (wide ? 0.5 : WALL_CX) * IW, FH / 2 - (wide ? 0.44 : WALL_CY) * IH);
+      base = clamp(FW / 2 - (wide ? 0.5 : WALL_CX) * IW, FH / 2 - (wide ? 0.5 : WALL_CY) * IH);
       target = {x:base.x, y:base.y};
       cur = {x:base.x, y:base.y};
       gN = null; bN = null;
@@ -1399,30 +1337,12 @@ body.intro-on{overflow:hidden}
       setTimeout(function(){ if(!drag) target = {x:base.x, y:base.y}; }, 1800);
     }
 
-    /* écran d'entrée : le bureau attend derrière, légèrement flou ; au toucher il s'avance en douceur */
-    document.body.classList.add('gate-on');
     document.getElementById('mGateBtn').addEventListener('click', function(){
-      premierToucher();
-      document.body.classList.remove('gate-on');
+      enableTilt();
+      setTimeout(sweep, 700);
       gate.classList.add('hide');
-      setTimeout(function(){ gate.style.display = 'none'; }, 900);
-      setTimeout(sweep, 1100);
-      setTimeout(function(){ if(window.__startLighting) window.__startLighting(); }, 1000);
+      setTimeout(function(){ gate.style.display = 'none'; }, 700);
     });
-    var tiltOn = false;
-    function premierToucher(){
-      if(tiltOn) return;
-      var D = window.DeviceOrientationEvent;
-      if(!D || reduced){ tiltOn = true; return; }
-      if(typeof D.requestPermission !== 'function'){ tiltOn = true; window.addEventListener('deviceorientation', onTilt); return; }
-      D.requestPermission().then(function(r){
-        if(r === 'granted' && !tiltOn){ tiltOn = true; window.addEventListener('deviceorientation', onTilt); }
-        if(r === 'denied') tiltOn = true;
-      }).catch(function(){});
-    }
-    document.addEventListener('click', premierToucher, true);
-    document.addEventListener('touchend', premierToucher, true);
-    window.__sweepMobile = function(){};
     document.getElementById('btnLegalMobile').addEventListener('click', function(){
       openModal(document.getElementById('modalLegal'), this);
     });
@@ -1436,11 +1356,9 @@ body.intro-on{overflow:hidden}
    puis se fond dans le site, chargé dessous. ?nointro pour l'ignorer. */
 (function(){
   var intro = document.getElementById('intro');
-  if(location.search.indexOf('nointro') > -1){ intro.parentNode.removeChild(intro); setTimeout(function(){ if(window.__startLighting && !document.body.classList.contains('gate-on')) window.__startLighting(); }, 900); return; }
+  if(location.search.indexOf('nointro') > -1){ intro.parentNode.removeChild(intro); setTimeout(function(){ if(window.__startLighting) window.__startLighting(); }, 900); return; }
   var v = document.getElementById('introVideo');
-  var MOBILE = window.matchMedia('(max-width:640px), (hover:none) and (pointer:coarse) and (max-width:900px), (hover:none) and (pointer:coarse) and (max-height:500px)').matches;
-  /* ordinateur : fin de la recomposition par bandes ; téléphone : juste avant (ces bandes montrent le bureau d'ordinateur) */
-  var HANDOFF = MOBILE ? 44.85 : 46.87;
+  var HANDOFF = 46.87; /* fin de la recomposition du site par bandes, sur 49,6 s */
   var done = false;
   document.body.classList.add('intro-on');
   function sortirPleinEcran(){
@@ -1453,8 +1371,7 @@ body.intro-on{overflow:hidden}
     sortirPleinEcran();
     intro.classList.add('out');
     document.body.classList.remove('intro-on');
-    setTimeout(function(){ if(window.__startLighting && !document.body.classList.contains('gate-on')) window.__startLighting(); }, 900);
-    if(window.__sweepMobile) window.__sweepMobile();
+    setTimeout(function(){ if(window.__startLighting) window.__startLighting(); }, 900);
     setTimeout(function(){ if(v.paused && !v.ended && !userMuted) v.play().catch(function(){}); }, 300);
     setTimeout(function(){ if(v.muted || v.ended){ v.pause(); intro.style.display = 'none'; } }, 1500);
   }
