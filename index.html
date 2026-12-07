@@ -1291,8 +1291,8 @@ body.intro-on{overflow:hidden}
       document.body.classList.toggle('is-wide', wide);
 
       if(wide){
-        /* paysage : la scene entiere, sur fond noir qui se fond avec les marges du navigateur */
-        IW = Math.min(VW, VH * RATIO);
+        /* paysage : la scene remplit toute la fenetre, on glisse pour voir les bords */
+        IW = Math.max(VW, VH * RATIO);
         FW = VW; FH = VH;
         frame.style.height = '';
       } else {
