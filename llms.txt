@@ -1,0 +1,28 @@
+# S.MART1 Builder · Stéphane Martin
+
+> Stéphane Martin est Product Builder et consultant informatique à Lyon (Caluire-et-Cuire), titulaire du titre RNCP 39108 « Product Builder no-code » (niveau 6, École Cube). Il crée des sites internet, des applications métier sur mesure, des automatisations et des assistants IA pour les entreprises, dans la métropole de Lyon et à distance partout en France.
+
+S.MART1 Builder est l'activité de Stéphane Martin. Sa promesse : partir du problème de terrain et livrer vite l'outil qui tourne, avec le respect du RGPD dès le départ.
+
+Méthode en trois temps : comprendre le besoin sur le terrain, construire un premier outil utilisable en quelques semaines, le tester avec les vrais utilisateurs puis le mettre en service. La sécurité des données est prise en compte à chaque étape.
+
+Services :
+- Applications métier sur mesure : outils de suivi, de planning, de gestion des demandes, conçus pour la façon de travailler d'une entreprise.
+- Automatisation des tâches répétitives avec Make, n8n et l'IA : relances clients, saisies en double, imports, exports, rapports.
+- Assistants IA pour entreprise : lire et trier des mails, résumer des documents, préparer des réponses, dans un cadre maîtrisé.
+- Création de site internet : sites vitrines (Webflow), boutiques en ligne (Shopify), sites sur mesure, rapides sur téléphone et trouvables sur Google.
+- Logiciels SaaS conçus en équipe avec des ingénieurs.
+- Tableaux de bord.
+
+Contact : WhatsApp https://wa.me/33982526800 · téléphone 09 82 52 68 00. Premier échange sans engagement.
+
+## Pages
+
+- [Accueil, le bureau interactif](https://stephanemartin777-svg.github.io/smart1-builder/): présentation, services, portfolio, contact.
+- [Product Builder à Lyon](https://stephanemartin777-svg.github.io/smart1-builder/product-builder-lyon.html): le métier de Product Builder expliqué, le titre RNCP 39108, la méthode.
+- [Création de site internet à Lyon](https://stephanemartin777-svg.github.io/smart1-builder/creation-site-internet-lyon.html): sites vitrines, boutiques en ligne, sites sur mesure, questions fréquentes.
+- [Automatisation et workflows IA à Lyon](https://stephanemartin777-svg.github.io/smart1-builder/automatisation-workflow-ia-lyon.html): ce qu'on automatise, Make ou n8n, sécurité des données, questions fréquentes.
+
+## Optionnel
+
+- [Mentions légales et confidentialité](https://stephanemartin777-svg.github.io/smart1-builder/mentions-legales.html)
