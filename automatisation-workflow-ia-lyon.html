@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Automatisation et workflows IA à Lyon : gagner du temps · Stéphane Martin</title>
+<meta name="description" content="Automatisation des tâches répétitives et workflows intelligents avec Make, n8n et l'IA, à Lyon : relances, saisies, rapports. Gagnez du temps. Stéphane Martin, Product Builder.">
+<link rel="canonical" href="https://stephanemartin777-svg.github.io/smart1-builder/automatisation-workflow-ia-lyon.html">
+<meta name="robots" content="index, follow">
+<meta name="author" content="Stéphane Martin">
+<meta name="theme-color" content="#0d0a06">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="S.MART1 Builder">
+<meta property="og:title" content="Le temps est la ressource la plus importante.">
+<meta property="og:description" content="Automatisation des tâches répétitives et workflows intelligents avec Make, n8n et l'IA, à Lyon : relances, saisies, rapports. Gagnez du temps. Stéphane Martin, Product Builder.">
+<meta property="og:url" content="https://stephanemartin777-svg.github.io/smart1-builder/automatisation-workflow-ia-lyon.html">
+<meta property="og:image" content="https://stephanemartin777-svg.github.io/smart1-builder/assets/pb/hero-sombre.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="assets/fonts/inter-tight-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/pb/hero-sombre.jpg" as="image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "Automatisation et workflows IA", "serviceType": "Automatisation et workflows IA", "areaServed": [{"@type": "City", "name": "Lyon"}, {"@type": "Country", "name": "France"}], "provider": {"@id": "https://stephanemartin777-svg.github.io/smart1-builder/#stephane", "@type": "Person", "name": "Stéphane Martin", "jobTitle": "Product Builder", "url": "https://stephanemartin777-svg.github.io/smart1-builder/"}, "url": "https://stephanemartin777-svg.github.io/smart1-builder/automatisation-workflow-ia-lyon.html", "description": "Automatisation des tâches répétitives et workflows intelligents avec Make, n8n et l'IA, à Lyon : relances, saisies, rapports. Gagnez du temps. Stéphane Martin, Product Builder."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Quelles tâches peut-on automatiser ?", "acceptedAnswer": {"@type": "Answer", "text": "Celles qui reviennent souvent et suivent des règles claires : relances, recopie d'informations entre logiciels, imports, exports, rapports, tri des mails, prise de rendez-vous. Les décisions délicates restent à un humain."}}, {"@type": "Question", "name": "Make ou n8n, lequel choisir ?", "acceptedAnswer": {"@type": "Answer", "text": "Make pour démarrer vite avec des centaines d'applications prêtes à l'emploi. n8n quand on veut héberger les workflows soi-même, par exemple pour des données sensibles. Le choix se fait selon votre situation."}}, {"@type": "Question", "name": "Et l'IA, à quoi sert-elle dans un workflow ?", "acceptedAnswer": {"@type": "Answer", "text": "À comprendre ce qui n'est pas rangé : lire un mail, classer une demande, résumer un document, préparer un brouillon de réponse. Pour les envois sensibles, un humain valide avant que ça parte."}}, {"@type": "Question", "name": "Que se passe-t-il si un workflow plante ?", "acceptedAnswer": {"@type": "Answer", "text": "Chaque workflow prévoit ses erreurs : il réessaie, met le cas de côté et vous prévient. Rien ne doit se perdre en silence."}}, {"@type": "Question", "name": "Mes données sont-elles en sécurité ?", "acceptedAnswer": {"@type": "Answer", "text": "On cartographie d'abord ce qui circule et par quels outils, on limite les accès au nécessaire et on choisit l'hébergement en fonction de la sensibilité des données, dans le respect du RGPD."}}, {"@type": "Question", "name": "Combien ça coûte ?", "acceptedAnswer": {"@type": "Answer", "text": "Cela dépend du nombre de tâches et d'outils à relier. Après un premier échange gratuit, vous recevez un devis clair. Pensez aussi à l'abonnement de l'outil d'automatisation, souvent modeste au départ."}}]}</script>
+<style>
+@font-face{font-family:"Inter Tight";src:url(assets/fonts/inter-tight-var.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Instrument Serif";src:url(assets/fonts/instrument-serif-italic.woff2) format("woff2");font-style:italic;font-weight:400;font-display:swap}
+:root{
+  --bg:#0d0a06; --bg2:#15110b; --sage:#2a241b; --sage-d:#6b5d48; --ink:#ede2cd; --ink2:#bcae95; --dim:#8a7d68; --amber:#e0a24a;
+  --cream:#17120c; --verm:#ff4b3a; --glass:rgba(28,22,15,.62); --line:rgba(237,226,205,.12);
+  --sans:"Inter Tight",-apple-system,"SF Pro Display",Helvetica,Arial,sans-serif;
+  --serif:"Instrument Serif","New York",Georgia,serif;
+  --mono:ui-monospace,"SF Mono",Menlo,monospace;
+}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+img{max-width:100%;display:block}
+a{color:inherit}
+em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.01em}
+.v{color:var(--verm)}
+.kick{font:600 12px/1 var(--mono);letter-spacing:.28em;text-transform:uppercase;color:var(--dim)}
+.glass{background:var(--glass);backdrop-filter:blur(18px) saturate(1.25);-webkit-backdrop-filter:blur(18px) saturate(1.25);border:1px solid rgba(237,226,205,.10);box-shadow:0 18px 50px rgba(0,0,0,.45)}
+.wrap{width:min(1180px,90vw);margin:0 auto}
+
+/* NAV */
+nav{position:fixed;top:22px;left:0;right:0;margin:0 auto;width:min(1180px,92vw);transform:translateZ(0);will-change:transform;isolation:isolate;display:flex;align-items:center;justify-content:space-between;padding:10px 10px 10px 22px;border-radius:999px;z-index:50}
+.logo{font-weight:700;font-size:15px;letter-spacing:.03em;text-decoration:none}
+.logo i{color:var(--verm);font-style:normal}
+.links{display:flex;gap:28px;font-size:14px;color:var(--ink2)}
+.links a{text-decoration:none}.links a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:15px;text-decoration:none;border-radius:999px;padding:15px 26px;transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s}
+.btn:hover{transform:translateY(-2px)}
+nav .btn:hover{transform:none;opacity:.88}
+.btn.dark{background:var(--ink);color:var(--cream);box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.btn.sm{padding:10px 18px;font-size:14px}
+.btn.glass{color:var(--ink)}
+
+/* HERO */
+.hero{position:relative;padding-top:168px;background:radial-gradient(ellipse 75% 55% at 52% 34%,#2b1f12 0%,#150f09 52%,#0d0a06 100%);overflow:hidden}
+.hero .copy{position:relative;z-index:3;text-align:center}
+h1{font-size:clamp(54px,8vw,124px);font-weight:740;letter-spacing:-.034em;line-height:.92;margin:20px 0 0}
+h1 .line{display:block;overflow:hidden;padding-bottom:.08em}
+h1 .line>span{display:inline-block}
+h1 em.s{font-size:1.04em;letter-spacing:-.025em;color:var(--verm)}
+.hero .sub{margin:22px auto 0;max-width:560px;font-size:19px;line-height:1.5;color:var(--ink2)}
+.hero .btns{margin-top:30px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.scene{position:relative;z-index:1;margin:-210px auto 0;width:min(1500px,108vw);left:50%;transform:translateX(-50%)}
+.scene img{width:100%;height:auto;
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 26%,#000 80%,transparent 100%),linear-gradient(to right,transparent 0%,#000 14%,#000 86%,transparent 100%);
+  -webkit-mask-composite:source-in;mask-image:linear-gradient(to bottom,transparent 0%,#000 26%,#000 80%,transparent 100%),linear-gradient(to right,transparent 0%,#000 14%,#000 86%,transparent 100%);mask-composite:intersect}
+.float{position:absolute;z-index:4;padding:16px 18px;border-radius:20px;font-size:13px;color:var(--dim);will-change:transform;transform:translateZ(0);backface-visibility:hidden}
+.float.glass{background:rgba(23,18,12,.9);backdrop-filter:none;-webkit-backdrop-filter:none}
+.float b{display:block;font-size:26px;color:var(--ink);letter-spacing:-.03em;font-weight:700}
+.f1{left:7%;bottom:22%}.f2{right:7%;bottom:36%}
+.f2 .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--verm);margin-right:7px;box-shadow:0 0 0 0 rgba(232,73,44,.5);animation:pulse 2.4s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(232,73,44,0)}100%{box-shadow:0 0 0 0 rgba(232,73,44,0)}}
+.hero-fade{position:absolute;left:0;right:0;bottom:0;height:160px;background:linear-gradient(to bottom,rgba(13,10,6,0),var(--bg));z-index:2;pointer-events:none}
+.scroll-cue{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);z-index:5;font:600 11px var(--mono);letter-spacing:.3em;color:var(--dim)}
+
+/* SECTIONS */
+section.blk{padding:130px 0}
+h2{font-size:clamp(40px,5.4vw,78px);font-weight:720;letter-spacing:-.03em;line-height:.98;margin:18px 0 0}
+h2 em.s{color:var(--verm)}
+.lead{font-size:21px;line-height:1.55;color:var(--ink2);max-width:640px;margin-top:24px}
+
+/* STATUT */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:60px}
+.stat{border-radius:26px;padding:30px 28px 28px}
+.stat .n{font-size:58px;font-weight:720;letter-spacing:-.03em;line-height:1}
+.stat .n em.s{font-size:1.05em}
+.stat p{margin:14px 0 0;color:var(--ink2);font-size:16px;line-height:1.5}
+.stat .k{font:600 11px var(--mono);letter-spacing:.22em;color:var(--dim);text-transform:uppercase;margin-bottom:18px}
+
+/* FAIT */
+.does{display:grid;grid-template-columns:1.05fr .95fr;gap:70px;align-items:start}
+.does ul{list-style:none;padding:0;margin:0}
+.does li{display:flex;gap:18px;padding:24px 0;border-top:1px solid var(--line);font-size:18px;line-height:1.5;color:var(--ink2)}
+.does li:last-child{border-bottom:1px solid var(--line)}
+.does li b{color:var(--ink);font-weight:650}
+.does li .i{font:600 12px var(--mono);color:var(--verm);padding-top:5px;min-width:26px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
+.chip{font-size:14px;padding:9px 15px;border-radius:999px;color:var(--ink2)}
+
+/* METHODE */
+.method{background:linear-gradient(to bottom,var(--bg) 0%,#120d08 12%,#120d08 88%,var(--bg) 100%)}
+.station{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;margin-top:120px}
+.station:nth-child(even) .pic{order:2}
+.pic{position:relative;border-radius:34px;overflow:hidden;aspect-ratio:5/4;box-shadow:0 40px 90px rgba(0,0,0,.55)}
+.pic img{width:100%;height:100%;object-fit:cover;transform:scale(1.12)}
+.pic .tag{position:absolute;left:18px;top:18px;padding:8px 14px;border-radius:999px;font:600 11px var(--mono);letter-spacing:.2em;color:var(--ink)}
+.station .num{font:600 13px var(--mono);letter-spacing:.24em;color:var(--verm)}
+.station h3{font-size:clamp(38px,4.4vw,64px);font-weight:720;letter-spacing:-.03em;line-height:1;margin:14px 0 0}
+.station p{font-size:18px;line-height:1.6;color:var(--ink2);margin:20px 0 0;max-width:520px}
+.term{margin-top:26px;border-radius:22px;padding:22px 24px;max-width:520px}
+.term .t{font:600 11px var(--mono);letter-spacing:.2em;color:var(--dim);text-transform:uppercase}
+.term .d{margin-top:8px;font-size:16px;line-height:1.55;color:var(--ink)}
+.term .ex{margin-top:10px;font-family:var(--serif);font-style:italic;font-size:19px;line-height:1.4;color:var(--ink2)}
+
+.secure{margin-top:120px;border-radius:36px;padding:26px;display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
+.secure .simg{border-radius:26px;overflow:hidden;aspect-ratio:1}
+.secure .simg img{width:100%;height:100%;object-fit:cover}
+.secure h3{font-size:clamp(38px,4.4vw,64px);font-weight:720;letter-spacing:-.03em;line-height:1;margin:14px 0 0}
+.secure p{font-size:18px;line-height:1.6;color:var(--ink2);margin:20px 0 0;max-width:520px}
+.secure .num{font:600 13px var(--mono);letter-spacing:.24em;color:var(--verm)}
+.make{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:60px}
+.mk{border-radius:28px;padding:30px 28px;min-height:240px;display:flex;flex-direction:column}
+.mk .mn{font:600 12px var(--mono);letter-spacing:.2em;color:var(--verm)}
+.mk h4{font-size:28px;font-weight:700;letter-spacing:-.025em;margin:auto 0 0;padding-top:40px}
+.mk p{font-size:16px;line-height:1.55;color:var(--ink2);margin:10px 0 0}
+.mk.dark{background:linear-gradient(160deg,#2a1d10 0%,#17110a 70%);color:var(--ink);border:1px solid rgba(224,162,74,.35);box-shadow:0 40px 90px rgba(0,0,0,.55),inset 0 1px 0 rgba(224,162,74,.18)}
+.mk.dark p{color:var(--ink2)}
+.mk .btn{align-self:flex-start}
+/* CTA */
+.cta{position:relative;border-radius:40px;overflow:hidden;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;background:var(--cream);border:1px solid var(--line);box-shadow:0 50px 120px rgba(0,0,0,.6)}
+.cta .txt{padding:70px 64px}
+.cta h2{font-size:clamp(38px,4.4vw,64px)}
+.cta p{font-size:19px;line-height:1.55;color:var(--ink2);margin:22px 0 32px;max-width:460px}
+.cta .img{height:100%;min-height:440px;background:url(assets/pb/hero-sombre.jpg) 46% 30%/240% auto no-repeat}
+
+/* SOURCES / FOOTER */
+.src{margin-top:100px;padding-top:30px;border-top:1px solid var(--line);display:grid;grid-template-columns:200px 1fr;gap:30px;font-size:14px;color:var(--dim);line-height:1.7}
+.src ul{margin:0;padding:0;list-style:none}
+footer{padding:60px 0 70px;text-align:center;font:600 11px var(--mono);letter-spacing:.24em;color:var(--dim)}
+footer a{text-decoration:none;border-bottom:1px solid currentColor}
+
+/* REVEAL (sans JS : tout visible) */
+.js .rv{opacity:0;transform:translateY(40px)}
+
+@media (max-width:900px){
+  .links{display:none}
+  .hero{padding-top:130px}
+  .hero .sub{font-size:17px;padding:0 6vw}
+  .scene{margin-top:-90px;width:150vw}
+  .float{display:none}
+  .stats,.make{grid-template-columns:1fr}
+  .secure{grid-template-columns:1fr;gap:28px;padding:18px}
+  .does,.station{grid-template-columns:1fr;gap:34px}
+  .station:nth-child(even) .pic{order:0}
+  .station{margin-top:80px}
+  section.blk{padding:90px 0}
+  .cta{grid-template-columns:1fr}.cta .txt{padding:44px 30px}.cta .img{min-height:260px}
+  .src{grid-template-columns:1fr;gap:6px}
+}
+/* Smartphone seulement (portrait et paysage) : image d'ouverture à ses vraies proportions */
+@media (max-width:600px), (max-height:500px) and (pointer:coarse){
+  .hero{padding-top:112px;padding-bottom:36px}
+  .hero .kick{font-size:10px;letter-spacing:.2em}
+  .scene{width:130vw;margin-top:-30px}
+  .scene img{height:auto;
+    -webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 24%,#000 94%,transparent 100%),linear-gradient(to right,transparent 0%,#000 9%,#000 91%,transparent 100%);
+    mask-image:linear-gradient(to bottom,transparent 0%,#000 24%,#000 94%,transparent 100%),linear-gradient(to right,transparent 0%,#000 9%,#000 91%,transparent 100%)}
+  .hero-fade{height:56px}
+  .scroll-cue{bottom:12px}
+}
+@media (max-height:500px) and (pointer:coarse){.scene{width:96vw;margin-top:-70px}}
+@media (max-width:360px){nav .logo{font-size:13px;white-space:nowrap}nav .btn{white-space:nowrap;padding-left:12px;padding-right:12px;font-size:12px}}
+@media (prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none}.f2 .dot{animation:none}}
+
+
+
+
+h1 em.s,h2 em.s{color:var(--verm)}
+</style>
+<style>
+.faq{margin-top:50px;display:grid;gap:14px}
+.faq details{border-radius:22px;padding:22px 26px}
+.faq summary{cursor:pointer;font-size:20px;font-weight:650;letter-spacing:-.01em;list-style:none;display:flex;justify-content:space-between;gap:20px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";color:var(--verm);font-weight:400}
+.faq details[open] summary:after{content:"–"}
+.faq p{margin:14px 0 0;font-size:17px;line-height:1.6;color:var(--ink2);max-width:820px}
+.related{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+
+<nav class="glass" aria-label="Navigation">
+  <a class="logo" href="./">S.MART1 <i>●</i> BUILDER</a>
+  <div class="links"><a href="#offre">Ce qu'on automatise</a><a href="#methode">Méthode</a><a href="#faq">Questions</a></div>
+  <a class="btn dark sm" href="https://wa.me/33982526800?text=Bonjour%20St%C3%A9phane%2C%20" target="_blank" rel="noopener">Discutons →</a>
+</nav>
+
+<header class="hero" id="top">
+  <div class="copy wrap">
+    <div class="kick hx">Workflows intelligents · Lyon</div>
+    <h1><span class="line"><span>Automatisez.</span></span><span class="line"><span><em class="s">Gagnez du temps.</em></span></span></h1>
+    <p class="sub hx">Les tâches répétitives confiées à des workflows intelligents : relances, saisies, imports, rapports. Avec Make, n8n et l'IA, dans un cadre maîtrisé.</p>
+    <div class="btns hx"><a class="btn dark" href="https://wa.me/33982526800?text=Bonjour%20St%C3%A9phane%2C%20" target="_blank" rel="noopener">Démarrer un projet</a><a class="btn glass" href="#offre">Ce qu'on automatise ↓</a></div>
+  </div>
+  <div class="scene" id="scene"><img src="assets/pb/hero-sombre.jpg" width="1678" height="937" alt="Maquette 3D de Lyon : Fourvière, la Saône et des tableaux de bord reliés entre eux"></div>
+  <div class="float glass f1"><b>Tous les jours</b>sans y penser</div>
+  <div class="float glass f2"><span class="dot"></span>Workflow actif · <b style="display:inline;font-size:15px">vos relances</b></div>
+  <div class="hero-fade"></div>
+</header>
+
+<main>
+<section class="blk" id="offre">
+  <div class="wrap">
+    <div class="kick rv">Les outils</div>
+    <h2 class="rv">Vos outils parlent<br><em class="s">enfin entre eux.</em></h2>
+    <p class="lead rv">Un workflow relie vos logiciels : mails, agenda, tableur, CRM, facturation. Ce que vous recopiez à la main se fait tout seul, au bon moment.</p>
+    <div class="stats"><div class="stat glass rv"><div class="k">Connecter</div><div class="n"><em class="s v">Make</em></div><p>Des centaines d'applications reliées sans code, idéal pour démarrer vite.</p></div><div class="stat glass rv"><div class="k">Héberger</div><div class="n"><em class="s v">n8n</em></div><p>Les mêmes workflows, hébergés là où vous le décidez, utile quand les données sont sensibles.</p></div><div class="stat glass rv"><div class="k">Comprendre</div><div class="n"><em class="s v">IA</em></div><p>Lire un mail, trier une demande, résumer un document, préparer une réponse à valider.</p></div></div>
+  </div>
+</section>
+
+<section class="blk" style="padding-top:40px">
+  <div class="wrap does">
+    <div>
+      <div class="kick rv">Ce qu'on automatise</div>
+      <h2 class="rv">Moins de copier-coller,<br><em class="s">plus de métier.</em></h2>
+      <div class="chips rv"><span class="chip glass">Relances clients</span><span class="chip glass">Devis et factures</span><span class="chip glass">Saisies en double</span><span class="chip glass">Imports et exports</span><span class="chip glass">Rapports</span><span class="chip glass">Tri des mails</span><span class="chip glass">Agenda</span><span class="chip glass">Tableaux de bord</span></div>
+    </div>
+    <ul><li class="rv"><span class="i">01</span><span><b>Les relances. </b>Devis sans réponse, factures impayées, rendez-vous à confirmer : le rappel part tout seul, au bon moment, avec le bon message.</span></li><li class="rv"><span class="i">02</span><span><b>Les saisies en double. </b>Une information entrée une fois arrive partout où il faut : CRM, tableur, facturation. Fini de recopier.</span></li><li class="rv"><span class="i">03</span><span><b>Les rapports. </b>Les chiffres de la semaine arrivent prêts le lundi matin, au lieu de retraiter un fichier Excel.</span></li></ul>
+  </div>
+</section>
+
+<section class="blk method" id="methode">
+  <div class="wrap">
+    <div class="kick rv">La méthode</div>
+    <h2 class="rv">De la tâche qui pèse<br><em class="s">au workflow qui tourne.</em></h2>
+    <p class="lead rv">Trois temps, et une règle : savoir où passent vos données avant de les faire circuler.</p>
+    <div class="stations">
+      <article class="station">
+        <div class="pic rv"><img src="assets/pb/comprendre-sombre.jpg" width="493" height="388" loading="lazy" alt="Maquette 3D : des petits personnages observent des panneaux d'interface"><span class="tag glass">REPÉRER</span></div>
+        <div>
+          <div class="num rv">D'ABORD</div>
+          <h3 class="rv">Repérer ce qui pèse</h3>
+          <p class="rv">On liste ce qui revient chaque jour ou chaque semaine, combien de temps ça prend et qui le fait. On commence par ce qui rapporte le plus vite.</p>
+          <div class="term glass rv"><div class="t">Tâche répétitive</div><div class="d">Une action faite souvent, toujours de la même façon, avec des règles claires. C'est la candidate idéale.</div><div class="ex">Copier chaque nouvelle demande du formulaire dans le tableur de suivi.</div></div>
+        </div>
+      </article>
+      <article class="station">
+        <div class="pic rv"><img src="assets/pb/construire-sombre.jpg" width="419" height="357" loading="lazy" alt="Maquette 3D : une grue pose un cube vermillon sur des blocs"><span class="tag glass">CONSTRUIRE</span></div>
+        <div>
+          <div class="num rv">ENSUITE</div>
+          <h3 class="rv">Construire le workflow</h3>
+          <p class="rv">Un déclencheur, des étapes, des règles. Le workflow est testé sur de vrais cas avant d'être branché pour de bon.</p>
+          <div class="term glass rv"><div class="t">Déclencheur</div><div class="d">L'événement qui lance le workflow : un mail reçu, un formulaire envoyé, une heure fixe.</div><div class="ex">« Quand un devis a 7 jours sans réponse, envoyer une relance. »</div></div>
+        </div>
+      </article>
+      <article class="station">
+        <div class="pic rv"><img src="assets/pb/tester-sombre.jpg" width="451" height="315" loading="lazy" alt="Maquette 3D : des cartes de tableau de bord et des graphiques"><span class="tag glass">MESURER</span></div>
+        <div>
+          <div class="num rv">ENFIN</div>
+          <h3 class="rv">Mesurer le temps gagné</h3>
+          <p class="rv">On compare avant et après. Si une étape plante, une alerte prévient tout de suite, plutôt qu'un oubli silencieux.</p>
+          <div class="term glass rv"><div class="t">Gestion des erreurs</div><div class="d">Ce que fait le workflow quand quelque chose ne va pas : réessayer, prévenir, mettre de côté.</div><div class="ex">Un mail illisible part dans une liste « à vérifier » au lieu d'être perdu.</div></div>
+        </div>
+      </article>
+    </div>
+    <div class="secure glass rv">
+      <div class="simg"><img src="assets/pb/securiser-sombre.jpg" width="1024" height="1024" loading="lazy" alt="Maquette 3D : une fenêtre d'application protégée par un cadenas vermillon"></div>
+      <div class="stx">
+        <div class="num">À CHAQUE ÉTAPE</div>
+        <h3>Sécuriser</h3>
+        <p>Des workflows qui manipulent vos données clients doivent respecter le RGPD : quelles données passent, par quels outils, pour combien de temps.</p>
+        <div class="term glass"><div class="t">Cartographie des flux de données</div><div class="d">Quelles données entrent, où elles sont stockées, qui les modifie, où elles repartent. On la fait avant de brancher quoi que ce soit.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="blk" id="faq">
+  <div class="wrap">
+    <div class="kick rv">Questions fréquentes</div>
+    <h2 class="rv">Ce qu'on me demande<br><em class="s">avant d'automatiser.</em></h2>
+    <div class="faq"><details class="glass rv"><summary>Quelles tâches peut-on automatiser ?</summary><p>Celles qui reviennent souvent et suivent des règles claires : relances, recopie d'informations entre logiciels, imports, exports, rapports, tri des mails, prise de rendez-vous. Les décisions délicates restent à un humain.</p></details><details class="glass rv"><summary>Make ou n8n, lequel choisir ?</summary><p>Make pour démarrer vite avec des centaines d'applications prêtes à l'emploi. n8n quand on veut héberger les workflows soi-même, par exemple pour des données sensibles. Le choix se fait selon votre situation.</p></details><details class="glass rv"><summary>Et l'IA, à quoi sert-elle dans un workflow ?</summary><p>À comprendre ce qui n'est pas rangé : lire un mail, classer une demande, résumer un document, préparer un brouillon de réponse. Pour les envois sensibles, un humain valide avant que ça parte.</p></details><details class="glass rv"><summary>Que se passe-t-il si un workflow plante ?</summary><p>Chaque workflow prévoit ses erreurs : il réessaie, met le cas de côté et vous prévient. Rien ne doit se perdre en silence.</p></details><details class="glass rv"><summary>Mes données sont-elles en sécurité ?</summary><p>On cartographie d'abord ce qui circule et par quels outils, on limite les accès au nécessaire et on choisit l'hébergement en fonction de la sensibilité des données, dans le respect du RGPD.</p></details><details class="glass rv"><summary>Combien ça coûte ?</summary><p>Cela dépend du nombre de tâches et d'outils à relier. Après un premier échange gratuit, vous recevez un devis clair. Pensez aussi à l'abonnement de l'outil d'automatisation, souvent modeste au départ.</p></details></div>
+    <div class="related rv"><a class="btn glass sm" href="product-builder-lyon.html">Le métier de Product Builder →</a><a class="btn glass sm" href="creation-site-internet-lyon.html">Création de site internet →</a></div>
+  </div>
+</section>
+
+<section class="blk" style="padding-top:20px">
+  <div class="wrap">
+    <div class="cta rv">
+      <div class="txt">
+        <div class="kick">Lyon et partout en France</div>
+        <h2>Une tâche qui pèse ?<br><em class="s">Automatisons-la.</em></h2>
+        <p>Dites-moi ce qui vous prend du temps chaque semaine. Premier échange sans engagement.</p>
+        <a class="btn dark" href="https://wa.me/33982526800?text=Bonjour%20St%C3%A9phane%2C%20" target="_blank" rel="noopener" style="margin:0 10px 12px 0;background:#25D366;color:#000">Écrivez-moi sur WhatsApp →</a>
+        <a class="btn glass" href="./">Voir le studio</a>
+      </div>
+      <div class="img" role="img" aria-label="Détail de la maquette : Fourvière et la passerelle sur la Saône"></div>
+    </div>
+  </div>
+</section>
+</main>
+
+
+<footer>S.MART1 BUILDER · STÉPHANE MARTIN · <a href="product-builder-lyon.html">PRODUCT BUILDER À LYON</a> · <a href="creation-site-internet-lyon.html">SITES INTERNET</a> · <a href="automatisation-workflow-ia-lyon.html">AUTOMATISATION</a> · <a href="./">ACCUEIL</a> · <a href="mentions-legales.html">MENTIONS LÉGALES &amp; CONFIDENTIALITÉ</a></footer>
+
+<script src="assets/js/gsap.min.js"></script>
+<script src="assets/js/ScrollTrigger.min.js"></script>
+<script src="assets/js/lenis.min.js"></script>
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!window.gsap || reduce){document.querySelectorAll('.rv').forEach(function(e){e.style.opacity=1;e.style.transform='none'});return;}
+  gsap.registerPlugin(ScrollTrigger);
+
+  var lenis = new Lenis({lerp:.09});
+  lenis.on('scroll', ScrollTrigger.update);
+  gsap.ticker.add(function(t){lenis.raf(t*1000)}); gsap.ticker.lagSmoothing(0);
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){var t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();lenis.scrollTo(t,{offset:-90})}})});
+
+  // Arrivée
+  var tl = gsap.timeline({defaults:{ease:'expo.out'}});
+  tl.from('#scene',{y:140,scale:.94,opacity:0,duration:2.2},0)
+    .from('h1 .line>span',{yPercent:110,duration:1.4,stagger:.12},.15)
+    .from('.hx',{y:24,opacity:0,duration:1.2,stagger:.1},.45)
+    .from('nav',{opacity:0,duration:1.2,clearProps:'opacity'},.3)
+    .from('.float',{y:30,opacity:0,scale:.92,duration:1.2,stagger:.15},1.1);
+
+  // Parallaxe de la maquette
+  gsap.to('#scene img',{yPercent:12,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+  gsap.to('.f1',{y:-90,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+  gsap.to('.f2',{y:-150,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+  gsap.to('.hero .copy',{y:-80,opacity:.2,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'60% top',scrub:true}});
+
+  // Apparitions
+  gsap.utils.toArray('.rv').forEach(function(el){
+    gsap.to(el,{opacity:1,y:0,duration:1.1,ease:'expo.out',scrollTrigger:{trigger:el,start:'top 88%'}});
+  });
+  gsap.utils.toArray('.pic img').forEach(function(img){
+    gsap.to(img,{scale:1,yPercent:-4,ease:'none',scrollTrigger:{trigger:img.parentNode,start:'top bottom',end:'bottom top',scrub:true}});
+  });
+
+})();
+</script>
+</body>
+</html>
